@@ -69,10 +69,10 @@ export default function LoanDetail() {
     <div className="mx-auto max-w-5xl space-y-6">
       <PageHeader back="/app/loans" backLabel="Loans" eyebrow="Loan" title={l.purpose} actions={<Pill tone={loanTone(l.status)}>{l.statusLabel}</Pill>} />
 
-      {l.status === 'OVERDUE' && (
-        <Notice tone="danger" title="This loan is overdue">
-          Pay what is due as soon as you can. Once the final due date has passed, a late charge of{' '}
-          {naira(l.lateChargePerDay)} is added every day until the loan is repaid in full. If something has changed, tell your loan
+      {(l.status === 'OVERDUE' || l.lateChargePerDay > 0) && (
+        <Notice tone="danger" title={l.status === 'OVERDUE' ? 'This loan is overdue' : 'A repayment is overdue'}>
+          Pay what is due as soon as you can. A late charge of 0.18% of each missed repayment is added every day from the day
+          after it was due until it is paid{l.lateChargePerDay > 0 ? <> — {naira(l.lateChargePerDay)} a day right now</> : null}. If something has changed, tell your loan
           officer or write to us from Help & complaints — we would rather agree a plan.
         </Notice>
       )}

@@ -388,7 +388,7 @@ export interface Loan {
   earlySettlementRebate: Naira;
   earlySettlementAmount: Naira;
   decisionReasons?: string;
-  /** Late charges added so far: 0.18% of the amount borrowed for each day past the final due date. */
+  /** Late charges added so far: 0.18% of each missed repayment for each day it is overdue. */
   lateCharges: Naira;
   /** What each further day past the final due date adds. */
   lateChargePerDay: Naira;
@@ -671,7 +671,7 @@ export interface LendingTerms {
   repaymentFeeRate: number;
   weeklyAllowed: boolean;
   monthlyAllowed: boolean;
-  /** Added every day after the final due date, as a fraction of the amount borrowed: 0.0018 for 0.18%. */
+  /** Added every day a repayment is overdue, as a fraction of that repayment: 0.0018 for 0.18%. */
   lateChargeDailyRate?: number;
 }
 
@@ -1213,7 +1213,7 @@ export interface PlatformSettings {
   processingFeeThreshold: Naira;
   loanProcessingFeeRate: number;
   loanRepaymentFeeRate: number;
-  /** Added every day after a loan's final due date, as a fraction of the amount borrowed: 0.0018 for 0.18%. All loans. */
+  /** Added every day a repayment is overdue, as a fraction of that repayment: 0.0018 for 0.18%. All loans. */
   lateChargeDailyRate: number;
   loanWeeklyAllowed: boolean;
   loanMonthlyAllowed: boolean;
