@@ -388,9 +388,9 @@ export interface Loan {
   earlySettlementRebate: Naira;
   earlySettlementAmount: Naira;
   decisionReasons?: string;
-  /** Late charges added so far: 0.18% of each missed repayment for each day it is overdue. */
+  /** Late charges added so far: 0.18% of each missed repayment 48 hours after it was due, then every 24 hours. */
   lateCharges: Naira;
-  /** What each further day past the final due date adds. */
+  /** What each further 24 hours adds right now, across missed repayments past their 48 hours. */
   lateChargePerDay: Naira;
   /** The total to repay plus the late charges. */
   totalOwed: Naira;
@@ -671,7 +671,7 @@ export interface LendingTerms {
   repaymentFeeRate: number;
   weeklyAllowed: boolean;
   monthlyAllowed: boolean;
-  /** Added every day a repayment is overdue, as a fraction of that repayment: 0.0018 for 0.18%. */
+  /** Added 48 hours after a repayment was due, then every 24 hours, as a fraction of that repayment: 0.0018 for 0.18%. */
   lateChargeDailyRate?: number;
 }
 
@@ -864,7 +864,7 @@ export interface BookLoanRow {
   purpose: string;
   disbursedAt?: ISODate;
   dueDate?: ISODate;
-  /** Late charges added so far: 0.18% of the loan for each day past the final due date. */
+  /** Late charges added so far: 0.18% of each missed repayment 48 hours after it was due, then every 24 hours. */
   lateCharges: Naira;
 }
 
@@ -1213,7 +1213,7 @@ export interface PlatformSettings {
   processingFeeThreshold: Naira;
   loanProcessingFeeRate: number;
   loanRepaymentFeeRate: number;
-  /** Added every day a repayment is overdue, as a fraction of that repayment: 0.0018 for 0.18%. All loans. */
+  /** Added 48 hours after a repayment was due, then every 24 hours, as a fraction of that repayment: 0.0018 for 0.18%. All loans. */
   lateChargeDailyRate: number;
   loanWeeklyAllowed: boolean;
   loanMonthlyAllowed: boolean;

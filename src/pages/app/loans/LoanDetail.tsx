@@ -71,8 +71,8 @@ export default function LoanDetail() {
 
       {(l.status === 'OVERDUE' || l.lateChargePerDay > 0) && (
         <Notice tone="danger" title={l.status === 'OVERDUE' ? 'This loan is overdue' : 'A repayment is overdue'}>
-          Pay what is due as soon as you can. A late charge of 0.18% of each missed repayment is added every day from the day
-          after it was due until it is paid{l.lateChargePerDay > 0 ? <> — {naira(l.lateChargePerDay)} a day right now</> : null}. If something has changed, tell your loan
+          Pay what is due as soon as you can. A late charge of 0.18% of each missed repayment is added 48 hours after it was
+          due, then every 24 hours until it is paid{l.lateChargePerDay > 0 ? <> — {naira(l.lateChargePerDay)} a day right now</> : null}. If something has changed, tell your loan
           officer or write to us from Help & complaints — we would rather agree a plan.
         </Notice>
       )}
@@ -96,7 +96,7 @@ export default function LoanDetail() {
             )}
             {open && l.lateCharges > 0 && (
               <p className="mt-1 text-sm text-danger">
-                Includes {naira(l.lateCharges)} in late charges · {naira(l.lateChargePerDay)} more each day until paid
+                Includes {naira(l.lateCharges)} in late charges · {naira(l.lateChargePerDay)} more every 24 hours until paid
               </p>
             )}
             {open && (

@@ -153,8 +153,8 @@ export default function Controls() {
           {set === 'standard' &&
             num(
               'lateChargeDailyRate',
-              'Late charge per day, of each missed repayment',
-              'Added every day from the day after a repayment was due until it is paid, on every loan, standard and group, including running ones. The Lending Agreement states 0.18%: a different figure needs a new agreement version.',
+              'Late charge every 24 hours, of each missed repayment',
+              'Added 48 hours after a repayment was due, then every 24 hours until it is paid, on every loan, standard and group, including running ones. The Lending Agreement states 0.18%: a different figure needs a new agreement version.',
             )}
         </Grid>
         <div className="mt-4 grid gap-3 md:grid-cols-2">
