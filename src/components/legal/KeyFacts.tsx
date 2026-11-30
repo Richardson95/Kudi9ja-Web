@@ -33,10 +33,10 @@ export function LendingKeyFacts() {
           {ratePct(l.processingFeeRate * 100)} of the whole amount, taken from what you receive. Transaction fee:{' '}
           {feeRateLabel(l.repaymentFeeRate)} of each repayment, added to every instalment, weekly or monthly.
         </Fact>
-        <Fact icon={<Ban />} title="Late charge after the final due date">
-          If any amount is still unpaid after your loan's final due date, {ratePct((l.lateChargeDailyRate ?? 0.0018) * 100)} of the amount
-          you borrowed is added every day until it is repaid in full — {nairaFlat(Math.ceil(100000 * (l.lateChargeDailyRate ?? 0.0018)))} a
-          day on {nairaFlat(100000)}.
+        <Fact icon={<Ban />} title="Late charge on a missed repayment">
+          If a repayment is still unpaid 48 hours after it was due, {ratePct((l.lateChargeDailyRate ?? 0.0018) * 100)} of that repayment
+          is added, then the same again every 24 hours until it is paid — {nairaFlat(Math.ceil(100000 * (l.lateChargeDailyRate ?? 0.0018)))}{' '}
+          each time on a missed {nairaFlat(100000)}. Paid within the 48 hours, nothing is added.
         </Fact>
         <Fact icon={<CalendarClock />} title="Pay off early any time">
           Clear a loan ahead of schedule whenever you like. You pay what is still owed, interest and transaction fees included — no discount,
