@@ -338,7 +338,7 @@ function MenuLink({ to, icon: Icon, label }: { to: string; icon: typeof Home; la
 function MobileNav() {
   return (
     <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-stroke bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden">
-      <div className="grid h-[4.125rem] grid-cols-5">
+      <div className="grid h-[4.125rem] grid-cols-4">
         {MOBILE_NAV.map(({ to, label, icon: Icon, end }) => (
           <NavLink
             key={to}
