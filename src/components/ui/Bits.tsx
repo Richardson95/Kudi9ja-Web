@@ -18,7 +18,7 @@ export function Pill({ children, tone = 'gold', icon, className }: { children: R
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-[3px] text-[10.5px] font-extrabold uppercase tracking-[0.08em]',
+        'inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-[3px] text-[0.65625rem] font-extrabold uppercase tracking-[0.08em]',
         pillTones[tone],
         className,
       )}
@@ -93,11 +93,11 @@ export function StatTile({
 }) {
   return (
     <div className={cn('rounded-2xl border border-stroke bg-surface p-4 shadow-card [container-type:inline-size]', className)}>
-      {icon && <span className={cn('mb-3 block [&>svg]:h-[18px] [&>svg]:w-[18px]', badgeTones[tone].split(' ')[1])}>{icon}</span>}
+      {icon && <span className={cn('mb-3 block [&>svg]:h-[1.125rem] [&>svg]:w-[1.125rem]', badgeTones[tone].split(' ')[1])}>{icon}</span>}
       {/* Shrinks with the tile so a full naira-and-kobo figure stays on one line in a phone's two-column grid. */}
       <p className="num text-[clamp(0.85rem,13cqi,1.25rem)] font-extrabold tracking-[-0.02em] [overflow-wrap:anywhere]">{value}</p>
-      <p className="mt-0.5 text-[12px] text-ink-3">{label}</p>
-      {footnote && <p className="mt-1 text-[11px] font-semibold text-ink-3">{footnote}</p>}
+      <p className="mt-0.5 text-[0.75rem] text-ink-3">{label}</p>
+      {footnote && <p className="mt-1 text-[0.6875rem] font-semibold text-ink-3">{footnote}</p>}
     </div>
   );
 }
@@ -177,14 +177,14 @@ export function Switch({
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className={cn(
-        'relative h-[26px] w-[46px] shrink-0 rounded-full border transition disabled:opacity-40',
+        'relative h-[1.625rem] w-[2.875rem] shrink-0 rounded-full border transition disabled:opacity-40',
         checked ? 'border-gold bg-gold' : 'border-stroke bg-surface-high',
       )}
     >
       <span
         className={cn(
           'absolute top-[2px] h-5 w-5 rounded-full shadow transition-all',
-          checked ? 'left-[22px] bg-on-gold' : 'left-[2px] bg-ink-2',
+          checked ? 'left-[1.375rem] bg-on-gold' : 'left-[2px] bg-ink-2',
         )}
       />
     </button>
@@ -218,13 +218,13 @@ export function Segmented<T extends string>({
             onClick={() => onChange(o.value)}
             className={cn(
               'inline-flex shrink-0 items-center gap-2 rounded-full border font-bold transition',
-              size === 'sm' ? 'h-8 px-3.5 text-[12.5px]' : 'h-10 px-4 text-[13px]',
+              size === 'sm' ? 'h-8 px-3.5 text-[0.78125rem]' : 'h-10 px-4 text-[0.8125rem]',
               on ? 'border-gold bg-gold/12 text-gold' : 'border-stroke bg-surface text-ink-2 hover:text-ink',
             )}
           >
             {o.label}
             {!!o.count && (
-              <span className="grid min-w-[20px] place-items-center rounded-full bg-danger px-1.5 text-[10.5px] font-extrabold leading-5 text-white">
+              <span className="grid min-w-[1.25rem] place-items-center rounded-full bg-danger px-1.5 text-[0.65625rem] font-extrabold leading-5 text-white">
                 {formatNumber(o.count)}
               </span>
             )}
@@ -258,12 +258,12 @@ export function ChoiceTiles<T extends string>({
             aria-pressed={on}
             onClick={() => onChange(o.value)}
             className={cn(
-              'rounded-xl border px-3 py-3 text-[13px] font-bold transition',
+              'rounded-xl border px-3 py-3 text-[0.8125rem] font-bold transition',
               on ? 'border-gold bg-gold/10 text-gold ring-1 ring-gold/40' : 'border-stroke bg-surface text-ink-2 hover:border-ink-3',
             )}
           >
             {o.label}
-            {o.sub && <span className={cn('mt-0.5 block text-[11px] font-semibold', on ? 'text-gold/80' : 'text-ink-3')}>{o.sub}</span>}
+            {o.sub && <span className={cn('mt-0.5 block text-[0.6875rem] font-semibold', on ? 'text-gold/80' : 'text-ink-3')}>{o.sub}</span>}
           </button>
         );
       })}
@@ -291,7 +291,7 @@ export function CopyButton({ value, label = 'Copied', onCopied, className }: { v
         } else toast.error('Could not copy. Select it and copy by hand.');
       }}
       className={cn(
-        'inline-flex h-8 items-center gap-1.5 rounded-lg border border-gold/30 bg-gold/10 px-2.5 text-[12px] font-bold text-gold transition hover:bg-gold/15',
+        'inline-flex h-8 items-center gap-1.5 rounded-lg border border-gold/30 bg-gold/10 px-2.5 text-[0.75rem] font-bold text-gold transition hover:bg-gold/15',
         className,
       )}
     >
@@ -323,9 +323,9 @@ export function Notice({
   };
   return (
     <div className={cn('flex gap-3 rounded-xl border p-3.5', tones[tone], className)}>
-      {icon && <span className="ico mt-px shrink-0 [&>svg]:h-[17px] [&>svg]:w-[17px]">{icon}</span>}
-      <div className="min-w-0 text-[12.5px] leading-relaxed text-ink-2">
-        {title && <p className="mb-0.5 text-[13px] font-extrabold text-ink">{title}</p>}
+      {icon && <span className="ico mt-px shrink-0 [&>svg]:h-[1.0625rem] [&>svg]:w-[1.0625rem]">{icon}</span>}
+      <div className="min-w-0 text-[0.78125rem] leading-relaxed text-ink-2">
+        {title && <p className="mb-0.5 text-[0.8125rem] font-extrabold text-ink">{title}</p>}
         {children}
       </div>
     </div>

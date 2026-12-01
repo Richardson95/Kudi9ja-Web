@@ -115,7 +115,7 @@ export default function Controls() {
     <div className="flex items-center justify-between gap-4 rounded-xl border border-stroke p-3">
       <div>
         <p className="text-sm font-bold">{label}</p>
-        <p className="text-[12px] text-ink-3">{hint}</p>
+        <p className="text-[0.75rem] text-ink-3">{hint}</p>
       </div>
       <Switch label={label} checked={draft[k] as boolean} disabled={!editable} onChange={(v) => setDraft({ ...draft, [k]: v })} />
     </div>
@@ -257,13 +257,13 @@ export default function Controls() {
       */}
 
       <Group title="Lending">
-        <p className="mb-4 text-[13px] text-ink-3">For everyone who is not in a loan group.</p>
+        <p className="mb-4 text-[0.8125rem] text-ink-3">For everyone who is not in a loan group.</p>
         {lending('standard')}
       </Group>
 
       <Group title="Group loans">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-[13px] text-ink-3">
+          <p className="text-[0.8125rem] text-ink-3">
             For members of a loan group. Their loans are priced on these instead of the standard lending settings above.
           </p>
           {editable && (

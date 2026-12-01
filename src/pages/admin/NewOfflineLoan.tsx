@@ -305,13 +305,13 @@ export default function NewOfflineLoan() {
               <Select label="Purpose *" placeholder="Choose" value={f.purpose} onChange={(e) => set('purpose')(e.target.value)} options={LOAN_PURPOSES} />
               <Input label="Months to repay *" type="number" min={1} max={60} value={f.tenureMonths} onChange={(e) => set('tenureMonths')(e.target.value)} />
               <div>
-                <span className="mb-1.5 block text-[13px] font-semibold text-ink-2">Repaid *</span>
+                <span className="mb-1.5 block text-[0.8125rem] font-semibold text-ink-2">Repaid *</span>
                 <Segmented<RepaymentFrequency | ''>
                   value={chosen ?? ''}
                   onChange={(v) => v && setChosen(v)}
                   options={offered.map((f) => ({ value: f, label: f === 'WEEKLY' ? 'Weekly' : 'Monthly' }))}
                 />
-                <p className="mt-1.5 text-[12px] text-ink-3">
+                <p className="mt-1.5 text-[0.75rem] text-ink-3">
                   {chosen ? (months > 0 ? `${count} ${chosen === 'WEEKLY' ? `weekly payments over ${count} weeks (${months} month${months === 1 ? '' : 's'})` : 'monthly payments'}` : '') : 'Choose weekly or monthly.'}
                 </p>
               </div>
@@ -372,7 +372,7 @@ export default function NewOfflineLoan() {
               </div>
             }
           >
-            <p className="text-[13px] text-ink-2">
+            <p className="text-[0.8125rem] text-ink-2">
               Each payment on the day it was made. A loan whose payments reach the full {owed > 0 ? naira(owed) : 'amount'} is closed on the day of the last
               one; otherwise it is running. {payments.length === 0 && 'None added: nothing has been repaid yet.'}
             </p>
@@ -382,7 +382,7 @@ export default function NewOfflineLoan() {
                   const err = paymentError(p);
                   return (
                     <li key={i} className="grid items-start gap-3 rounded-xl border border-stroke p-3 sm:grid-cols-[auto_1fr_1fr_1fr_auto]">
-                      <span className="pt-3 text-[13px] font-bold text-ink-3">#{i + 1}</span>
+                      <span className="pt-3 text-[0.8125rem] font-bold text-ink-3">#{i + 1}</span>
                       <Input label="Day paid *" type="date" min={f.disbursedAt} max={today} value={p.paidOn} onChange={(e) => setPayment(i, { paidOn: e.target.value })} error={err && err !== 'Enter the amount' ? err : null} />
                       <Input label="Amount (₦) *" inputMode="numeric" value={p.amount} onChange={(e) => setPayment(i, { amount: formatAmountInput(e.target.value) })} error={err === 'Enter the amount' ? err : null} />
                       <Select label="How" value={p.method} onChange={(e) => setPayment(i, { method: e.target.value as RepaymentMethod })} options={METHODS} />
@@ -394,9 +394,9 @@ export default function NewOfflineLoan() {
                 })}
               </ul>
             )}
-            {errors.repaid && <p className="text-[13px] font-semibold text-danger">The repayments add up to {naira(repaid)}, more than the {naira(owed)} owed.</p>}
+            {errors.repaid && <p className="text-[0.8125rem] font-semibold text-danger">The repayments add up to {naira(repaid)}, more than the {naira(owed)} owed.</p>}
             {errors.running && (
-              <p className="text-[13px] font-semibold text-danger">
+              <p className="text-[0.8125rem] font-semibold text-danger">
                 {existing?.fullName} already has a running loan, so this one has to be entered as closed: add its repayments up to {naira(owed)}.
               </p>
             )}
@@ -415,7 +415,7 @@ export default function NewOfflineLoan() {
             title={`Guarantors (${guarantors.length} of 4)`}
             action={guarantors.length < 4 ? <Button size="sm" variant="ghost" icon={<Plus className="h-4 w-4" />} onClick={() => setGuarantors((g) => [...g, { fullName: '' }])}>Add guarantor</Button> : undefined}
           >
-            {guarantors.length === 0 && <p className="text-[13px] text-ink-3">None added.</p>}
+            {guarantors.length === 0 && <p className="text-[0.8125rem] text-ink-3">None added.</p>}
             {guarantors.map((g, i) => {
               const sg = (k: keyof OfflineGuarantor) => (v: string) => setGuarantors((all) => all.map((x, j) => (j === i ? { ...x, [k]: v } : x)));
               return (
@@ -468,7 +468,7 @@ export default function NewOfflineLoan() {
                 ))}
               </ul>
             )}
-            <p className="text-[12px] text-ink-3">Photos, PDFs, Word or Excel, up to 12MB each. Uploaded when you save; more can be added from the loan file later.</p>
+            <p className="text-[0.75rem] text-ink-3">Photos, PDFs, Word or Excel, up to 12MB each. Uploaded when you save; more can be added from the loan file later.</p>
           </Section>
 
           <Section title="Notes">
@@ -479,9 +479,9 @@ export default function NewOfflineLoan() {
         <div className="space-y-6">
           <Card>
             <SectionHeader title={g ? 'Other loan officers (optional)' : 'Loan officers'} />
-            {g && <p className="mb-3 text-[13px] text-ink-2">{g.officerName} runs this group and leads on every borrower in it.</p>}
+            {g && <p className="mb-3 text-[0.8125rem] text-ink-2">{g.officerName} runs this group and leads on every borrower in it.</p>}
             <OfficerChecklist options={officers.data ?? []} picked={picked} onChange={setPicked} loading={officers.isLoading} />
-            <p className="mt-3 text-[12px] text-ink-3">
+            <p className="mt-3 text-[0.75rem] text-ink-3">
               {g ? 'Anyone chosen here supports the group officer.' : picked.length ? 'The first one chosen leads.' : `None chosen: you (${profile?.fullName ?? 'whoever saves this'}) become the loan officer.`}
             </p>
           </Card>
@@ -505,7 +505,7 @@ export default function NewOfflineLoan() {
               ]}
             />
             {owed > 0 && (
-              <div className="flex items-center justify-between gap-2 text-[13px]">
+              <div className="flex items-center justify-between gap-2 text-[0.8125rem]">
                 <span className="text-ink-3">This loan</span>
                 {closed ? (
                   <Pill tone="success">Closed{lastPaid ? ` on ${asDay(`${lastPaid}T12:00:00`)}` : ''}</Pill>
@@ -528,7 +528,7 @@ function Section({ title, action, children }: { title: string; action?: ReactNod
   return (
     <Card className="space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-[15px] font-extrabold">{title}</h2>
+        <h2 className="text-[0.9375rem] font-extrabold">{title}</h2>
         {action}
       </div>
       {children}

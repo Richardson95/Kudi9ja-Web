@@ -94,13 +94,13 @@ export {};
 //               {c.complete ? 'Completed' : c.started ? `Round ${c.currentRound} of ${c.size}` : 'Not started'}
 //             </Pill>
 //           </div>
-//           <p className="text-[12.5px] text-ink-3">
+//           <p className="text-[0.78125rem] text-ink-3">
 //             {naira(c.contribution)} {c.frequencyLabel.toLowerCase()} · {c.size} members · pot {naira(c.potSize)}
 //           </p>
 //         </div>
 //       </div>
 //       <ProgressBar className="mt-4" value={c.progress} tone={c.complete ? 'success' : 'gold'} />
-//       <p className="mt-2 text-[12px] text-ink-3">
+//       <p className="mt-2 text-[0.75rem] text-ink-3">
 //         {c.iHaveCollected
 //           ? 'You have collected your pot.'
 //           : c.myPayoutDate

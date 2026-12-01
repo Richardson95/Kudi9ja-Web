@@ -44,7 +44,7 @@ export default function SignIn() {
     <AuthShell>
       <div className="animate-rise">
         <BrandMark size={52} halo className="mb-6" />
-        <h1 className="text-[32px] font-extrabold tracking-[-0.03em]">Welcome back</h1>
+        <h1 className="text-[2rem] font-extrabold tracking-[-0.03em]">Welcome back</h1>
         <p className="mt-1.5 text-ink-2">Sign in to continue to your dashboard.</p>
 
         {notice && (
@@ -76,7 +76,7 @@ export default function SignIn() {
             error={errors.password}
           />
           <div className="flex justify-end">
-            <Link to={`/forgot-password${email ? `?email=${encodeURIComponent(email)}` : ''}`} className="text-[13px] font-bold text-gold hover:underline">
+            <Link to={`/forgot-password${email ? `?email=${encodeURIComponent(email)}` : ''}`} className="text-[0.8125rem] font-bold text-gold hover:underline">
               Forgot password?
             </Link>
           </div>

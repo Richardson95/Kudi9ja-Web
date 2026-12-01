@@ -59,7 +59,7 @@ export function NumericKeypad({
 
   const key = 'grid h-14 place-items-center rounded-2xl text-2xl font-bold transition active:scale-95 disabled:opacity-40';
   return (
-    <div className="mx-auto grid w-full max-w-[300px] grid-cols-3 gap-2.5">
+    <div className="mx-auto grid w-full max-w-[18.75rem] grid-cols-3 gap-2.5">
       {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((d) => (
         <button key={d} type="button" disabled={disabled} onClick={() => onDigit(d)} className={cn(key, 'bg-surface-alt/60 hover:bg-surface-alt')}>
           {d}

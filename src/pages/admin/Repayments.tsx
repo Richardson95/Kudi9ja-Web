@@ -76,14 +76,14 @@ export default function Repayments() {
 
       <div className="flex flex-wrap items-end gap-3">
         <Input
-          wrapperClassName="min-w-[240px] flex-1"
+          wrapperClassName="min-w-[15rem] flex-1"
           placeholder="Search customer, customer number, reference or loan"
           value={query}
           onChange={(e) => filter(setQuery)(e.target.value)}
           icon={<Search className="h-4 w-4" />}
         />
-        <Input wrapperClassName="w-[170px]" label="From" type="date" value={from} max={to || undefined} onChange={(e) => filter(setFrom)(e.target.value)} />
-        <Input wrapperClassName="w-[170px]" label="To" type="date" value={to} min={from || undefined} onChange={(e) => filter(setTo)(e.target.value)} />
+        <Input wrapperClassName="w-[10.625rem]" label="From" type="date" value={from} max={to || undefined} onChange={(e) => filter(setFrom)(e.target.value)} />
+        <Input wrapperClassName="w-[10.625rem]" label="To" type="date" value={to} min={from || undefined} onChange={(e) => filter(setTo)(e.target.value)} />
         {filtered && (
           <Button
             variant="ghost"
@@ -118,7 +118,7 @@ export default function Repayments() {
 
       {p && p.totalPages > 1 && (
         <div className="flex items-center justify-between gap-3">
-          <p className="text-[12.5px] text-ink-3">
+          <p className="text-[0.78125rem] text-ink-3">
             Page {formatNumber(p.page + 1)} of {formatNumber(p.totalPages)} · {formatNumber(p.totalItems)} repayments
           </p>
           <div className="flex gap-2">
@@ -144,7 +144,7 @@ function Row({ r }: { r: AdminRepayment }) {
       <IconBadge size={36} tone={st.tone}>
         <Icon />
       </IconBadge>
-      <div className="min-w-[200px] flex-1">
+      <div className="min-w-[12.5rem] flex-1">
         <p className="text-sm font-bold">
           {r.customerId ? (
             <Link to={`/admin/customers/${r.customerId}`} className="hover:text-gold">
@@ -157,9 +157,9 @@ function Row({ r }: { r: AdminRepayment }) {
           ) : (
             r.customerName
           )}
-          {r.customerRef && <span className="ml-2 font-mono text-[12px] text-ink-3">{r.customerRef}</span>}
+          {r.customerRef && <span className="ml-2 font-mono text-[0.75rem] text-ink-3">{r.customerRef}</span>}
         </p>
-        <p className="text-[12.5px] text-ink-3">
+        <p className="text-[0.78125rem] text-ink-3">
           {r.loanPurpose ? `${r.loanPurpose} loan · ` : ''}
           {asDayTime(r.paidAt)}
           {r.reference ? ` · ${r.reference}` : ''}

@@ -83,7 +83,7 @@ export {};
 //             </div>
 //           </div>
 //           <AmountInput value={amount} onChange={setAmount} label="Each person pays, per round" error={tooSmall} />
-//           {tooSmall && <p className="text-center text-[13px] font-semibold text-danger">The smallest contribution is {naira(s.thrift.minContribution)}.</p>}
+//           {tooSmall && <p className="text-center text-[0.8125rem] font-semibold text-danger">The smallest contribution is {naira(s.thrift.minContribution)}.</p>}
 //           <div>
 //             <FieldLabel>How often?</FieldLabel>
 //             <ChoiceTiles<AutoFrequency>
@@ -113,12 +113,12 @@ export {};
 //             </div>
 //             <ol className="mt-3 space-y-2">
 //               <li className="flex items-center gap-3 rounded-xl border border-gold/30 bg-gold/[0.06] px-3 py-2 text-sm">
-//                 <span className="grid h-6 w-6 place-items-center rounded-full bg-gold text-[11px] font-extrabold text-on-gold">1</span>
+//                 <span className="grid h-6 w-6 place-items-center rounded-full bg-gold text-[0.6875rem] font-extrabold text-on-gold">1</span>
 //                 You ({profile.customerRef})
 //               </li>
 //               {refs.map((r, i) => (
 //                 <li key={r} className="flex items-center gap-3 rounded-xl border border-stroke px-3 py-2 text-sm">
-//                   <span className="grid h-6 w-6 place-items-center rounded-full bg-surface-alt text-[11px] font-extrabold">{i + 2}</span>
+//                   <span className="grid h-6 w-6 place-items-center rounded-full bg-surface-alt text-[0.6875rem] font-extrabold">{i + 2}</span>
 //                   <span className="flex-1 font-mono">{r}</span>
 //                   <button type="button" onClick={() => setRefs((old) => old.filter((x) => x !== r))} className="text-ink-3 hover:text-danger" aria-label={`Remove ${r}`}>
 //                     <X className="h-4 w-4" />
@@ -126,17 +126,17 @@ export {};
 //                 </li>
 //               ))}
 //             </ol>
-//             <p className="mt-2 text-[12px] text-ink-3">
+//             <p className="mt-2 text-[0.75rem] text-ink-3">
 //               Each member finds their account number on their profile. Anyone else can join later with the invite code.
 //             </p>
 //           </div>
 //         </Card>
 //       </div>
-//       <div className="lg:pt-[92px]">
+//       <div className="lg:pt-[5.75rem]">
 //         <Card gradient glow className="sticky top-24 space-y-5 p-6">
 //           <p className="eyebrow text-ink-3">The circle</p>
 //           <div>
-//             <p className="text-[13px] text-ink-3">Pot each round</p>
+//             <p className="text-[0.8125rem] text-ink-3">Pot each round</p>
 //             <p className="num text-3xl font-extrabold">{naira(pot)}</p>
 //           </div>
 //           <DetailRows

@@ -83,7 +83,7 @@ export default function Loans() {
                   <p className="truncate text-sm font-bold">
                     {o.name} {o.lead && <Pill className="ml-1">Lead</Pill>}
                   </p>
-                  <p className="text-[12.5px] text-ink-3">Looks after your loans</p>
+                  <p className="text-[0.78125rem] text-ink-3">Looks after your loans</p>
                 </div>
               </div>
             ))}
@@ -105,7 +105,7 @@ export default function Loans() {
                     <p className="text-sm font-bold">
                       {naira(a.amount)} · {termPhrase(a.tenureMonths, a.repaymentFrequency)}
                     </p>
-                    <p className="text-[12.5px] text-ink-3">
+                    <p className="text-[0.78125rem] text-ink-3">
                       {a.purpose} · sent {asDay(a.submittedAt)}
                       {a.rejectionReason ? ` · ${a.rejectionReason}` : ''}
                     </p>
@@ -181,7 +181,7 @@ function LoanCard({ loan: l }: { loan: Loan }) {
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="font-bold">{l.purpose}</p>
-          <p className="text-[12.5px] text-ink-3">
+          <p className="text-[0.78125rem] text-ink-3">
             {naira(l.principal)} · {termPhrase(l.tenureMonths, l.repaymentFrequency, l.installmentCount)} · {l.flatRateLabel}
           </p>
         </div>
@@ -189,18 +189,18 @@ function LoanCard({ loan: l }: { loan: Loan }) {
       </div>
       <div className="mt-4 flex items-end justify-between">
         <div>
-          <p className="text-[12px] text-ink-3">Still owed</p>
+          <p className="text-[0.75rem] text-ink-3">Still owed</p>
           <p className="num text-xl font-extrabold">{naira(l.outstanding)}</p>
         </div>
         {l.nextInstallment && (
           <div className="text-right">
-            <p className="text-[12px] text-ink-3">Next due {asDay(l.nextInstallment.dueDate)}</p>
+            <p className="text-[0.75rem] text-ink-3">Next due {asDay(l.nextInstallment.dueDate)}</p>
             <p className="num text-sm font-bold">{naira(l.nextInstallment.outstanding)}</p>
           </div>
         )}
       </div>
       <ProgressBar className="mt-3" value={l.repaymentProgress} tone={l.status === 'REPAID' ? 'success' : l.status === 'OVERDUE' ? 'danger' : 'gold'} />
-      <p className="mt-1.5 text-[11.5px] text-ink-3">
+      <p className="mt-1.5 text-[0.71875rem] text-ink-3">
         {l.installmentsPaid} of {l.installmentCount} {frequencyWord(l.repaymentFrequency)} instalments paid
       </p>
     </Card>
@@ -261,13 +261,13 @@ function TermsToAnswer({ a, s, e }: { a: LoanApplication; s: PublicSettings; e?:
   return (
     <Card className="border-info/40">
       <SectionHeader title={`New terms for your ${naira(a.amount)} application`} />
-      <p className="mb-3 text-[13px] text-ink-2">
+      <p className="mb-3 text-[0.8125rem] text-ink-2">
         Our team reviewed your application and can offer it on the terms below. Nothing is lent until you agree.
       </p>
       {offer.note && <Notice tone="info" className="mb-3">{offer.note}</Notice>}
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[420px] text-left text-sm">
-          <thead className="text-[12px] uppercase tracking-wide text-ink-3">
+        <table className="w-full min-w-[26.25rem] text-left text-sm">
+          <thead className="text-[0.75rem] uppercase tracking-wide text-ink-3">
             <tr>
               <th className="py-2 pr-3 font-semibold" />
               <th className="py-2 pr-3 font-semibold">You asked for</th>

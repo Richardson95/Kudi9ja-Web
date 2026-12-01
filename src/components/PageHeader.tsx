@@ -32,7 +32,7 @@ export function PageHeader({
       {back && (
         <Link
           to={back}
-          className="mb-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink-3 transition hover:text-gold"
+          className="mb-4 inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-ink-3 transition hover:text-gold"
         >
           <ArrowLeft className="h-4 w-4" /> {backLabel}
         </Link>
@@ -40,8 +40,8 @@ export function PageHeader({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           {eyebrow && <p className="eyebrow mb-1.5 text-gold">{eyebrow}</p>}
-          <h1 className="text-[26px] font-extrabold leading-tight tracking-[-0.025em] sm:text-[30px]">{title}</h1>
-          {subtitle && <p className="mt-1 text-[14px] text-ink-3">{subtitle}</p>}
+          <h1 className="text-[1.625rem] font-extrabold leading-tight tracking-[-0.025em] sm:text-[1.875rem]">{title}</h1>
+          {subtitle && <p className="mt-1 text-[0.875rem] text-ink-3">{subtitle}</p>}
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
       </div>

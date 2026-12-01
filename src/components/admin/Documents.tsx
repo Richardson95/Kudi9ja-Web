@@ -26,7 +26,7 @@ const isPicture = (type?: string) => !!type && type.startsWith('image/') && type
 /** A grid of protected documents: photos preview and open large; anything else downloads. */
 export function DocumentGrid({ items, className }: { items: DocItem[]; className?: string }) {
   const [viewing, setViewing] = useState<DocItem | null>(null);
-  if (!items.length) return <p className="text-[13px] text-ink-3">No documents.</p>;
+  if (!items.length) return <p className="text-[0.8125rem] text-ink-3">No documents.</p>;
   return (
     <>
       <div className={cn('grid gap-3 sm:grid-cols-2 lg:grid-cols-3', className)}>
@@ -69,8 +69,8 @@ function DocumentTile({ doc, onView }: { doc: DocItem; onView: () => void }) {
       )}
       <div className="flex items-center gap-2 p-3">
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[13px] font-bold">{doc.label}</p>
-          <p className="truncate text-[11.5px] text-ink-3">
+          <p className="truncate text-[0.8125rem] font-bold">{doc.label}</p>
+          <p className="truncate text-[0.71875rem] text-ink-3">
             {[doc.note, doc.sizeBytes ? fileSize(doc.sizeBytes) : null, doc.date ? asDay(doc.date) : null].filter(Boolean).join(' · ')}
           </p>
         </div>

@@ -49,7 +49,7 @@ export function AuthImage({ url, alt, className, fit = 'cover' }: { url?: string
       {loading && <Spinner className="h-5 w-5 text-ink-3" />}
       {src && <img src={src} alt={alt} className={cn('h-full w-full', fit === 'cover' ? 'object-cover' : 'object-contain')} />}
       {!loading && !src && (
-        <div className="flex flex-col items-center gap-1.5 p-3 text-center text-[11.5px] text-ink-3">
+        <div className="flex flex-col items-center gap-1.5 p-3 text-center text-[0.71875rem] text-ink-3">
           <ImageOff className="h-5 w-5" />
           {error ?? 'No image'}
         </div>

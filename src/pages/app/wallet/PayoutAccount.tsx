@@ -98,12 +98,12 @@ export default function PayoutAccount() {
           </Button>
         ) : (
           <div className="space-y-4">
-            <p className="text-center text-[13px] text-ink-3">Enter the code we sent to {maskEmail(profile.email)}</p>
+            <p className="text-center text-[0.8125rem] text-ink-3">Enter the code we sent to {maskEmail(profile.email)}</p>
             <OtpInput value={code} onChange={setCode} autoFocus />
             <Button block disabled={!valid || code.length < 6} loading={busy} onClick={save}>
               Save account
             </Button>
-            <button type="button" onClick={sendCode} className="mx-auto block text-[13px] font-bold text-gold hover:underline">
+            <button type="button" onClick={sendCode} className="mx-auto block text-[0.8125rem] font-bold text-gold hover:underline">
               Send a new code
             </button>
           </div>

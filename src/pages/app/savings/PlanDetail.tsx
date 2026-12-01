@@ -93,11 +93,11 @@ export {};
 //           <ProgressRing value={isTarget ? p.goalProgress : p.progress} size={150} tone={p.mature ? 'success' : 'gold'}>
 //             <div className="text-center">
 //               <p className="num text-2xl font-extrabold">{Math.round((isTarget ? p.goalProgress : p.progress) * 100)}%</p>
-//               <p className="text-[11px] text-ink-3">{isTarget ? 'of goal' : 'of the way'}</p>
+//               <p className="text-[0.6875rem] text-ink-3">{isTarget ? 'of goal' : 'of the way'}</p>
 //             </div>
 //           </ProgressRing>
 //           <div className="flex-1 text-center sm:text-left">
-//             <p className="text-[13px] text-ink-3">{isTarget ? 'Saved so far' : 'Locked'}</p>
+//             <p className="text-[0.8125rem] text-ink-3">{isTarget ? 'Saved so far' : 'Locked'}</p>
 //             <p className="num text-4xl font-extrabold">{naira(p.principal)}</p>
 //             <p className="mt-1 text-sm text-ink-2">
 //               {isTarget
@@ -152,7 +152,7 @@ export {};
 //                 <p className="text-sm font-bold">
 //                   {naira(p.autoAmount ?? 0)} {frequencyAdverb(p.autoFrequency)}
 //                 </p>
-//                 <p className="text-[12.5px] text-ink-3">
+//                 <p className="text-[0.78125rem] text-ink-3">
 //                   {p.autoEnabled && p.nextAutoRun ? `Next on ${asDay(p.nextAutoRun)}` : 'Paused'}
 //                 </p>
 //               </div>
@@ -195,8 +195,8 @@ export {};
 //         }
 //       >
 //         <AmountInput value={amount} onChange={setAmount} autoFocus />
-//         <p className="mt-3 text-center text-[12.5px] text-ink-3">Wallet: {naira(wallet.data?.balance ?? 0)}</p>
-//         {!isTarget && value > 0 && <p className="mt-1 text-center text-[13px] font-bold text-success">+{naira(topUpInterest)} interest today</p>}
+//         <p className="mt-3 text-center text-[0.78125rem] text-ink-3">Wallet: {naira(wallet.data?.balance ?? 0)}</p>
+//         {!isTarget && value > 0 && <p className="mt-1 text-center text-[0.8125rem] font-bold text-success">+{naira(topUpInterest)} interest today</p>}
 //       </Modal>
 //     </div>
 //   );

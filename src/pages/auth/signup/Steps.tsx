@@ -48,8 +48,8 @@ export function StepFrame({
 }) {
   const body = (
     <>
-      <h1 className="text-[30px] font-extrabold leading-tight tracking-[-0.03em] sm:text-[34px]">{headline}</h1>
-      {subhead && <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-ink-2">{subhead}</p>}
+      <h1 className="text-[1.875rem] font-extrabold leading-tight tracking-[-0.03em] sm:text-[2.125rem]">{headline}</h1>
+      {subhead && <p className="mt-2 max-w-xl text-[0.9375rem] leading-relaxed text-ink-2">{subhead}</p>}
       <div className="mt-8 space-y-5">{children}</div>
       {action && <div className="mt-8">{action}</div>}
     </>
@@ -131,7 +131,7 @@ export function PersonalStep({ draft, update, next }: StepProps) {
         <Input label="Date of birth" type="date" icon={<CalendarDays />} max={maxDob.toISOString().slice(0, 10)} hint="You must be 18 or older" value={draft.dateOfBirth} onChange={(e) => update({ dateOfBirth: e.target.value })} error={errors.dateOfBirth} />
       </div>
       <div>
-        <p className="mb-2 text-[13px] font-semibold text-ink-2">Gender</p>
+        <p className="mb-2 text-[0.8125rem] font-semibold text-ink-2">Gender</p>
         <ChoiceTiles value={draft.gender} onChange={(g) => update({ gender: g })} options={GENDERS.map((g) => ({ value: g, label: g }))} />
       </div>
       <Notice tone="neutral" icon={<ShieldCheck />}>
@@ -199,17 +199,17 @@ export function EmailStep({ draft, next }: StepProps) {
         </span>
       </div>
       <OtpInput value={code} onChange={(v) => { setCode(v); setError(null); }} onComplete={verify} error={!!error} />
-      {error && <p className="text-center text-[13px] font-semibold text-danger">{error}</p>}
+      {error && <p className="text-center text-[0.8125rem] font-semibold text-danger">{error}</p>}
       <div className="text-center">
         {left > 0 ? (
-          <p className="text-[13px] text-ink-3">Resend code in {left}s</p>
+          <p className="text-[0.8125rem] text-ink-3">Resend code in {left}s</p>
         ) : (
           <Button variant="subtle" size="sm" icon={<RefreshCw className="h-4 w-4" />} onClick={resend}>
             Resend code
           </Button>
         )}
       </div>
-      <p className="text-center text-[12.5px] text-ink-3">Not there? Check your spam or promotions folder.</p>
+      <p className="text-center text-[0.78125rem] text-ink-3">Not there? Check your spam or promotions folder.</p>
     </StepFrame>
   );
 }
@@ -260,7 +260,7 @@ export function IdentityStep({ draft, update, next }: StepProps) {
         }
       >
         <div className="flex justify-center py-2">
-          <span className="grid h-20 w-20 animate-pop-in place-items-center rounded-full bg-success text-white shadow-[0_18px_40px_-14px_rgb(var(--success)/0.7)]">
+          <span className="grid h-20 w-20 animate-pop-in place-items-center rounded-full bg-success text-white shadow-[0_18px_40px_-0.875rem_rgb(var(--success)/0.7)]">
             <BadgeCheck className="h-10 w-10" />
           </span>
         </div>
@@ -362,7 +362,7 @@ export function PayoutStep({ draft, update, next }: StepProps) {
       <Notice tone="gold" icon={<UserRound />} title="The account must be in your own name">
         We only pay out to {draft.fullName.trim() || 'the name on your Kudi9ja account'}. A payout to somebody else is refused, and the money stays in your wallet.
       </Notice>
-      <p className="text-[12.5px] leading-relaxed text-ink-3">You can change this later, from your profile, with a code we email you and your PIN.</p>
+      <p className="text-[0.78125rem] leading-relaxed text-ink-3">You can change this later, from your profile, with a code we email you and your PIN.</p>
       {error && <Notice tone="danger">{error}</Notice>}
     </StepFrame>
   );
@@ -493,14 +493,14 @@ export function CodeStep({ draft, next, mode }: StepProps & { mode: 'passcode' |
       <span className="mx-auto mb-6 grid h-16 w-16 place-items-center rounded-2xl border border-gold/25 bg-gold/10 text-gold">
         {mode === 'passcode' ? <Lock className="h-8 w-8" /> : <KeyRound className="h-8 w-8" />}
       </span>
-      <h1 className="text-[28px] font-extrabold tracking-[-0.03em]">{headline}</h1>
-      <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{subhead}</p>
+      <h1 className="text-[1.75rem] font-extrabold tracking-[-0.03em]">{headline}</h1>
+      <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-2">{subhead}</p>
       <div className="mt-10">
         <PasscodeDots length={length} filled={code.length} error={error} size={mode === 'passcode' ? 15 : 18} />
       </div>
-      <p className="mt-4 h-10 text-[13px] font-semibold text-danger">{message}</p>
+      <p className="mt-4 h-10 text-[0.8125rem] font-semibold text-danger">{message}</p>
       <NumericKeypad onDigit={digit} onBackspace={() => { value.current = value.current.slice(0, -1); setCode(value.current); }} disabled={busy} />
-      <p className="mt-4 text-[12px] text-ink-3">You can type the digits on your keyboard.</p>
+      <p className="mt-4 text-[0.75rem] text-ink-3">You can type the digits on your keyboard.</p>
     </div>
   );
 }
@@ -540,9 +540,9 @@ export function ReviewStep({ draft, next }: StepProps) {
         <p className="eyebrow mb-3">Security set up</p>
         <ul className="space-y-2.5">
           {['Email verified', 'BVN & NIN provided', 'Payout account set', 'Password and security question set', 'Sign-in passcode set', 'Transaction PIN set'].map((t) => (
-            <li key={t} className="flex items-center justify-between text-[13.5px] text-ink-2">
+            <li key={t} className="flex items-center justify-between text-[0.84375rem] text-ink-2">
               {t}
-              <CheckCircle2 className="h-[18px] w-[18px] text-success" />
+              <CheckCircle2 className="h-[1.125rem] w-[1.125rem] text-success" />
             </li>
           ))}
         </ul>

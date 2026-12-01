@@ -20,11 +20,11 @@ export function PasswordStrength({ value, className }: { value: string; classNam
         {Array.from({ length: 5 }, (_, i) => (
           <span key={i} className={cn('h-1 flex-1 rounded-full transition-colors', i < score ? COLOURS[score] : 'bg-surface-high')} />
         ))}
-        <span className={cn('ml-2 w-16 text-right text-[11.5px] font-bold', TEXT[score])}>{value ? LABELS[score] : ''}</span>
+        <span className={cn('ml-2 w-16 text-right text-[0.71875rem] font-bold', TEXT[score])}>{value ? LABELS[score] : ''}</span>
       </div>
       <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1.5">
         {checks.map(([label, ok]) => (
-          <span key={label} className={cn('flex items-center gap-1.5 text-[11.5px]', ok ? 'text-ink-2' : 'text-ink-3')}>
+          <span key={label} className={cn('flex items-center gap-1.5 text-[0.71875rem]', ok ? 'text-ink-2' : 'text-ink-3')}>
             {ok ? <CheckCircle2 className="h-3.5 w-3.5 text-success" /> : <Circle className="h-3.5 w-3.5" />}
             {label}
           </span>

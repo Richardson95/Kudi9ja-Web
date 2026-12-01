@@ -76,7 +76,7 @@ export default function BookDetail() {
         subtitle={
           <>
             {SUBTITLES[view]}
-            {book.data && <span className="block text-[12px] text-ink-3">Updated {relative(book.data.generatedAt)}</span>}
+            {book.data && <span className="block text-[0.75rem] text-ink-3">Updated {relative(book.data.generatedAt)}</span>}
           </>
         }
       />
@@ -168,18 +168,18 @@ function Borrower({ r }: { r: BookLoanRow }) {
       <Link to={to} className="font-bold hover:text-gold">
         {r.customerName}
       </Link>
-      <span className="block font-mono text-[12px] text-ink-3">
+      <span className="block font-mono text-[0.75rem] text-ink-3">
         {r.customerRef || 'Not signed up yet'}
         {r.phone ? ` · ${r.phone}` : ''}
       </span>
-      {r.officers.length > 0 && <span className="block text-[12px] text-ink-3">Officer: {r.officers.join(', ')}</span>}
+      {r.officers.length > 0 && <span className="block text-[0.75rem] text-ink-3">Officer: {r.officers.join(', ')}</span>}
     </td>
   );
 }
 
 function LoanCell({ r }: { r: BookLoanRow }) {
   return (
-    <td className={`${td} text-[12.5px]`}>
+    <td className={`${td} text-[0.78125rem]`}>
       {naira(r.principal)} · {termPhrase(r.tenureMonths, r.repaymentFrequency)}
       <span className="block text-ink-3">
         {r.purpose ? `${r.purpose} · ` : ''}paid out {asDay(r.disbursedAt)} · last due {asDay(r.dueDate)}
@@ -206,8 +206,8 @@ function LoanTable({ view, rows }: { view: Exclude<BookView, 'held'>; rows: Book
   }
   return (
     <Card padded={false} className="overflow-x-auto">
-      <table className="w-full min-w-[980px] text-left text-sm">
-        <thead className="border-b border-stroke text-[12px] uppercase tracking-wide text-ink-3">
+      <table className="w-full min-w-[61.25rem] text-left text-sm">
+        <thead className="border-b border-stroke text-[0.75rem] uppercase tracking-wide text-ink-3">
           <tr>
             <th className={th}>Borrower</th>
             <th className={th}>Loan</th>
@@ -267,11 +267,11 @@ function LoanTable({ view, rows }: { view: Exclude<BookView, 'held'>; rows: Book
                   <td className={`${tdNum} font-bold text-danger`}>{naira(r.pastDue)}</td>
                   <td className={`${td} whitespace-nowrap`}>
                     {formatNumber(r.missedInstalments)} of {formatNumber(r.installmentCount)}
-                    <span className="block text-[12px] text-ink-3">{formatNumber(r.installmentsPaid)} paid</span>
+                    <span className="block text-[0.75rem] text-ink-3">{formatNumber(r.installmentsPaid)} paid</span>
                   </td>
                   <td className={`${td} whitespace-nowrap`}>
                     {asDay(r.oldestMissedDue)}
-                    <span className="block text-[12px] font-semibold text-danger">
+                    <span className="block text-[0.75rem] font-semibold text-danger">
                       {formatNumber(r.daysBehind)} day{r.daysBehind === 1 ? '' : 's'}
                     </span>
                   </td>
@@ -328,7 +328,7 @@ function NextDue({ r }: { r: BookLoanRow }) {
       {r.nextDue ? (
         <>
           {asDay(r.nextDue)}
-          <span className="num block text-[12px] text-ink-3">{naira(r.nextDueAmount)}</span>
+          <span className="num block text-[0.75rem] text-ink-3">{naira(r.nextDueAmount)}</span>
         </>
       ) : (
         '—'
@@ -347,8 +347,8 @@ function HeldTable({ rows }: { rows: WalletHolderRow[] }) {
   }
   return (
     <Card padded={false} className="overflow-x-auto">
-      <table className="w-full min-w-[640px] text-left text-sm">
-        <thead className="border-b border-stroke text-[12px] uppercase tracking-wide text-ink-3">
+      <table className="w-full min-w-[40rem] text-left text-sm">
+        <thead className="border-b border-stroke text-[0.75rem] uppercase tracking-wide text-ink-3">
           <tr>
             <th className={th}>Customer</th>
             <th className={th}>Phone</th>
@@ -364,15 +364,15 @@ function HeldTable({ rows }: { rows: WalletHolderRow[] }) {
                 <Link to={`/admin/customers/${w.customerId}`} className="font-bold hover:text-gold">
                   {w.customerName}
                 </Link>
-                <span className="block font-mono text-[12px] text-ink-3">{w.customerRef}</span>
+                <span className="block font-mono text-[0.75rem] text-ink-3">{w.customerRef}</span>
               </td>
-              <td className={`${td} font-mono text-[12.5px]`}>{w.phone || '—'}</td>
+              <td className={`${td} font-mono text-[0.78125rem]`}>{w.phone || '—'}</td>
               <td className={td}>
                 <Pill tone={w.accountStatus === 'ACTIVE' ? 'success' : w.accountStatus === 'FROZEN' ? 'danger' : 'neutral'}>
                   {w.accountStatus ? w.accountStatus.charAt(0) + w.accountStatus.slice(1).toLowerCase().replace(/_/g, ' ') : '—'}
                 </Pill>
               </td>
-              <td className={`${td} whitespace-nowrap text-[12.5px]`}>{asDay(w.updatedAt)}</td>
+              <td className={`${td} whitespace-nowrap text-[0.78125rem]`}>{asDay(w.updatedAt)}</td>
               <td className={`${tdNum} font-bold`}>{naira(w.balance)}</td>
             </tr>
           ))}

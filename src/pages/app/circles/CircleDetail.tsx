@@ -69,11 +69,11 @@ export {};
 //               <p className="num text-2xl font-extrabold">
 //                 {c.paidThisRound}/{c.size}
 //               </p>
-//               <p className="text-[11px] text-ink-3">paid this round</p>
+//               <p className="text-[0.6875rem] text-ink-3">paid this round</p>
 //             </div>
 //           </ProgressRing>
 //           <div className="flex-1 text-center sm:text-left">
-//             <p className="text-[13px] text-ink-3">Pot this round</p>
+//             <p className="text-[0.8125rem] text-ink-3">Pot this round</p>
 //             <p className="num text-4xl font-extrabold">{naira(c.potSize)}</p>
 //             <p className="mt-1 text-sm text-ink-2">
 //               {c.currentCollector ? `${c.currentCollector.isMe ? 'You collect' : `${c.currentCollector.displayName} collects`} this round` : ''}
@@ -120,13 +120,13 @@ export {};
 //           <ul className="divide-y divide-stroke">
 //             {c.members.map((m) => (
 //               <li key={m.id} className={cn('flex items-center gap-3 px-5 py-3', m.isMe && 'bg-gold/[0.05]')}>
-//                 <span className="w-5 text-center text-[12px] font-extrabold text-ink-3">{m.position}</span>
+//                 <span className="w-5 text-center text-[0.75rem] font-extrabold text-ink-3">{m.position}</span>
 //                 <Avatar name={m.displayName} size={36} />
 //                 <div className="min-w-0 flex-1">
 //                   <p className="truncate text-sm font-bold">
 //                     {m.displayName} {m.isMe && <span className="text-ink-3">(you)</span>}
 //                   </p>
-//                   <p className="text-[12px] text-ink-3">Collects {asDay(m.payoutDate)}</p>
+//                   <p className="text-[0.75rem] text-ink-3">Collects {asDay(m.payoutDate)}</p>
 //                 </div>
 //                 {m.hasCollected ? (
 //                   <Pill tone="success" icon={<Crown className="h-3 w-3" />}>Collected</Pill>

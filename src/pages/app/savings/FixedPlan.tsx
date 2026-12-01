@@ -86,7 +86,7 @@ export {};
 //           </div>
 //           <AmountInput value={amount} onChange={setAmount} label="How much to lock?" error={!!problem} />
 //           <QuickAmounts amounts={[50000, 100000, 250000, 500000]} onPick={(n) => setAmount(formatAmountInput(String(n)))} />
-//           {problem && <p className="text-center text-[13px] font-semibold text-danger">{problem}</p>}
+//           {problem && <p className="text-center text-[0.8125rem] font-semibold text-danger">{problem}</p>}
 //           <div>
 //             <div className="mb-2 flex items-center justify-between">
 //               <FieldLabel>For how long?</FieldLabel>
@@ -104,11 +104,11 @@ export {};
 //         </Card>
 //       </div>
 //
-//       <div className="lg:pt-[92px]">
+//       <div className="lg:pt-[5.75rem]">
 //         <Card gradient glow className="sticky top-24 space-y-5 p-6">
 //           <p className="eyebrow text-ink-3">Your plan</p>
 //           <div>
-//             <p className="text-[13px] text-ink-3">Interest paid to your wallet today</p>
+//             <p className="text-[0.8125rem] text-ink-3">Interest paid to your wallet today</p>
 //             <p className="num text-3xl font-extrabold text-success">{naira(interest)}</p>
 //           </div>
 //           <DetailRows

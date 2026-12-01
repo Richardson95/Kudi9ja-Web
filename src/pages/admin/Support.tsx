@@ -36,13 +36,13 @@ export default function AdminSupport() {
   const s = summary.data;
 
   return (
-    <div className="grid h-full xl:grid-cols-[360px_1fr]">
+    <div className="grid h-full xl:grid-cols-[22.5rem_1fr]">
       <aside className={cn('flex min-h-0 flex-col border-r border-stroke bg-surface/40', id && 'hidden xl:flex')}>
         <div className="space-y-3 border-b border-stroke p-4">
           <div className="flex items-baseline justify-between">
             <h1 className="text-lg font-extrabold">Support</h1>
             {!!s?.overdue && (
-              <span className="flex items-center gap-1 text-[12px] font-bold text-danger">
+              <span className="flex items-center gap-1 text-[0.75rem] font-bold text-danger">
                 <AlarmClock className="h-3.5 w-3.5" /> {s.overdue} overdue
               </span>
             )}
@@ -107,16 +107,16 @@ function QueueRow({ c, active }: { c: SupportConversation; active: boolean }) {
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-2">
             <p className={cn('truncate text-sm', c.unread ? 'font-extrabold' : 'font-semibold')}>{c.customerName}</p>
-            <span className="shrink-0 text-[11px] text-ink-3">{relative(c.lastMessageAt)}</span>
+            <span className="shrink-0 text-[0.6875rem] text-ink-3">{relative(c.lastMessageAt)}</span>
           </div>
-          <p className="truncate text-[12.5px] font-semibold text-ink-2">{c.subject}</p>
-          <p className="truncate text-[12px] text-ink-3">{c.lastMessagePreview}</p>
+          <p className="truncate text-[0.78125rem] font-semibold text-ink-2">{c.subject}</p>
+          <p className="truncate text-[0.75rem] text-ink-3">{c.lastMessagePreview}</p>
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
             <Pill tone={supportTone(c.status)}>{c.statusLabel}</Pill>
             {c.overdue && <Pill tone="danger">Overdue</Pill>}
             {!c.assignedToName && c.status !== 'RESOLVED' && <Pill tone="neutral">Unassigned</Pill>}
             {c.unread > 0 && (
-              <span className="ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1.5 text-[10.5px] font-extrabold text-on-gold">
+              <span className="ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1.5 text-[0.65625rem] font-extrabold text-on-gold">
                 {c.unread}
               </span>
             )}
@@ -177,7 +177,7 @@ function Conversation({ id }: { id: string }) {
           </Link>
           <div className="min-w-0 flex-1">
             <p className="truncate font-extrabold">{c.subject}</p>
-            <p className="text-[12px] text-ink-3">
+            <p className="text-[0.75rem] text-ink-3">
               {c.customerName} · {c.customerRef} · {c.reference}
             </p>
           </div>
@@ -220,7 +220,7 @@ function Conversation({ id }: { id: string }) {
             <IconBadge size={38}><UserRound /></IconBadge>
             <div className="min-w-0">
               <p className="truncate text-sm font-bold">{c.customerName}</p>
-              <p className="text-[12px] text-ink-3">{c.customerRef} · open profile</p>
+              <p className="text-[0.75rem] text-ink-3">{c.customerRef} · open profile</p>
             </div>
           </Link>
         </div>
@@ -237,7 +237,7 @@ function Conversation({ id }: { id: string }) {
               c.resolvedBy ? ['By', c.resolvedBy] : null,
             ]}
           />
-          {c.resolutionNote && <p className="mt-3 rounded-xl bg-surface-alt/60 p-3 text-[12.5px] text-ink-2">{c.resolutionNote}</p>}
+          {c.resolutionNote && <p className="mt-3 rounded-xl bg-surface-alt/60 p-3 text-[0.78125rem] text-ink-2">{c.resolutionNote}</p>}
         </div>
       </aside>
     </div>

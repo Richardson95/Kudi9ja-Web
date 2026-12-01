@@ -158,7 +158,7 @@ export function ChatThread({
         {groups.map((g) => (
           <div key={g.day} className="space-y-2.5">
             <div className="flex justify-center">
-              <span className="rounded-full bg-surface-alt px-3 py-1 text-[11px] font-semibold text-ink-3">{g.day}</span>
+              <span className="rounded-full bg-surface-alt px-3 py-1 text-[0.6875rem] font-semibold text-ink-3">{g.day}</span>
             </div>
             {g.items.map((m) => (
               <Bubble key={m.id} m={m} onView={() => setViewing(m)} />
@@ -166,7 +166,7 @@ export function ChatThread({
           </div>
         ))}
         {typingName && (
-          <div className="flex items-center gap-2 text-[12.5px] text-ink-3">
+          <div className="flex items-center gap-2 text-[0.78125rem] text-ink-3">
             <span className="flex gap-1">
               {[0, 1, 2].map((i) => (
                 <span
@@ -189,7 +189,7 @@ export function ChatThread({
 
       <div className="border-t border-stroke bg-surface/80 p-3 backdrop-blur sm:p-4">
         {disabled ? (
-          <p className="py-2 text-center text-[13px] text-ink-3">{disabledNote ?? 'You cannot reply here.'}</p>
+          <p className="py-2 text-center text-[0.8125rem] text-ink-3">{disabledNote ?? 'You cannot reply here.'}</p>
         ) : (
           <>
             {file && (
@@ -202,8 +202,8 @@ export function ChatThread({
                   </span>
                 )}
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[13px] font-semibold">{file.name || 'Pasted image'}</p>
-                  <p className="text-[12px] text-ink-3">{fileSize(file.size)} · add a message or just send</p>
+                  <p className="truncate text-[0.8125rem] font-semibold">{file.name || 'Pasted image'}</p>
+                  <p className="text-[0.75rem] text-ink-3">{fileSize(file.size)} · add a message or just send</p>
                 </div>
                 <button
                   type="button"
@@ -263,7 +263,7 @@ export function ChatThread({
                 onKeyDown={onKey}
                 onPaste={onPaste}
                 placeholder={placeholder}
-                className="scrollbar-thin max-h-40 min-h-[44px] flex-1 resize-none rounded-xl border border-stroke bg-surface px-3.5 py-2.5 text-[14px] outline-none transition placeholder:text-ink-3 focus:border-gold/60 [field-sizing:content]"
+                className="scrollbar-thin max-h-40 min-h-[2.75rem] flex-1 resize-none rounded-xl border border-stroke bg-surface px-3.5 py-2.5 text-[0.875rem] outline-none transition placeholder:text-ink-3 focus:border-gold/60 [field-sizing:content]"
               />
               <button
                 type="button"
@@ -275,7 +275,7 @@ export function ChatThread({
                 {sending ? <Spinner className="h-4 w-4" /> : <SendHorizontal className="h-5 w-5" />}
               </button>
             </div>
-            <p className="mt-2 hidden text-[11.5px] text-ink-3 sm:block">
+            <p className="mt-2 hidden text-[0.71875rem] text-ink-3 sm:block">
               Enter to send · Shift + Enter for a new line · paste or drop a photo to attach it
             </p>
           </>
@@ -295,7 +295,7 @@ function Bubble({ m, onView }: { m: SupportMessage; onView: () => void }) {
   if (m.author === 'SYSTEM') {
     return (
       <div className="flex justify-center">
-        <p className="max-w-md rounded-xl border border-stroke bg-surface-alt/50 px-3.5 py-2 text-center text-[12.5px] text-ink-2">
+        <p className="max-w-md rounded-xl border border-stroke bg-surface-alt/50 px-3.5 py-2 text-center text-[0.78125rem] text-ink-2">
           {m.body}
           <span className="ml-1.5 text-ink-3">· {asTime(m.createdAt)}</span>
         </p>
@@ -304,7 +304,7 @@ function Bubble({ m, onView }: { m: SupportMessage; onView: () => void }) {
   }
   return (
     <div className={cn('flex animate-rise flex-col', m.mine ? 'items-end' : 'items-start')}>
-      {!m.mine && <span className="mb-1 px-1 text-[11.5px] font-semibold text-ink-3">{m.authorName}</span>}
+      {!m.mine && <span className="mb-1 px-1 text-[0.71875rem] font-semibold text-ink-3">{m.authorName}</span>}
       <div
         className={cn(
           'max-w-[85%] overflow-hidden rounded-2xl sm:max-w-[70%]',
@@ -317,9 +317,9 @@ function Bubble({ m, onView }: { m: SupportMessage; onView: () => void }) {
           </button>
         )}
         {m.attachmentUrl && !isImage(m.attachmentType) && <FileChip m={m} />}
-        {m.body && <p className="whitespace-pre-wrap break-words px-3.5 py-2.5 text-[14px] leading-relaxed">{m.body}</p>}
+        {m.body && <p className="whitespace-pre-wrap break-words px-3.5 py-2.5 text-[0.875rem] leading-relaxed">{m.body}</p>}
       </div>
-      <span className="mt-1 px-1 text-[11px] text-ink-3">{asTime(m.createdAt)}</span>
+      <span className="mt-1 px-1 text-[0.6875rem] text-ink-3">{asTime(m.createdAt)}</span>
     </div>
   );
 }
@@ -349,8 +349,8 @@ function FileChip({ m }: { m: SupportMessage }) {
         <FileText className="h-5 w-5" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[13px] font-semibold">{m.attachmentName}</span>
-        <span className="block text-[11.5px] opacity-70">{m.attachmentSize ? fileSize(m.attachmentSize) : 'File'}</span>
+        <span className="block truncate text-[0.8125rem] font-semibold">{m.attachmentName}</span>
+        <span className="block text-[0.71875rem] opacity-70">{m.attachmentSize ? fileSize(m.attachmentSize) : 'File'}</span>
       </span>
       {busy ? <Spinner className="h-4 w-4" /> : <Download className="h-4 w-4 opacity-70" />}
     </button>

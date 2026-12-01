@@ -51,9 +51,9 @@ export default function Dashboard() {
             {dash.isLoading ? (
               <Skeleton className="mt-3 h-10 w-56" />
             ) : (
-              <p className="num mt-2 text-[34px] font-extrabold tracking-[-0.03em] sm:text-[42px]">{money(d?.balance)}</p>
+              <p className="num mt-2 text-[2.125rem] font-extrabold tracking-[-0.03em] sm:text-[2.625rem]">{money(d?.balance)}</p>
             )}
-            <p className="mt-1 text-[13px] text-ink-3">
+            <p className="mt-1 text-[0.8125rem] text-ink-3">
               Account {profile.customerRef}
             </p>
           </div>
@@ -63,7 +63,7 @@ export default function Dashboard() {
             className="grid h-10 w-10 place-items-center rounded-full border border-stroke text-ink-2 transition hover:text-gold"
             aria-label={hidden ? 'Show balances' : 'Hide balances'}
           >
-            {hidden ? <Eye className="h-[18px] w-[18px]" /> : <EyeOff className="h-[18px] w-[18px]" />}
+            {hidden ? <Eye className="h-[1.125rem] w-[1.125rem]" /> : <EyeOff className="h-[1.125rem] w-[1.125rem]" />}
           </button>
         </div>
         <div className="mt-6 flex flex-wrap gap-2.5">
@@ -100,7 +100,7 @@ export default function Dashboard() {
                     ? 'Repayment due today'
                     : `Next repayment in ${d.nextRepayment.daysUntilDue} days`}
               </p>
-              <p className="text-[13px] text-ink-3">
+              <p className="text-[0.8125rem] text-ink-3">
                 Instalment {d.nextRepayment.installmentNumber} · {d.nextRepayment.purpose} · due {asDay(d.nextRepayment.dueDate)}
               </p>
             </div>
@@ -184,7 +184,7 @@ function ShortcutCard({ to, icon, title, body }: { to: string; icon: ReactNode; 
       <IconBadge size={40}>{icon}</IconBadge>
       <div className="min-w-0">
         <p className="text-sm font-bold">{title}</p>
-        <p className="text-[12.5px] text-ink-3">{body}</p>
+        <p className="text-[0.78125rem] text-ink-3">{body}</p>
       </div>
     </Link>
   );

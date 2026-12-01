@@ -75,7 +75,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
                   {title}
                 </h2>
               )}
-              {description && <p className="mt-1 text-[13.5px] leading-relaxed text-ink-2">{description}</p>}
+              {description && <p className="mt-1 text-[0.84375rem] leading-relaxed text-ink-2">{description}</p>}
             </div>
             {!locked && (
               <button

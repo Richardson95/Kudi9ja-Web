@@ -83,7 +83,7 @@ export default function GroupDetail() {
         <Notice tone="info">This group is run by {g.officerName}. Only they, an owner or an administrator can add or change its borrowers.</Notice>
       )}
       {!g.active && <Notice tone="neutral">This group is closed to new borrowers. Its loans carry on as normal.</Notice>}
-      {g.description && <p className="text-[13.5px] text-ink-2">{g.description}</p>}
+      {g.description && <p className="text-[0.84375rem] text-ink-2">{g.description}</p>}
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatTile label="Members" value={formatNumber(g.members)} footnote={`${formatNumber(g.signedUp)} signed up`} />
@@ -94,8 +94,8 @@ export default function GroupDetail() {
 
       <Card padded={false} className="overflow-x-auto">
         {members.length ? (
-          <table className="w-full min-w-[820px] text-left text-sm">
-            <thead className="border-b border-stroke text-[12px] uppercase tracking-wide text-ink-3">
+          <table className="w-full min-w-[51.25rem] text-left text-sm">
+            <thead className="border-b border-stroke text-[0.75rem] uppercase tracking-wide text-ink-3">
               <tr>
                 <th className="px-4 py-3 font-semibold">#</th>
                 <th className="px-4 py-3 font-semibold">Borrower</th>
@@ -118,7 +118,7 @@ export default function GroupDetail() {
                       <Avatar name={m.name} size={32} />
                       <span className="min-w-0">
                         <span className="block truncate font-bold hover:text-gold">{m.name}</span>
-                        <span className="block text-[12px] text-ink-3">
+                        <span className="block text-[0.75rem] text-ink-3">
                           {m.customerRef ?? 'Not signed up'}
                           {m.phone ? ` · ${m.phone}` : ''}
                         </span>
@@ -128,9 +128,9 @@ export default function GroupDetail() {
                   <td className="num px-4 py-3 text-right">{naira(m.lent)}</td>
                   <td className="num px-4 py-3 text-right font-bold">{naira(m.outstanding)}</td>
                   <td className="px-4 py-3">
-                    {m.overdue ? <Pill tone="danger">Overdue</Pill> : <span className="text-[12.5px] text-ink-3">{m.nextDue ? asDay(m.nextDue) : '—'}</span>}
+                    {m.overdue ? <Pill tone="danger">Overdue</Pill> : <span className="text-[0.78125rem] text-ink-3">{m.nextDue ? asDay(m.nextDue) : '—'}</span>}
                   </td>
-                  <td className="px-4 py-3 text-[12px] text-ink-3">
+                  <td className="px-4 py-3 text-[0.75rem] text-ink-3">
                     {asDay(m.addedAt)}
                     <span className="block">by {m.addedBy}</span>
                   </td>
@@ -197,7 +197,7 @@ function AddExisting({ groupId, onDone }: { groupId: string; onDone: (d: Awaited
       >
         Add to group
       </Button>
-      <p className="text-[12px] text-ink-3">Find it on the Customers page. The group&apos;s officer becomes their lead loan officer.</p>
+      <p className="text-[0.75rem] text-ink-3">Find it on the Customers page. The group&apos;s officer becomes their lead loan officer.</p>
     </div>
   );
 }
@@ -229,18 +229,18 @@ function EditGroup({ group: g, onClose, onSaved }: { group: LoanGroup; onClose: 
         <div className="flex items-center justify-between gap-4 rounded-xl border border-stroke p-3">
           <div>
             <p className="text-sm font-bold">Open to new borrowers</p>
-            <p className="text-[12px] text-ink-3">Closing stops new additions; existing loans carry on.</p>
+            <p className="text-[0.75rem] text-ink-3">Closing stops new additions; existing loans carry on.</p>
           </div>
           <Switch label="Open" checked={active} onChange={setActive} />
         </div>
         <div>
-          <p className="mb-2 text-[13px] font-semibold">Loan officer</p>
+          <p className="mb-2 text-[0.8125rem] font-semibold">Loan officer</p>
           <OfficerPicker value={officerId} onChange={setOfficerId} />
           {officerId !== g.officerId && (
-            <p className="mt-2 text-[12px] text-gold">Every borrower in the group will get the new officer as their lead.</p>
+            <p className="mt-2 text-[0.75rem] text-gold">Every borrower in the group will get the new officer as their lead.</p>
           )}
           {adminRole !== 'OWNER' && adminRole !== 'ADMIN' && officerId !== g.officerId && (
-            <p className="mt-1 text-[12px] text-ink-3">Handing the group over means you can no longer change it.</p>
+            <p className="mt-1 text-[0.75rem] text-ink-3">Handing the group over means you can no longer change it.</p>
           )}
         </div>
       </div>

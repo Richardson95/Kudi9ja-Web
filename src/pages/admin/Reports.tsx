@@ -118,8 +118,8 @@ export default function Reports() {
               <IconBadge>{r.icon}</IconBadge>
               <div className="min-w-0">
                 <p className="font-bold">{r.title}</p>
-                <p className="text-[12.5px] text-ink-3">{r.body}</p>
-                <p className="mt-1 text-[11.5px] text-ink-3">Dated by when it {r.dated}.</p>
+                <p className="text-[0.78125rem] text-ink-3">{r.body}</p>
+                <p className="mt-1 text-[0.71875rem] text-ink-3">Dated by when it {r.dated}.</p>
               </div>
             </div>
             <div className="mt-auto flex flex-wrap gap-2">

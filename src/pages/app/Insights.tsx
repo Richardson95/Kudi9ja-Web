@@ -82,7 +82,7 @@ export default function Insights() {
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <div className="mt-3 flex gap-5 text-[12.5px] text-ink-2">
+          <div className="mt-3 flex gap-5 text-[0.78125rem] text-ink-2">
             <Legend color="rgb(var(--success))" label="Money in" />
             <Legend color="rgb(var(--gold))" label="Money out" />
           </div>
@@ -99,7 +99,7 @@ export default function Insights() {
         <ul className="space-y-3">
           {data.outByKind.map((k) => (
             <li key={k.name}>
-              <div className="mb-1 flex justify-between text-[13px]">
+              <div className="mb-1 flex justify-between text-[0.8125rem]">
                 <span className="font-semibold">{k.name}</span>
                 <span className="num font-bold">{naira(k.value)}</span>
               </div>
@@ -132,14 +132,14 @@ function Donut({ rows }: { rows: { name: string; value: number }[] }) {
         </ResponsiveContainer>
         <div className="pointer-events-none absolute inset-0 grid place-items-center text-center">
           <div>
-            <p className="text-[11px] text-ink-3">Total</p>
+            <p className="text-[0.6875rem] text-ink-3">Total</p>
             <p className="num text-base font-extrabold">{naira(total)}</p>
           </div>
         </div>
       </div>
       <ul className="mt-4 space-y-2">
         {rows.map((r, i) => (
-          <li key={r.name} className="flex items-center justify-between text-[13px]">
+          <li key={r.name} className="flex items-center justify-between text-[0.8125rem]">
             <Legend color={SLICE[i % SLICE.length]!} label={r.name} />
             <span className="num font-bold">
               {naira(r.value)} <span className="text-ink-3">· {Math.round((r.value / total) * 100)}%</span>

@@ -16,11 +16,11 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  sm: 'h-9 px-3.5 text-[13px] rounded-xl gap-1.5',
+  sm: 'h-9 px-3.5 text-[0.8125rem] rounded-xl gap-1.5',
   md: 'h-11 px-5 text-sm rounded-xl gap-2',
-  lg: 'h-[52px] px-6 text-[15px] rounded-2xl gap-2.5',
+  lg: 'h-[3.25rem] px-6 text-[0.9375rem] rounded-2xl gap-2.5',
   // Small enough on a phone for two to sit side by side; large from tablet width up.
-  hero: 'h-11 px-3 text-[clamp(11.5px,3.4vw,13.5px)] rounded-xl gap-1.5 sm:h-[52px] sm:px-6 sm:text-[15px] sm:rounded-2xl sm:gap-2.5',
+  hero: 'h-11 px-3 text-[clamp(0.71875rem,3.4vw,0.84375rem)] rounded-xl gap-1.5 sm:h-[3.25rem] sm:px-6 sm:text-[0.9375rem] sm:rounded-2xl sm:gap-2.5',
 };
 
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -86,7 +86,7 @@ export function IconButton({
     >
       {children}
       {badge ? (
-        <span className="absolute -right-0.5 -top-0.5 grid min-h-[18px] min-w-[18px] place-items-center rounded-full bg-danger px-1 text-[10px] font-extrabold text-white ring-2 ring-canvas">
+        <span className="absolute -right-0.5 -top-0.5 grid min-h-[1.125rem] min-w-[1.125rem] place-items-center rounded-full bg-danger px-1 text-[0.625rem] font-extrabold text-white ring-2 ring-canvas">
           {typeof badge === 'number' ? (badge > 99 ? '99+' : badge) : ''}
         </span>
       ) : null}

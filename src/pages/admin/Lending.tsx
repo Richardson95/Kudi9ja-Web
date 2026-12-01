@@ -79,15 +79,15 @@ function Applications() {
               <li key={a.id}>
                 <Link to={`/admin/lending/applications/${a.id}`} className="flex flex-wrap items-center gap-3 px-4 py-3.5 hover:bg-surface-alt/50">
                   <ClipboardList className="h-5 w-5 text-gold" />
-                  <div className="min-w-[200px] flex-1">
+                  <div className="min-w-[12.5rem] flex-1">
                     <p className="text-sm font-bold">
-                      {a.customerName} <span className="ml-1 font-mono text-[12px] text-ink-3">{a.customerRef}</span>
+                      {a.customerName} <span className="ml-1 font-mono text-[0.75rem] text-ink-3">{a.customerRef}</span>
                     </p>
-                    <p className="text-[12.5px] text-ink-3">
+                    <p className="text-[0.78125rem] text-ink-3">
                       {a.purpose} · {a.businessName} · {termPhrase(a.tenureMonths, a.repaymentFrequency)} · sent {relative(a.submittedAt)}
                       {a.reviewedBy ? ` · by ${a.reviewedBy}` : ''}
                     </p>
-                    {a.termsAgreed && a.status === 'PENDING' && <p className="text-[12px] font-bold text-success">Customer agreed to changed terms</p>}
+                    {a.termsAgreed && a.status === 'PENDING' && <p className="text-[0.75rem] font-bold text-success">Customer agreed to changed terms</p>}
                   </div>
                   <p className="num font-extrabold">{naira(a.amount)}</p>
                   <Pill tone={applicationTone(a.status)}>{a.statusLabel}</Pill>
@@ -129,8 +129,8 @@ function Book() {
         {list.isLoading ? (
           <Skeleton className="m-4 h-24" />
         ) : list.data?.items.length ? (
-          <table className="w-full min-w-[820px] text-left text-sm">
-            <thead className="border-b border-stroke text-[12px] uppercase tracking-wide text-ink-3">
+          <table className="w-full min-w-[51.25rem] text-left text-sm">
+            <thead className="border-b border-stroke text-[0.75rem] uppercase tracking-wide text-ink-3">
               <tr>
                 <th className="px-4 py-3 font-semibold">Borrower</th>
                 <th className="px-4 py-3 font-semibold">Loan</th>
@@ -145,9 +145,9 @@ function Book() {
                 <tr key={l.loanId} className="hover:bg-surface-alt/50">
                   <td className="px-4 py-3">
                     <Link to={`/admin/customers/${l.customerId}`} className="font-bold hover:text-gold">{l.customerName}</Link>
-                    <span className="block font-mono text-[12px] text-ink-3">{l.customerRef}</span>
+                    <span className="block font-mono text-[0.75rem] text-ink-3">{l.customerRef}</span>
                   </td>
-                  <td className="px-4 py-3 text-[12.5px]">
+                  <td className="px-4 py-3 text-[0.78125rem]">
                     {naira(l.principal)} · {termPhrase(l.tenureMonths, l.repaymentFrequency)} · {l.purpose}
                     <span className="block text-ink-3">due {asDay(l.dueDate)}</span>
                   </td>
@@ -208,9 +208,9 @@ function Offline() {
             <li key={l.id}>
               <Link to={`/admin/lending/offline/${l.id}`} className="flex flex-wrap items-center gap-3 px-4 py-3.5 hover:bg-surface-alt/50">
                 <NotebookPen className="h-5 w-5 text-gold" />
-                <div className="min-w-[200px] flex-1">
+                <div className="min-w-[12.5rem] flex-1">
                   <p className="text-sm font-bold">{l.fullName}</p>
-                  <p className="text-[12.5px] text-ink-3">
+                  <p className="text-[0.78125rem] text-ink-3">
                     {naira(l.principal)} · {termPhrase(l.tenureMonths, l.repaymentFrequency, l.installmentCount)} · {l.purpose} · entered {l.importedAt ? asDay(l.importedAt) : ''} by {l.importedBy ?? 'the team'}
                   </p>
                 </div>

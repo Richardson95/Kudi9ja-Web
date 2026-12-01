@@ -60,10 +60,10 @@ export function AgreementUpdates() {
             <div key={n.id} className="rounded-2xl border border-stroke bg-canvas/40 p-4">
               <div className="flex items-center justify-between gap-3">
                 <p className="font-extrabold">{n.title}</p>
-                <span className="font-mono text-[12px] font-bold text-gold">v{n.version}</span>
+                <span className="font-mono text-[0.75rem] font-bold text-gold">v{n.version}</span>
               </div>
-              {n.changeSummary && n.changeSummary !== 'null' && <p className="mt-1.5 text-[13px] leading-relaxed text-ink-2">{n.changeSummary}</p>}
-              <Link to={`/app/legal/${n.id}`} onClick={() => setDismissed(true)} className="mt-2 inline-block text-[13px] font-bold text-gold hover:underline">
+              {n.changeSummary && n.changeSummary !== 'null' && <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-ink-2">{n.changeSummary}</p>}
+              <Link to={`/app/legal/${n.id}`} onClick={() => setDismissed(true)} className="mt-2 inline-block text-[0.8125rem] font-bold text-gold hover:underline">
                 Read the new version
               </Link>
             </div>

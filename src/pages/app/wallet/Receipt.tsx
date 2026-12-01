@@ -62,7 +62,7 @@ export default function Receipt() {
           <IconBadge tone={txTone(t.kind, t.credit)} size={60} className="mx-auto">
             <Icon />
           </IconBadge>
-          <p className={`num mt-4 text-[34px] font-extrabold ${t.credit ? 'text-success' : ''}`}>
+          <p className={`num mt-4 text-[2.125rem] font-extrabold ${t.credit ? 'text-success' : ''}`}>
             {t.credit ? '+' : '-'}
             {naira(t.amount)}
           </p>

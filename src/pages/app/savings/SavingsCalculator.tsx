@@ -77,7 +77,7 @@ export {};
 //           {mode === 'fixed' ? (
 //             <>
 //               <div>
-//                 <p className="text-[13px] text-ink-3">Interest, paid the day you start</p>
+//                 <p className="text-[0.8125rem] text-ink-3">Interest, paid the day you start</p>
 //                 <p className="num text-4xl font-extrabold text-success">{naira(interest)}</p>
 //               </div>
 //               <DetailRows
@@ -94,7 +94,7 @@ export {};
 //           ) : (
 //             <>
 //               <div>
-//                 <p className="text-[13px] text-ink-3">You would save, {frequencyAdverb(frequency)}</p>
+//                 <p className="text-[0.8125rem] text-ink-3">You would save, {frequencyAdverb(frequency)}</p>
 //                 <p className="num text-4xl font-extrabold">{naira(targetPerDeposit(s, value, frequency, term))}</p>
 //               </div>
 //               <DetailRows

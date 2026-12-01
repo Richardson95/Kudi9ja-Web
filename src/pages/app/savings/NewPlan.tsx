@@ -38,8 +38,8 @@ export {};
 //           >
 //             <IconBadge size={52}>{o.icon}</IconBadge>
 //             <p className="mt-5 text-lg font-extrabold">{o.title}</p>
-//             <p className="mt-1.5 flex-1 text-[13.5px] leading-relaxed text-ink-2">{o.body}</p>
-//             <div className="mt-5 flex items-center justify-between text-[13px] font-bold text-gold">
+//             <p className="mt-1.5 flex-1 text-[0.84375rem] leading-relaxed text-ink-2">{o.body}</p>
+//             <div className="mt-5 flex items-center justify-between text-[0.8125rem] font-bold text-gold">
 //               {o.foot}
 //               <ChevronRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
 //             </div>

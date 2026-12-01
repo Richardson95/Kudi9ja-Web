@@ -55,11 +55,11 @@ export function LendingKeyFacts() {
 
       <div className="overflow-hidden rounded-2xl border border-gold/25">
         <div className="flex items-center justify-between border-b border-gold/20 bg-gold/[0.07] px-4 py-2.5">
-          <p className="text-[13px] font-extrabold text-gold">The rate for each tenure</p>
-          <p className="text-[11.5px] text-ink-3">Flat, on the amount borrowed</p>
+          <p className="text-[0.8125rem] font-extrabold text-gold">The rate for each tenure</p>
+          <p className="text-[0.71875rem] text-ink-3">Flat, on the amount borrowed</p>
         </div>
-        <div className="divide-y divide-stroke text-[13.5px]">
-          <div className="grid grid-cols-3 px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-ink-3">
+        <div className="divide-y divide-stroke text-[0.84375rem]">
+          <div className="grid grid-cols-3 px-4 py-2 text-[0.6875rem] font-bold uppercase tracking-wider text-ink-3">
             <span>Repaid over</span>
             <span className="text-right">Total rate</span>
             <span className="text-right">₦100,000: loan + interest</span>
@@ -78,8 +78,8 @@ export function LendingKeyFacts() {
       </div>
 
       <div className="rounded-2xl border border-stroke bg-canvas/40 p-4">
-        <p className="mb-2 text-[13px] font-extrabold">An example: borrow ₦200,000 over 3 months</p>
-        <ul className="space-y-1.5 text-[13.5px] text-ink-2">
+        <p className="mb-2 text-[0.8125rem] font-extrabold">An example: borrow ₦200,000 over 3 months</p>
+        <ul className="space-y-1.5 text-[0.84375rem] text-ink-2">
           <li className="flex justify-between gap-4">
             <span>Management fee</span>
             <span className="num font-bold text-ink">-{naira(processingFee(s, 200_000))}</span>
@@ -136,8 +136,8 @@ function Fact({ icon, title, children }: { icon: ReactNode; title: string; child
     <div className="flex gap-3 rounded-2xl border border-stroke bg-surface p-4">
       <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gold/10 text-gold [&>svg]:h-4 [&>svg]:w-4">{icon}</span>
       <div>
-        <p className="text-[13.5px] font-extrabold">{title}</p>
-        <p className="mt-0.5 text-[12.5px] leading-relaxed text-ink-2">{children}</p>
+        <p className="text-[0.84375rem] font-extrabold">{title}</p>
+        <p className="mt-0.5 text-[0.78125rem] leading-relaxed text-ink-2">{children}</p>
       </div>
     </div>
   );

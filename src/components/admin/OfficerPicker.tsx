@@ -9,7 +9,7 @@ export function OfficerPicker({ value, onChange }: { value: string; onChange: (i
   const options = useOfficerOptions();
   if (options.isLoading) return <Skeleton className="h-28 w-full" />;
   const list = options.data ?? [];
-  if (!list.length) return <p className="text-[13px] text-ink-3">Nobody on the team can be a loan officer yet. Add someone on the Team page.</p>;
+  if (!list.length) return <p className="text-[0.8125rem] text-ink-3">Nobody on the team can be a loan officer yet. Add someone on the Team page.</p>;
   return (
     <ul className="grid max-h-72 gap-2 overflow-y-auto sm:grid-cols-2" role="radiogroup">
       {list.map((o) => (
@@ -27,7 +27,7 @@ export function OfficerPicker({ value, onChange }: { value: string; onChange: (i
             <Avatar name={o.name} size={34} />
             <span className="min-w-0">
               <span className="block truncate text-sm font-bold">{o.name}</span>
-              <span className="block truncate text-[11.5px] text-ink-3">
+              <span className="block truncate text-[0.71875rem] text-ink-3">
                 {o.roleLabel} · {formatNumber(o.borrowers)} borrower{o.borrowers === 1 ? '' : 's'}
               </span>
             </span>

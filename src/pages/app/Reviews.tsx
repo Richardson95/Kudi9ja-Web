@@ -37,19 +37,19 @@ export default function Reviews() {
   const bars = s ? [s.fiveStar, s.fourStar, s.threeStar, s.twoStar, s.oneStar] : [];
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
+    <div className="mx-auto space-y-6">
       <PageHeader title="Reviews" subtitle="What customers say about Kudi9ja — and your chance to say it too." />
 
-      <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
+      <div className="grid gap-6 lg:grid-cols-[20rem_1fr]">
         <Card className="space-y-4">
           <div className="text-center">
             <p className="num text-5xl font-extrabold">{s?.average != null ? s.average.toFixed(1) : '—'}</p>
             <Stars value={Math.round(s?.average ?? 0)} className="mt-2 justify-center" />
-            <p className="mt-1 text-[12.5px] text-ink-3">{s?.count ?? 0} reviews</p>
+            <p className="mt-1 text-[0.78125rem] text-ink-3">{s?.count ?? 0} reviews</p>
           </div>
           <ul className="space-y-1.5">
             {bars.map((n, i) => (
-              <li key={i} className="flex items-center gap-2 text-[12px]">
+              <li key={i} className="flex items-center gap-2 text-[0.75rem]">
                 <span className="w-3 text-ink-3">{5 - i}</span>
                 <div className="h-2 flex-1 overflow-hidden rounded-full bg-surface-high">
                   <div className="h-full rounded-full gold-gradient" style={{ width: `${s?.count ? (n / s.count) * 100 : 0}%` }} />
@@ -92,7 +92,7 @@ export default function Reviews() {
               </Button>
             )}
           </div>
-          <p className="text-[12px] text-ink-3">Shown with your first name and last initial.</p>
+          <p className="text-[0.75rem] text-ink-3">Shown with your first name and last initial.</p>
         </Card>
       </div>
 
@@ -110,14 +110,14 @@ export default function Reviews() {
                     <p className="text-sm font-bold">
                       {r.displayName} {r.mine && <span className="text-ink-3">(you)</span>}
                     </p>
-                    <p className="text-[11.5px] text-ink-3">
+                    <p className="text-[0.71875rem] text-ink-3">
                       {relative(r.writtenAt)}
                       {r.edited ? ' · edited' : ''}
                     </p>
                   </div>
                   <Stars value={r.rating} size={14} />
                 </div>
-                <p className="mt-3 text-[13.5px] leading-relaxed text-ink-2">{r.comment}</p>
+                <p className="mt-3 text-[0.84375rem] leading-relaxed text-ink-2">{r.comment}</p>
               </Card>
             ))}
           </div>

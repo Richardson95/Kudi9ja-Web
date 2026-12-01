@@ -62,7 +62,7 @@ export default function Welcome() {
       <TrustMarquee />
 
       {/* The three loan lines, as photographs */}
-      <section className="relative mx-auto max-w-6xl px-5 pb-24 pt-20 sm:px-8 lg:pt-28">
+      <section className="relative mx-auto px-5 pb-24 pt-20 sm:px-8 lg:pt-28">
         <div className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:px-0">
           {[
             { label: PRODUCT_LINES[0], src: '/landing/who-employee.jpg', position: '40% 50%' },
@@ -84,7 +84,7 @@ export default function Welcome() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
                 <div className="absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/10 transition group-hover:ring-gold/50" />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 sm:p-6">
-                  <p className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.14em] text-white">
+                  <p className="flex items-center gap-2 text-[0.75rem] font-bold uppercase tracking-[0.14em] text-white">
                     <span className="h-1.5 w-1.5 rounded-full bg-[rgb(241_168_59)]" /> {card.label}
                   </p>
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-[rgb(241_168_59)] group-hover:text-[rgb(18_12_2)]">
@@ -98,10 +98,10 @@ export default function Welcome() {
       </section>
 
       {/* Why Kudi9ja: a photograph beside the promises */}
-      <section className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-24 pt-6 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:pt-14">
+      <section className="relative mx-auto grid items-center gap-12 px-5 pb-24 pt-6 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:pt-14">
         <Reveal className="relative order-2 lg:order-1">
-          <div className="absolute -inset-8 rounded-[48px] bg-gold/10 blur-3xl" />
-          <div className="relative overflow-hidden rounded-[28px] border border-gold/20 shadow-pop">
+          <div className="absolute -inset-8 rounded-[3rem] bg-gold/10 blur-3xl" />
+          <div className="relative overflow-hidden rounded-[1.75rem] border border-gold/20 shadow-pop">
             <img src="/landing/wallet.jpg" alt="" loading="lazy" className="aspect-[4/5] w-full object-cover sm:aspect-[5/4] lg:aspect-[4/5]" style={{ objectPosition: '45% 50%' }} />
             <div className="absolute inset-0 bg-gradient-to-tr from-black/50 via-transparent to-transparent" />
           </div>
@@ -112,13 +112,13 @@ export default function Welcome() {
             </div>
           </div>
           <div className="absolute -bottom-5 left-6 animate-float rounded-2xl border border-gold/25 bg-surface/90 px-4 py-3 shadow-pop backdrop-blur-xl [animation-delay:-3s] sm:left-10">
-            <p className="num text-[26px] font-extrabold leading-none tracking-[-0.03em] gold-text">{nairaShort(s.lending.maxAmount)}</p>
-            <p className="mt-1 text-[12px] text-ink-3">the most we lend</p>
+            <p className="num text-[1.625rem] font-extrabold leading-none tracking-[-0.03em] gold-text">{nairaShort(s.lending.maxAmount)}</p>
+            <p className="mt-1 text-[0.75rem] text-ink-3">the most we lend</p>
           </div>
         </Reveal>
 
         <Reveal delay={120} className="relative order-1 lg:order-2">
-          <div className="absolute -inset-6 rounded-[40px] bg-gold/10 blur-3xl" />
+          <div className="absolute -inset-6 rounded-[2.5rem] bg-gold/10 blur-3xl" />
           <div className="card-gradient relative overflow-hidden rounded-3xl border border-gold/25 p-6 shadow-pop sm:p-8">
             <div className="absolute -right-16 -top-20 h-56 w-56 rounded-full bg-gold/20 blur-3xl" />
             <div className="relative">
@@ -133,7 +133,7 @@ export default function Welcome() {
       </section>
 
       {/* Three products */}
-      <section className="relative mx-auto max-w-6xl px-5 pb-20 sm:px-8">
+      <section className="relative mx-auto px-5 pb-20 sm:px-8">
         {/* Was three products in a grid (sm:grid-cols-2 lg:grid-cols-3); Savings and Ajo circles are switched off for now. */}
         <Reveal className="mx-auto grid max-w-xl gap-5">
           <Product
@@ -171,20 +171,20 @@ export default function Welcome() {
       </section>
 
       {/* How money moves */}
-      <section className="relative mx-auto max-w-6xl px-5 pb-20 sm:px-8">
+      <section className="relative mx-auto px-5 pb-20 sm:px-8">
         <Reveal className="relative overflow-hidden rounded-3xl border border-stroke bg-surface p-5 sm:p-8 lg:p-10">
           <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-gold/10 blur-3xl" />
           <div className="relative grid gap-10 lg:grid-cols-2">
             <div>
               <p className="eyebrow text-gold">Built on trust</p>
-              <h2 className="mt-3 text-[26px] font-extrabold leading-tight tracking-[-0.03em] sm:text-[30px]">Paid in by Paystack. Paid out to you alone.</h2>
+              <h2 className="mt-3 text-[1.625rem] font-extrabold leading-tight tracking-[-0.03em] sm:text-[1.875rem]">Paid in by Paystack. Paid out to you alone.</h2>
               <p className="mt-4 leading-relaxed text-ink-2">
                 Add money or repay a loan by card, bank transfer or USSD through Paystack. It reaches your wallet — or comes off what you owe — the
                 moment Paystack confirms it, with no receipt to upload and nothing to wait for. Withdrawals go only to a bank account in your own name.
               </p>
               <div className="mt-6 flex items-center gap-3 rounded-2xl border border-stroke bg-canvas/40 p-4">
                 <Landmark className="h-5 w-5 shrink-0 text-gold" />
-                <p className="text-[13px] text-ink-2">
+                <p className="text-[0.8125rem] text-ink-2">
                   Card details go to Paystack, never to Kudi9ja. Every payment is checked with Paystack before a naira is credited.
                 </p>
               </div>
@@ -199,8 +199,8 @@ export default function Welcome() {
                 'Withdraw to your own bank account. Once approved, Paystack sends it straight to your bank.',
               ].map((t, i) => (
                 <Reveal as="li" key={t} delay={150 + i * 110} className="relative flex gap-4">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full gold-gradient text-[13px] font-extrabold text-on-gold shadow-gold">{i + 1}</span>
-                  <p className="pt-1 text-[14.5px] leading-relaxed text-ink-2">{t}</p>
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full gold-gradient text-[0.8125rem] font-extrabold text-on-gold shadow-gold">{i + 1}</span>
+                  <p className="pt-1 text-[0.90625rem] leading-relaxed text-ink-2">{t}</p>
                 </Reveal>
               ))}
             </ol>
@@ -209,8 +209,8 @@ export default function Welcome() {
       </section>
 
       {/* Closing call to action, over an aerial photograph of a Lagos market */}
-      <section className="relative mx-auto max-w-6xl px-5 pb-24 sm:px-8">
-        <Reveal className="dark relative overflow-hidden rounded-[32px] border border-gold/20 text-ink shadow-pop">
+      <section className="relative mx-auto px-5 pb-24 sm:px-8">
+        <Reveal className="dark relative overflow-hidden rounded-[2rem] border border-gold/20 text-ink shadow-pop">
           <div
             className="absolute inset-0 bg-cover bg-center lg:bg-fixed"
             style={{ backgroundImage: 'url(/landing/market.jpg)' }}
@@ -220,7 +220,7 @@ export default function Welcome() {
           <div className="night-gradient absolute inset-0" />
           <div className="relative flex flex-col items-center gap-4 px-5 py-20 text-center sm:py-28">
             <BrandMark size={44} halo />
-            <h2 className="mt-2 text-[26px] font-extrabold tracking-[-0.03em] sm:text-[40px]">Ready when you are.</h2>
+            <h2 className="mt-2 text-[1.625rem] font-extrabold tracking-[-0.03em] sm:text-[2.5rem]">Ready when you are.</h2>
             <div className="mt-2 flex justify-center gap-2 sm:gap-3">
               <Button size="hero" to="/signup" iconRight={<ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />}>
                 Open my account
@@ -234,7 +234,7 @@ export default function Welcome() {
       </section>
 
       <footer className="relative border-t border-stroke">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 text-[12.5px] text-ink-3 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mx-auto flex flex-col gap-4 px-5 py-8 text-[0.78125rem] text-ink-3 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
           <p className="max-w-xl leading-relaxed lg:max-w-none">
             © {new Date().getFullYear()} {s.company.legalName} · {s.company.rcNumber}. Kudi9ja is a product of {s.company.legalName}.
           </p>
@@ -271,7 +271,7 @@ function SiteHeader({ supportEmail }: { supportEmail: string }) {
         solid ? 'border-b border-stroke bg-canvas/80 backdrop-blur-xl' : 'dark border-b border-transparent',
       )}
     >
-      <div className={cn('relative mx-auto flex max-w-6xl items-center justify-between px-5 transition-[padding] duration-500 sm:px-8', solid ? 'py-3' : 'py-5')}>
+      <div className={cn('relative mx-auto flex items-center justify-between px-5 transition-[padding] duration-500 sm:px-8', solid ? 'py-3' : 'py-5')}>
         <BrandLogo height={solid ? 34 : 40} className="transition-[height] duration-500" />
         {/* Phones: everything sits behind one menu button so the bar doesn't overflow. */}
         <button
@@ -285,10 +285,10 @@ function SiteHeader({ supportEmail }: { supportEmail: string }) {
         </button>
         {menu && (
           <div className="absolute inset-x-5 top-full mt-2 animate-rise rounded-2xl border border-stroke bg-surface p-2 shadow-card md:hidden">
-            <Link to="/legal" className="block rounded-xl px-4 py-3 text-[15px] font-semibold text-ink-2 hover:bg-surface-alt hover:text-ink">
+            <Link to="/legal" className="block rounded-xl px-4 py-3 text-[0.9375rem] font-semibold text-ink-2 hover:bg-surface-alt hover:text-ink">
               How it works
             </Link>
-            <a href={`mailto:${supportEmail}`} className="block rounded-xl px-4 py-3 text-[15px] font-semibold text-ink-2 hover:bg-surface-alt hover:text-ink">
+            <a href={`mailto:${supportEmail}`} className="block rounded-xl px-4 py-3 text-[0.9375rem] font-semibold text-ink-2 hover:bg-surface-alt hover:text-ink">
               Contact us
             </a>
             <div className="mt-2 grid gap-2 border-t border-stroke p-2 pt-4">
@@ -302,10 +302,10 @@ function SiteHeader({ supportEmail }: { supportEmail: string }) {
           </div>
         )}
         <nav className="hidden items-center gap-2 md:flex">
-          <Link to="/legal" className="px-3 py-2 text-[13.5px] font-semibold text-ink-2 transition hover:text-ink">
+          <Link to="/legal" className="px-3 py-2 text-[0.84375rem] font-semibold text-ink-2 transition hover:text-ink">
             How it works
           </Link>
-          <a href={`mailto:${supportEmail}`} className="px-3 py-2 text-[13.5px] font-semibold text-ink-2 transition hover:text-ink">
+          <a href={`mailto:${supportEmail}`} className="px-3 py-2 text-[0.84375rem] font-semibold text-ink-2 transition hover:text-ink">
             Contact us
           </a>
           <Button variant="ghost" size="sm" to="/signin" className="bg-surface/60 backdrop-blur">
@@ -333,7 +333,7 @@ function Hero() {
   }
 
   return (
-    <section className="relative isolate flex min-h-[min(100svh,1000px)] flex-col overflow-hidden">
+    <section className="relative isolate flex min-h-[min(100svh,62.5rem)] flex-col overflow-hidden">
       {/* Photographs, always on dark */}
       <div className="dark absolute inset-0 -z-10 bg-canvas" aria-hidden>
         {HERO_SLIDES.map((slide, i) => (
@@ -358,7 +358,7 @@ function Hero() {
         {/* Darkest behind the words, lighter where the people are */}
         <div className="absolute inset-0 bg-gradient-to-r from-[rgb(7_6_6/0.94)] via-[rgb(7_6_6/0.7)] to-[rgb(7_6_6/0.25)] lg:from-[rgb(7_6_6/0.9)] lg:from-25% lg:via-[rgb(7_6_6/0.35)] lg:via-55% lg:to-[rgb(7_6_6/0.1)]" />
         <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[rgb(7_6_6/0.7)] to-transparent" />
-        <div className="absolute -left-40 top-1/4 h-[560px] w-[560px] rounded-full bg-[rgb(241_168_59/0.14)] blur-[140px]" />
+        <div className="absolute -left-40 top-1/4 h-[35rem] w-[35rem] rounded-full bg-[rgb(241_168_59/0.14)] blur-[8.75rem]" />
         {/* Film grain, so the gradients don't band */}
         <div
           className="absolute inset-0 opacity-[0.06] mix-blend-overlay"
@@ -371,14 +371,14 @@ function Hero() {
       {/* Melts the photo into the page, in whichever theme the page is in */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-canvas to-transparent" aria-hidden />
 
-      <div className="dark relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 pb-28 pt-32 text-ink sm:px-8 lg:pt-36">
+      <div className="dark relative mx-auto flex w-full flex-1 flex-col justify-center px-5 pb-28 pt-32 text-ink sm:px-8 lg:pt-36">
         <div className="max-w-2xl">
-          <PromiseHeading className="animate-rise text-[42px] leading-[1.04] [animation-delay:120ms] sm:text-[64px] lg:text-[72px]" />
-          <p className="mt-6 max-w-xl animate-rise text-[17.6px] leading-relaxed text-white/90 [animation-delay:240ms]">
+          <PromiseHeading className="animate-rise text-[2.625rem] leading-[1.04] [animation-delay:120ms] sm:text-[4rem] lg:text-[4.5rem]" />
+          <p className="mt-6 max-w-xl animate-rise text-[1.1rem] leading-relaxed text-white/90 [animation-delay:240ms]">
             At Kudi9ja, we provide flexible financing solutions designed to meet your needs, with competitive monthly interest rates that make
             repayment easy and convenient.
           </p>
-          <p className="mt-4 max-w-xl animate-rise text-[17.6px] leading-relaxed text-white/90 [animation-delay:320ms]">
+          <p className="mt-4 max-w-xl animate-rise text-[1.1rem] leading-relaxed text-white/90 [animation-delay:320ms]">
             Money for the needs that can’t wait for month end, paid straight into your Kudi9ja wallet, with a repayment plan that is clear from
             day one.
           </p>
@@ -390,7 +390,7 @@ function Hero() {
               I already have an account
             </Button>
           </div>
-          <div className="mt-10 flex animate-rise flex-wrap gap-x-7 gap-y-3 text-[13px] text-white/80 [animation-delay:520ms]">
+          <div className="mt-10 flex animate-rise flex-wrap gap-x-7 gap-y-3 text-[0.8125rem] text-white/80 [animation-delay:520ms]">
             {TRUST.map(([Icon, label]) => (
               <span key={label} className="flex items-center gap-2">
                 <Icon className="h-4 w-4 text-gold" /> {label}
@@ -401,7 +401,7 @@ function Hero() {
       </div>
 
       {/* Slide picker with a filling progress bar, and a nudge to scroll */}
-      <div className="dark absolute inset-x-0 bottom-8 mx-auto flex max-w-6xl items-center justify-between px-5 sm:px-8">
+      <div className="dark absolute inset-x-0 bottom-8 mx-auto flex items-center justify-between px-5 sm:px-8">
         <div className="flex gap-2">
           {HERO_SLIDES.map((slide, i) => (
             <button
@@ -428,7 +428,7 @@ function TrustMarquee() {
   const row = (hidden?: boolean) => (
     <div className="flex shrink-0 items-center" aria-hidden={hidden}>
       {items.map((label) => (
-        <span key={label} className="flex items-center gap-6 whitespace-nowrap px-6 text-[13px] font-bold uppercase tracking-[0.16em] text-ink-2">
+        <span key={label} className="flex items-center gap-6 whitespace-nowrap px-6 text-[0.8125rem] font-bold uppercase tracking-[0.16em] text-ink-2">
           <BrandMark size={16} /> {label}
         </span>
       ))}
@@ -471,12 +471,12 @@ function Product({
       <p className="eyebrow relative mt-6 text-gold">{eyebrow}</p>
       <h3 className="relative mt-1.5 text-xl font-extrabold tracking-[-0.02em]">{title}</h3>
       <div className="relative mt-5 flex items-baseline gap-3 border-y border-stroke py-4">
-        <span className="num text-[30px] font-extrabold tracking-[-0.03em] gold-text">{stat}</span>
-        <span className="text-[12.5px] text-ink-3">{statLabel}</span>
+        <span className="num text-[1.875rem] font-extrabold tracking-[-0.03em] gold-text">{stat}</span>
+        <span className="text-[0.78125rem] text-ink-3">{statLabel}</span>
       </div>
       <ul className="relative mt-5 space-y-2.5">
         {points.map((p) => (
-          <li key={p} className="flex gap-2.5 text-[13.5px] text-ink-2">
+          <li key={p} className="flex gap-2.5 text-[0.84375rem] text-ink-2">
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" /> {p}
           </li>
         ))}

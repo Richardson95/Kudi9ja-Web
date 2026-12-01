@@ -266,11 +266,11 @@ export function FaceCheckStep({ draft, next }: StepProps) {
           <>
             <div className="pointer-events-none absolute inset-[12%] rounded-[45%] border-4 border-gold/70" />
             <div className="absolute inset-x-0 bottom-0 bg-canvas/80 p-4 text-center backdrop-blur">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-gold">
+              <p className="text-[0.6875rem] font-extrabold uppercase tracking-[0.14em] text-gold">
                 {phase === 'loading' ? 'Starting camera…' : `Step ${index + 1} of 3`}
               </p>
               {phase === 'running' && <p className="mt-1 text-lg font-extrabold">{PROMPT[ORDER[index]!]}</p>}
-              {hint && <p className="mt-1 text-[13px] text-danger">{hint}</p>}
+              {hint && <p className="mt-1 text-[0.8125rem] text-danger">{hint}</p>}
             </div>
           </>
         )}
@@ -282,7 +282,7 @@ export function FaceCheckStep({ draft, next }: StepProps) {
             <div className={cn('h-16 w-16 overflow-hidden rounded-2xl border-2', photos[p] ? 'border-success' : 'border-stroke')}>
               {photos[p] ? <img src={photos[p]} alt="" className="h-full w-full -scale-x-100 object-cover" /> : null}
             </div>
-            <p className="mt-1 text-[11px] font-semibold text-ink-2">{p === 'BLINK' ? 'Blink' : p === 'TURN' ? 'Turn' : 'Mouth'}</p>
+            <p className="mt-1 text-[0.6875rem] font-semibold text-ink-2">{p === 'BLINK' ? 'Blink' : p === 'TURN' ? 'Turn' : 'Mouth'}</p>
           </div>
         ))}
       </div>

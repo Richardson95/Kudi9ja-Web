@@ -39,11 +39,11 @@ export default function LegalIndex({ embedded }: { embedded?: boolean }) {
               {doc ? (
                 <>
                   <h2 className="mt-4 text-lg font-extrabold">{doc.title}</h2>
-                  <p className="mt-1.5 flex-1 text-[13.5px] leading-relaxed text-ink-2">{doc.summary}</p>
-                  <p className="mt-4 text-[12px] text-ink-3">
+                  <p className="mt-1.5 flex-1 text-[0.84375rem] leading-relaxed text-ink-2">{doc.summary}</p>
+                  <p className="mt-4 text-[0.75rem] text-ink-3">
                     v{doc.version} · {asDay(doc.effectiveFrom)} · {doc.readMinutes} min read
                   </p>
-                  <span className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-bold text-gold">
+                  <span className="mt-3 inline-flex items-center gap-1.5 text-[0.8125rem] font-bold text-gold">
                     Read it <ArrowRight className="h-4 w-4" />
                   </span>
                 </>
@@ -52,7 +52,7 @@ export default function LegalIndex({ embedded }: { embedded?: boolean }) {
                   <Skeleton className="h-5 w-2/3" />
                   <Skeleton className="h-4 w-full" />
                   <Skeleton className="h-4 w-5/6" />
-                  {!isLoading && <p className="text-[12.5px] text-ink-3">Could not load this document.</p>}
+                  {!isLoading && <p className="text-[0.78125rem] text-ink-3">Could not load this document.</p>}
                 </div>
               )}
             </Card>
@@ -62,8 +62,8 @@ export default function LegalIndex({ embedded }: { embedded?: boolean }) {
       <Card className="mt-6">
         <p className="eyebrow">The company behind Kudi9ja</p>
         <p className="mt-2 font-bold">{s.company.legalName}</p>
-        <p className="text-[13.5px] text-ink-2">{s.company.rcNumber} · Lagos, Nigeria</p>
-        <div className="mt-4 grid gap-2 text-[13px] sm:grid-cols-3">
+        <p className="text-[0.84375rem] text-ink-2">{s.company.rcNumber} · Lagos, Nigeria</p>
+        <div className="mt-4 grid gap-2 text-[0.8125rem] sm:grid-cols-3">
           <a href={`mailto:${s.company.legalEmail}`} className="text-ink-2 hover:text-gold">
             <span className="block font-bold text-ink">{s.company.legalEmail}</span>Terms and agreements
           </a>
@@ -81,13 +81,13 @@ export default function LegalIndex({ embedded }: { embedded?: boolean }) {
   if (embedded) return content;
   return (
     <div className="min-h-screen bg-canvas">
-      <header className="mx-auto flex max-w-5xl items-center justify-between px-5 py-5 sm:px-8">
+      <header className="mx-auto flex items-center justify-between px-5 py-5 sm:px-8">
         <BrandLogo height={36} to="/" />
-        <Link to="/signin" className="text-[13.5px] font-bold text-gold hover:underline">
+        <Link to="/signin" className="text-[0.84375rem] font-bold text-gold hover:underline">
           Sign in
         </Link>
       </header>
-      <main className="mx-auto max-w-5xl px-5 pb-16 pt-4 sm:px-8">{content}</main>
+      <main className="mx-auto px-5 pb-16 pt-4 sm:px-8">{content}</main>
     </div>
   );
 }

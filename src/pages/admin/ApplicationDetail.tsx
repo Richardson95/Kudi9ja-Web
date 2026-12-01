@@ -280,7 +280,7 @@ function ChangeTerms({ a, terms, onClose, onSent }: { a: AdminApplicationDetail;
             ]}
           />
         )}
-        {valid && !changed && <p className="text-[12.5px] text-ink-3">Change at least one of the four to send an offer.</p>}
+        {valid && !changed && <p className="text-[0.78125rem] text-ink-3">Change at least one of the four to send an offer.</p>}
       </div>
     </Modal>
   );

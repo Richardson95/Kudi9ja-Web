@@ -116,7 +116,7 @@ export default function PayIn() {
           ) : (
             <QuickAmounts amounts={[5000, 10000, 20000, 50000, 100000]} onPick={(n) => setAmount(formatAmountInput(String(n)))} />
           )}
-          {problem && <p className="text-center text-[13px] font-semibold text-danger">{problem}</p>}
+          {problem && <p className="text-center text-[0.8125rem] font-semibold text-danger">{problem}</p>}
 
           {value > 0 && !problem && (
             <DetailRows
@@ -132,7 +132,7 @@ export default function PayIn() {
             Continue to Paystack
           </Button>
 
-          <div className="grid gap-3 border-t border-stroke pt-5 text-[12.5px] text-ink-3 sm:grid-cols-3">
+          <div className="grid gap-3 border-t border-stroke pt-5 text-[0.78125rem] text-ink-3 sm:grid-cols-3">
             <Point icon={<ShieldCheck className="h-4 w-4" />} text="Card details go to Paystack, never to Kudi9ja." />
             <Point icon={<CreditCard className="h-4 w-4" />} text="Card, bank transfer, USSD or bank app." />
             <Point icon={<WalletIcon className="h-4 w-4" />} text="Credited the moment Paystack confirms it." />

@@ -34,7 +34,7 @@ export default function Privacy() {
 
       <Card>
         <SectionHeader title="A copy of your data" />
-        <p className="text-[13.5px] text-ink-2">
+        <p className="text-[0.84375rem] text-ink-2">
           Everything we hold about you — your profile, transactions, savings, loans, card payments, agreements and signature, loan groups,
           notifications, and your Help &amp; complaints conversations — in one file you can keep. Files you sent in a conversation are listed by name;
           open them from Help &amp; complaints.
@@ -120,13 +120,13 @@ function CloseAccount({ open, onClose }: { open: boolean; onClose: () => void })
     >
       {sent ? (
         <div className="space-y-4">
-          <p className="text-center text-[13px] text-ink-3">Code sent to {maskEmail(profile.email)}</p>
+          <p className="text-center text-[0.8125rem] text-ink-3">Code sent to {maskEmail(profile.email)}</p>
           <OtpInput value={code} onChange={setCode} autoFocus />
           <Input label="Your password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
           <Textarea label="Why are you leaving?" value={reason} onChange={(e) => setReason(e.target.value)} rows={3} maxLength={500} />
         </div>
       ) : (
-        <p className="text-[13.5px] text-ink-2">
+        <p className="text-[0.84375rem] text-ink-2">
           Once closed you cannot sign in again, and this account number cannot be reused. You are taken out of any loan group, and any open
           conversation with us is closed. Your transaction records and your conversations with us, with the files in them, are kept for the period
           the law requires, then deleted.

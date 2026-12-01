@@ -66,7 +66,7 @@ export default function LoanDetail() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
+    <div className="mx-auto space-y-6">
       <PageHeader back="/app/loans" backLabel="Loans" eyebrow="Loan" title={l.purpose} actions={<Pill tone={loanTone(l.status)}>{l.statusLabel}</Pill>} />
 
       {(l.status === 'OVERDUE' || l.lateChargePerDay > 0) && (
@@ -82,11 +82,11 @@ export default function LoanDetail() {
           <ProgressRing value={l.repaymentProgress} size={150} tone={l.status === 'REPAID' ? 'success' : l.status === 'OVERDUE' ? 'danger' : 'gold'}>
             <div className="text-center">
               <p className="num text-2xl font-extrabold">{Math.round(l.repaymentProgress * 100)}%</p>
-              <p className="text-[11px] text-ink-3">repaid</p>
+              <p className="text-[0.6875rem] text-ink-3">repaid</p>
             </div>
           </ProgressRing>
           <div className="flex-1 text-center sm:text-left">
-            <p className="text-[13px] text-ink-3">{open ? 'Still owed' : 'Loan closed'}</p>
+            <p className="text-[0.8125rem] text-ink-3">{open ? 'Still owed' : 'Loan closed'}</p>
             <p className="num text-4xl font-extrabold">{naira(l.outstanding)}</p>
             {next && open && (
               <p className="mt-1 text-sm text-ink-2">
@@ -153,7 +153,7 @@ export default function LoanDetail() {
               <li key={r.number} className="flex items-center gap-3 px-5 py-3">
                 <span
                   className={cn(
-                    'grid h-8 w-8 shrink-0 place-items-center rounded-full text-[12px] font-extrabold',
+                    'grid h-8 w-8 shrink-0 place-items-center rounded-full text-[0.75rem] font-extrabold',
                     r.status === 'PAID' ? 'bg-success/15 text-success' : r.status === 'OVERDUE' ? 'bg-danger/15 text-danger' : 'bg-surface-alt text-ink-2',
                   )}
                 >
@@ -161,8 +161,8 @@ export default function LoanDetail() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold">{asDay(r.dueDate)}</p>
-                  {r.fee > 0 && <p className="text-[12px] text-ink-3">{naira(r.base)} + {naira(r.fee)} transaction fee</p>}
-                  {r.amountPaid > 0 && r.status !== 'PAID' && <p className="text-[12px] text-ink-3">{naira(r.amountPaid)} paid</p>}
+                  {r.fee > 0 && <p className="text-[0.75rem] text-ink-3">{naira(r.base)} + {naira(r.fee)} transaction fee</p>}
+                  {r.amountPaid > 0 && r.status !== 'PAID' && <p className="text-[0.75rem] text-ink-3">{naira(r.amountPaid)} paid</p>}
                 </div>
                 <p className="num text-sm font-bold">{naira(r.amount)}</p>
                 <Pill tone={instalmentTone(r.status)}>{instalmentLabel(r.status)}</Pill>
@@ -185,7 +185,7 @@ export default function LoanDetail() {
       >
         <AmountInput value={amount} onChange={setAmount} autoFocus />
         {value > balance && (
-          <p className="mt-3 text-center text-[13px] text-danger">
+          <p className="mt-3 text-center text-[0.8125rem] text-danger">
             Your wallet is short. <Link to={payLink(value)} className="font-bold underline">Pay with Paystack instead</Link>.
           </p>
         )}

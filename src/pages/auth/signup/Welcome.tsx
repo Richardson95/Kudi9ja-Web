@@ -23,13 +23,13 @@ export function Welcome({ session, record, onContinue }: { session: SessionRespo
             <CheckCircle2 className="h-12 w-12" />
           </span>
         </div>
-        <h1 className="text-[32px] font-extrabold tracking-[-0.03em]">Welcome to Kudi9ja, {firstName(session.profile.fullName)}</h1>
+        <h1 className="text-[2rem] font-extrabold tracking-[-0.03em]">Welcome to Kudi9ja, {firstName(session.profile.fullName)}</h1>
         <p className="mt-2 text-ink-2">Your account is open and your agreements are signed.</p>
 
         <Card className="mt-8 text-left" gradient accent="gold">
           <div className="mb-4 flex items-center justify-between gap-3">
             <div>
-              <p className="text-[12px] text-ink-3">Your customer reference</p>
+              <p className="text-[0.75rem] text-ink-3">Your customer reference</p>
               <p className="font-mono text-xl font-bold text-gold">{ref}</p>
             </div>
             <CopyButton value={ref} label="Reference copied" />
@@ -40,7 +40,7 @@ export function Welcome({ session, record, onContinue }: { session: SessionRespo
               ...record.documents.map((d) => [d.title, `v${d.version} · accepted`] as const),
             ]}
           />
-          <p className="mt-4 text-[12.5px] leading-relaxed text-ink-3">
+          <p className="mt-4 text-[0.78125rem] leading-relaxed text-ink-3">
             Your reference is how we match a bank transfer to you. It is not an account number — Kudi9ja issues none.
           </p>
         </Card>

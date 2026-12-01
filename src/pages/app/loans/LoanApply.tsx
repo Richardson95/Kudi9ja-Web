@@ -161,7 +161,7 @@ export default function LoanApply() {
         {STEPS.map((label, i) => (
           <li key={label} className="text-center">
             <div className={cn('h-1.5 rounded-full', i < step ? 'bg-success' : i === step ? 'gold-gradient' : 'bg-surface-high')} />
-            <span className={cn('mt-1.5 block text-[11.5px] font-semibold', i === step ? 'text-gold' : 'text-ink-3')}>{label}</span>
+            <span className={cn('mt-1.5 block text-[0.71875rem] font-semibold', i === step ? 'text-gold' : 'text-ink-3')}>{label}</span>
           </li>
         ))}
       </ol>
@@ -182,7 +182,7 @@ export default function LoanApply() {
               </div>
               <NumberField label="Months" value={term} min={e?.minMonths ?? 1} max={e?.maxMonths ?? s.lending.maxTenureMonths} onChange={setTerm} />
               {frequency === 'WEEKLY' && term > 0 && (
-                <p className="mt-1.5 text-[12px] text-ink-3">
+                <p className="mt-1.5 text-[0.75rem] text-ink-3">
                   {monthsLabel(term)} is {loanLength(frequency, term)}.
                 </p>
               )}
@@ -196,7 +196,7 @@ export default function LoanApply() {
                   options={offered.map((f) => ({ value: f, label: f === 'WEEKLY' ? 'Weekly' : 'Monthly' }))}
                 />
               </div>
-              <p className="mt-1.5 text-[12px] text-ink-3">
+              <p className="mt-1.5 text-[0.75rem] text-ink-3">
                 {`${instalmentsPhrase(frequency, term)}, the first ${frequency === 'WEEKLY' ? 'a week' : 'a month'} after the money reaches your wallet.`}
               </p>
             </div>
@@ -341,7 +341,7 @@ export default function LoanApply() {
           )}
         </div>
       </Card>
-      <p className="mt-4 flex items-center justify-center gap-1.5 text-[12px] text-ink-3">
+      <p className="mt-4 flex items-center justify-center gap-1.5 text-[0.75rem] text-ink-3">
         <Check className="h-3.5 w-3.5 text-success" /> Your documents are seen only by the people reviewing your application.
       </p>
     </div>

@@ -31,7 +31,7 @@ export default function LegalDocumentPage({ embedded }: { embedded?: boolean }) 
           </Button>
         }
       />
-      <div className="grid gap-10 lg:grid-cols-[220px_minmax(0,1fr)]">
+      <div className="grid gap-10 lg:grid-cols-[13.75rem_minmax(0,1fr)]">
         <aside className="hidden lg:block">
           <div className="sticky top-24">
             <p className="eyebrow mb-2 px-2">Contents</p>
@@ -39,7 +39,7 @@ export default function LegalDocumentPage({ embedded }: { embedded?: boolean }) 
           </div>
         </aside>
         <article className="max-w-3xl">
-          <p className="mb-8 rounded-2xl border border-stroke bg-surface p-5 text-[15px] leading-relaxed text-ink-2">{doc.summary}</p>
+          <p className="mb-8 rounded-2xl border border-stroke bg-surface p-5 text-[0.9375rem] leading-relaxed text-ink-2">{doc.summary}</p>
           <LegalBody doc={doc} />
         </article>
       </div>
@@ -49,13 +49,13 @@ export default function LegalDocumentPage({ embedded }: { embedded?: boolean }) 
   if (embedded) return content;
   return (
     <div className="min-h-screen bg-canvas">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
+      <header className="mx-auto flex items-center justify-between px-5 py-5 sm:px-8">
         <BrandLogo height={36} to="/" />
-        <Link to="/signin" className="text-[13.5px] font-bold text-gold hover:underline">
+        <Link to="/signin" className="text-[0.84375rem] font-bold text-gold hover:underline">
           Sign in
         </Link>
       </header>
-      <main className="mx-auto max-w-6xl px-5 pb-16 pt-4 sm:px-8">{content}</main>
+      <main className="mx-auto px-5 pb-16 pt-4 sm:px-8">{content}</main>
     </div>
   );
 }

@@ -72,7 +72,7 @@ export default function Signup() {
         <div className="night-gradient absolute inset-0" />
       </div>
       <header className="sticky top-0 z-20 border-b border-stroke/60 bg-canvas/85 backdrop-blur-xl">
-        <div className="mx-auto max-w-5xl px-5 py-4 sm:px-8">
+        <div className="mx-auto px-5 py-4 sm:px-8">
           <div className="flex items-center gap-4">
             <button
               type="button"
@@ -83,7 +83,7 @@ export default function Signup() {
               <ArrowLeft className="h-5 w-5" />
             </button>
             <div className="min-w-0 flex-1">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-gold">
+              <p className="text-[0.6875rem] font-extrabold uppercase tracking-[0.14em] text-gold">
                 Step {step + 1} of {total}
               </p>
               <p className="truncate text-lg font-extrabold">{STEP_TITLES[step]}</p>
@@ -101,14 +101,14 @@ export default function Signup() {
         </div>
       </header>
 
-      <div className="mx-auto grid max-w-5xl gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[220px_minmax(0,1fr)]">
+      <div className="mx-auto grid gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[13.75rem_minmax(0,1fr)]">
         <aside className="hidden lg:block">
           <ol className="sticky top-32 space-y-1 rounded-2xl border border-stroke/60 bg-canvas/60 p-2 backdrop-blur-xl">
             {STEP_TITLES.map((t, i) => (
-              <li key={t} className={cn('flex items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-semibold', i === step ? 'bg-gold/10 text-gold' : i < step ? 'text-ink-2' : 'text-ink-3')}>
+              <li key={t} className={cn('flex items-center gap-3 rounded-xl px-3 py-2 text-[0.8125rem] font-semibold', i === step ? 'bg-gold/10 text-gold' : i < step ? 'text-ink-2' : 'text-ink-3')}>
                 <span
                   className={cn(
-                    'grid h-6 w-6 shrink-0 place-items-center rounded-full text-[11px] font-extrabold',
+                    'grid h-6 w-6 shrink-0 place-items-center rounded-full text-[0.6875rem] font-extrabold',
                     i < step ? 'bg-success text-white' : i === step ? 'gold-gradient text-on-gold' : 'border border-stroke',
                   )}
                 >

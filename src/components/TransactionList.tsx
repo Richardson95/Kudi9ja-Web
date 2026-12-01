@@ -13,9 +13,9 @@ export function TransactionRow({ tx, hidden, linkTo }: { tx: Transaction; hidden
         <Icon />
       </IconBadge>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-[14px] font-semibold">{tx.description}</p>
+        <p className="truncate text-[0.875rem] font-semibold">{tx.description}</p>
         <div className="mt-0.5 flex items-center gap-2">
-          <span className="text-[12px] text-ink-3">{relative(tx.occurredAt)}</span>
+          <span className="text-[0.75rem] text-ink-3">{relative(tx.occurredAt)}</span>
           {tx.status !== 'SUCCESSFUL' && (
             <Pill tone={tx.status === 'PENDING' ? 'gold' : 'danger'}>{tx.status === 'PENDING' ? 'Pending' : 'Reversed'}</Pill>
           )}
@@ -23,7 +23,7 @@ export function TransactionRow({ tx, hidden, linkTo }: { tx: Transaction; hidden
       </div>
       <p
         className={cn(
-          'num shrink-0 text-[14.5px] font-extrabold',
+          'num shrink-0 text-[0.90625rem] font-extrabold',
           tx.status === 'REVERSED' && 'text-ink-3 line-through',
           tx.status !== 'REVERSED' && (tx.credit ? 'text-success' : 'text-ink'),
         )}

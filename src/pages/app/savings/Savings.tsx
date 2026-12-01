@@ -110,25 +110,25 @@ export {};
 //             <p className="truncate font-bold">{p.title}</p>
 //             <Pill tone={planTone(p.status)}>{p.statusLabel}</Pill>
 //           </div>
-//           <p className="text-[12.5px] text-ink-3">
+//           <p className="text-[0.78125rem] text-ink-3">
 //             {p.typeLabel} · {rateOf(p.annualRate)} · {p.mature ? 'matured' : `matures ${asDay(p.maturityDate)}`}
 //           </p>
 //         </div>
 //       </div>
 //       <div className="mt-4 flex items-end justify-between">
 //         <div>
-//           <p className="text-[12px] text-ink-3">{isTarget ? 'Saved so far' : 'Locked'}</p>
+//           <p className="text-[0.75rem] text-ink-3">{isTarget ? 'Saved so far' : 'Locked'}</p>
 //           <p className="num text-xl font-extrabold">{hidden ? '₦ ••••' : naira(p.principal)}</p>
 //         </div>
 //         <div className="text-right">
-//           <p className="text-[12px] text-ink-3">{isTarget ? 'Goal' : 'At maturity'}</p>
+//           <p className="text-[0.75rem] text-ink-3">{isTarget ? 'Goal' : 'At maturity'}</p>
 //           <p className="num text-sm font-bold text-success">
 //             {hidden ? '₦ ••••' : naira(isTarget ? (p.targetAmount ?? 0) : p.valueAtMaturity)}
 //           </p>
 //         </div>
 //       </div>
 //       <ProgressBar className="mt-3" value={isTarget ? p.goalProgress : p.progress} tone={p.mature ? 'success' : 'gold'} />
-//       <p className="mt-1.5 text-[11.5px] text-ink-3">
+//       <p className="mt-1.5 text-[0.71875rem] text-ink-3">
 //         {isTarget
 //           ? `${Math.round(p.goalProgress * 100)}% of goal${p.autoEnabled && p.nextAutoRun ? ` · next auto-save ${asDay(p.nextAutoRun)}` : ''}`
 //           : p.mature

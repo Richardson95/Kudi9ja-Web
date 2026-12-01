@@ -30,14 +30,14 @@ export function AuthShell({ children, wide }: { children: ReactNode; wide?: bool
         <div className="absolute inset-0 bg-gradient-to-r from-canvas/90 from-30% via-canvas/55 via-60% to-canvas/15" />
         <div className="absolute inset-0 bg-gradient-to-t from-canvas/90 via-transparent to-canvas/60" />
         <div className="night-gradient absolute inset-0" />
-        <div className="absolute -left-32 top-1/3 h-[520px] w-[520px] rounded-full bg-gold/10 blur-[120px]" />
+        <div className="absolute -left-32 top-1/3 h-[32.5rem] w-[32.5rem] rounded-full bg-gold/10 blur-[7.5rem]" />
         <div className="relative flex flex-1 flex-col px-14 py-12">
           <BrandLogo height={48} to="/" />
           <div className="my-auto max-w-md py-12">
-            <PromiseHeading as="h2" className="text-[40px] leading-[1.08]" />
+            <PromiseHeading as="h2" className="text-[2.5rem] leading-[1.08]" />
             <PromiseList className="mt-9" />
           </div>
-          <p className="flex items-center gap-2 text-[12px] text-ink-3">
+          <p className="flex items-center gap-2 text-[0.75rem] text-ink-3">
             <Lock className="h-3.5 w-3.5" /> {s.company.legalName} · {s.company.rcNumber}
           </p>
         </div>
@@ -48,10 +48,10 @@ export function AuthShell({ children, wide }: { children: ReactNode; wide?: bool
         <div className="relative flex items-center justify-between px-5 py-5 sm:px-8 lg:hidden">
           <BrandLogo height={34} to="/" />
         </div>
-        <div className={`relative mx-auto flex w-full flex-1 flex-col justify-center px-5 pb-12 sm:px-8 ${wide ? 'max-w-2xl' : 'max-w-[440px]'}`}>
+        <div className={`relative mx-auto flex w-full flex-1 flex-col justify-center px-5 pb-12 sm:px-8 ${wide ? 'max-w-2xl' : 'max-w-[27.5rem]'}`}>
           {children}
         </div>
-        <footer className="relative px-5 pb-6 text-center text-[11.5px] text-ink-3 sm:px-8">
+        <footer className="relative px-5 pb-6 text-center text-[0.71875rem] text-ink-3 sm:px-8">
           <Link to="/legal" className="hover:text-gold">
             Terms, privacy and lending agreement
           </Link>

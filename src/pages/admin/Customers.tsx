@@ -127,7 +127,7 @@ export default function Customers() {
           ]}
         />
         <Input
-          wrapperClassName="min-w-[220px] flex-1"
+          wrapperClassName="min-w-[13.75rem] flex-1"
           placeholder="Name, email, phone or account number"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -167,8 +167,8 @@ export default function Customers() {
             ))}
           </div>
         ) : rows.length ? (
-          <table className="w-full min-w-[820px] text-left text-sm">
-            <thead className="border-b border-stroke text-[12px] uppercase tracking-wide text-ink-3">
+          <table className="w-full min-w-[51.25rem] text-left text-sm">
+            <thead className="border-b border-stroke text-[0.75rem] uppercase tracking-wide text-ink-3">
               <tr>
                 <th className="px-4 py-3 font-semibold">Customer</th>
                 <th className="px-4 py-3 font-semibold">Account</th>
@@ -186,12 +186,12 @@ export default function Customers() {
                       <Avatar name={r.name} size={34} />
                       <span className="min-w-0">
                         <span className="block truncate font-bold hover:text-gold">{r.name}</span>
-                        <span className="block truncate text-[12px] text-ink-3">{r.contact}</span>
+                        <span className="block truncate text-[0.75rem] text-ink-3">{r.contact}</span>
                       </span>
                     </Link>
                   </td>
                   <td className="px-4 py-3">
-                    {r.account ? <span className="font-mono text-[12.5px] text-gold">{r.account}</span> : <Pill tone="info">Not signed up</Pill>}
+                    {r.account ? <span className="font-mono text-[0.78125rem] text-gold">{r.account}</span> : <Pill tone="info">Not signed up</Pill>}
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap gap-1">
@@ -203,15 +203,15 @@ export default function Customers() {
                               </Pill>
                             </Link>
                           ))
-                        : <span className="text-[12px] text-ink-3">—</span>}
+                        : <span className="text-[0.75rem] text-ink-3">—</span>}
                     </div>
                   </td>
-                  <td className="px-4 py-3">{r.status ? <Pill tone={r.status.tone}>{r.status.label}</Pill> : <span className="text-[12px] text-ink-3">Loan on file</span>}</td>
+                  <td className="px-4 py-3">{r.status ? <Pill tone={r.status.tone}>{r.status.label}</Pill> : <span className="text-[0.75rem] text-ink-3">Loan on file</span>}</td>
                   <td className="px-4 py-3 text-right">
                     <span className="num block font-bold">{naira(r.money.value)}</span>
-                    <span className="text-[11.5px] text-ink-3">{r.money.label}</span>
+                    <span className="text-[0.71875rem] text-ink-3">{r.money.label}</span>
                   </td>
-                  <td className="px-4 py-3 text-[12px] text-ink-3">{r.when}</td>
+                  <td className="px-4 py-3 text-[0.75rem] text-ink-3">{r.when}</td>
                 </tr>
               ))}
             </tbody>

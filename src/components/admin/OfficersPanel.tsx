@@ -53,7 +53,7 @@ export function OfficersPanel({ target }: { target: Target }) {
                 <p className="truncate text-sm font-bold">
                   {o.name} {o.lead && <Pill className="ml-1">Lead</Pill>} {!o.stillOnTeam && <Pill tone="danger" className="ml-1">Left the team</Pill>}
                 </p>
-                <p className="truncate text-[12px] text-ink-3">
+                <p className="truncate text-[0.75rem] text-ink-3">
                   {o.email}
                   {o.phone ? ` · ${o.phone}` : ''} · since {asDay(o.assignedAt)}
                 </p>
@@ -84,9 +84,9 @@ export function OfficersPanel({ target }: { target: Target }) {
           ))}
         </ul>
       ) : (
-        <p className="text-[13px] text-ink-3">No loan officer yet. One is assigned automatically when a loan is approved or entered.</p>
+        <p className="text-[0.8125rem] text-ink-3">No loan officer yet. One is assigned automatically when a loan is approved or entered.</p>
       )}
-      {officers.length === 1 && <p className="mt-2 text-[11.5px] text-ink-3">Every borrower keeps at least one officer.</p>}
+      {officers.length === 1 && <p className="mt-2 text-[0.71875rem] text-ink-3">Every borrower keeps at least one officer.</p>}
       <AddOfficers open={adding} onClose={() => setAdding(false)} target={target} existing={officers.map((o) => o.officerId)} onDone={refresh} />
     </Card>
   );
@@ -167,7 +167,7 @@ export function OfficerChecklist({
   loading?: boolean;
 }) {
   if (loading) return <Skeleton className="h-24 w-full" />;
-  if (!options.length) return <p className="text-[13px] text-ink-3">Everyone who can be an officer is already on this borrower.</p>;
+  if (!options.length) return <p className="text-[0.8125rem] text-ink-3">Everyone who can be an officer is already on this borrower.</p>;
   return (
     <ul className="max-h-72 space-y-1.5 overflow-y-auto">
       {options.map((o) => {
@@ -185,7 +185,7 @@ export function OfficerChecklist({
                 <p className="truncate text-sm font-bold">
                   {o.name} {index === 0 && picked.length > 1 && <Pill className="ml-1">First</Pill>}
                 </p>
-                <p className="truncate text-[12px] text-ink-3">
+                <p className="truncate text-[0.75rem] text-ink-3">
                   {o.roleLabel} · {formatNumber(o.borrowers)} borrower{o.borrowers === 1 ? '' : 's'}
                 </p>
               </div>

@@ -31,12 +31,12 @@ export default function Support() {
 
   return (
     <div className="h-full">
-      <div className="grid h-full lg:grid-cols-[340px_1fr]">
+      <div className="grid h-full lg:grid-cols-[21.25rem_1fr]">
         <aside className={cn('flex min-h-0 flex-col border-r border-stroke bg-surface/40', id && 'hidden lg:flex')}>
           <div className="flex items-center justify-between gap-3 border-b border-stroke p-4">
             <div>
               <h1 className="text-lg font-extrabold">Help & complaints</h1>
-              <p className="text-[12.5px] text-ink-3">Talk to the Kudi9ja team</p>
+              <p className="text-[0.78125rem] text-ink-3">Talk to the Kudi9ja team</p>
             </div>
             <Button size="sm" icon={<MessageSquarePlus className="h-4 w-4" />} onClick={() => setComposing(true)}>
               New
@@ -64,7 +64,7 @@ export default function Support() {
               />
             )}
           </div>
-          <p className="border-t border-stroke p-4 text-[12px] text-ink-3">
+          <p className="border-t border-stroke p-4 text-[0.75rem] text-ink-3">
             Prefer email? {settings.company.supportEmail}
             {settings.company.supportPhone ? ` · ${settings.company.supportPhone}` : ''}
           </p>
@@ -104,14 +104,14 @@ function ConversationRow({ c, active }: { c: SupportConversation; active: boolea
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-2">
             <p className={cn('truncate text-sm', c.unread ? 'font-extrabold' : 'font-semibold')}>{c.subject}</p>
-            <span className="shrink-0 text-[11px] text-ink-3">{relative(c.lastMessageAt)}</span>
+            <span className="shrink-0 text-[0.6875rem] text-ink-3">{relative(c.lastMessageAt)}</span>
           </div>
-          <p className="truncate text-[12.5px] text-ink-3">{c.lastMessagePreview}</p>
+          <p className="truncate text-[0.78125rem] text-ink-3">{c.lastMessagePreview}</p>
           <div className="mt-1.5 flex items-center gap-2">
             <Pill tone={supportTone(c.status)}>{c.statusLabel}</Pill>
-            <span className="text-[11px] text-ink-3">{c.reference}</span>
+            <span className="text-[0.6875rem] text-ink-3">{c.reference}</span>
             {c.unread > 0 && (
-              <span className="ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1.5 text-[10.5px] font-extrabold text-on-gold">
+              <span className="ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1.5 text-[0.65625rem] font-extrabold text-on-gold">
                 {c.unread}
               </span>
             )}
@@ -154,7 +154,7 @@ function Conversation({ id }: { id: string }) {
         </Link>
         <div className="min-w-0 flex-1">
           <p className="truncate font-extrabold">{c.subject}</p>
-          <p className="text-[12px] text-ink-3">
+          <p className="text-[0.75rem] text-ink-3">
             {c.kindLabel} · {c.category} · {c.reference}
             {c.assignedToName ? ` · with ${c.assignedToName.split(' ')[0]}` : ''}
           </p>
@@ -180,7 +180,7 @@ function Conversation({ id }: { id: string }) {
       </header>
 
       {c.kind === 'COMPLAINT' && c.status !== 'RESOLVED' && c.resolveBy && (
-        <div className="flex items-center gap-2 border-b border-stroke bg-gold/[0.06] px-4 py-2 text-[12.5px] text-ink-2 sm:px-6">
+        <div className="flex items-center gap-2 border-b border-stroke bg-gold/[0.06] px-4 py-2 text-[0.78125rem] text-ink-2 sm:px-6">
           <Clock className="h-4 w-4 text-gold" />
           {c.acknowledgedAt
             ? `We aim to resolve this by ${asDayTime(c.resolveBy)}.`
@@ -269,7 +269,7 @@ function NewConversation({ open, onClose }: { open: boolean; onClose: () => void
           placeholder="Include dates, amounts and any reference numbers."
         />
         {kind === 'COMPLAINT' && (
-          <p className="text-[12.5px] text-ink-3">
+          <p className="text-[0.78125rem] text-ink-3">
             You will get a complaint reference at once, and the times by which we will reply and resolve it.
           </p>
         )}

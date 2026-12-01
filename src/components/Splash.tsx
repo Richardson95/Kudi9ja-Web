@@ -24,7 +24,7 @@ export function Splash({ failed, onRetry }: { failed?: boolean; onRetry?: () => 
             <div className="h-full w-1/2 rounded-full gold-gradient" style={{ animation: 'splash-bar 1.2s ease-in-out infinite' }} />
           </div>
         )}
-        <p className="mt-5 text-[11.5px] uppercase tracking-[0.2em] text-ink-3">Secured by Kudi9ja</p>
+        <p className="mt-5 text-[0.71875rem] uppercase tracking-[0.2em] text-ink-3">Secured by Kudi9ja</p>
       </div>
       <style>{`@keyframes splash-bar { 0% { transform: translateX(-100%) } 100% { transform: translateX(200%) } }`}</style>
     </div>

@@ -98,16 +98,16 @@ export function AgreementsStep({ draft, onComplete }: StepProps & { onComplete: 
       <Card>
         <div className="mb-4 flex items-center gap-3">
           <ScrollText className="h-5 w-5 text-gold" />
-          <h2 className="text-[17px] font-extrabold">Kudi9ja lending, in plain words</h2>
+          <h2 className="text-[1.0625rem] font-extrabold">Kudi9ja lending, in plain words</h2>
         </div>
-        <p className="mb-5 text-[13.5px] leading-relaxed text-ink-2">
+        <p className="mb-5 text-[0.84375rem] leading-relaxed text-ink-2">
           You do not have to borrow to have an account. If you ever do, these are the terms — the same ones the Lending Agreement sets out in full.
         </p>
         <LendingKeyFacts />
       </Card>
 
       <Card>
-        <h2 className="mb-4 text-[17px] font-extrabold">Your account, in plain words</h2>
+        <h2 className="mb-4 text-[1.0625rem] font-extrabold">Your account, in plain words</h2>
         <AccountKeyFacts />
       </Card>
 
@@ -126,10 +126,10 @@ export function AgreementsStep({ draft, onComplete }: StepProps & { onComplete: 
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="font-extrabold">{doc.title}</p>
-                      <span className="font-mono text-[11.5px] font-bold text-ink-3">v{doc.version}</span>
+                      <span className="font-mono text-[0.71875rem] font-bold text-ink-3">v{doc.version}</span>
                       {read[kind] ? <Pill tone="success" icon={<BookOpenCheck />}>Read</Pill> : <Pill tone="neutral">{doc.readMinutes} min read</Pill>}
                     </div>
-                    <p className="mt-1 text-[13px] leading-relaxed text-ink-2">{why}</p>
+                    <p className="mt-1 text-[0.8125rem] leading-relaxed text-ink-2">{why}</p>
                   </div>
                   <Button variant={read[kind] ? 'ghost' : 'outline'} size="sm" onClick={() => setOpened(kind)}>
                     {read[kind] ? 'Read again' : 'Read in full'}
@@ -138,7 +138,7 @@ export function AgreementsStep({ draft, onComplete }: StepProps & { onComplete: 
                 <div className="mt-4 border-t border-stroke pt-3.5">
                   <Checkbox checked={accepted[kind]} disabled={!read[kind]} onChange={(v) => setAccepted((a) => ({ ...a, [kind]: v }))}>
                     I have read and I accept the <strong className="text-ink">{doc.title}</strong> (version {doc.version}).
-                    {!read[kind] && <span className="block text-[12px] text-ink-3">Open it and read to the end to accept.</span>}
+                    {!read[kind] && <span className="block text-[0.75rem] text-ink-3">Open it and read to the end to accept.</span>}
                   </Checkbox>
                 </div>
               </div>
@@ -150,7 +150,7 @@ export function AgreementsStep({ draft, onComplete }: StepProps & { onComplete: 
       <Card accent={ready ? 'success' : 'gold'}>
         <div className="mb-4 flex items-center gap-3">
           <FileSignature className="h-5 w-5 text-gold" />
-          <h2 className="text-[17px] font-extrabold">Your signature</h2>
+          <h2 className="text-[1.0625rem] font-extrabold">Your signature</h2>
         </div>
         <div className="space-y-5">
           <Input
@@ -161,12 +161,12 @@ export function AgreementsStep({ draft, onComplete }: StepProps & { onComplete: 
             error={typedName && !nameOk ? `This has to match the name on your account: ${draft.fullName}` : null}
             hint={nameOk ? 'Matches your account.' : undefined}
           />
-          {typedName && nameOk && <p className="-mt-2 font-[Dancing_Script,cursive] text-[34px] leading-none text-gold">{typedName}</p>}
+          {typedName && nameOk && <p className="-mt-2 font-[Dancing_Script,cursive] text-[2.125rem] leading-none text-gold">{typedName}</p>}
           <div>
-            <p className="mb-2 text-[13px] font-semibold text-ink-2">Draw your signature</p>
+            <p className="mb-2 text-[0.8125rem] font-semibold text-ink-2">Draw your signature</p>
             <SignaturePad ref={pad} onChange={setPadEmpty} />
           </div>
-          <div className="grid gap-3 rounded-xl border border-stroke bg-canvas/40 p-4 text-[12.5px] sm:grid-cols-3">
+          <div className="grid gap-3 rounded-xl border border-stroke bg-canvas/40 p-4 text-[0.78125rem] sm:grid-cols-3">
             <div>
               <p className="text-ink-3">Signing as</p>
               <p className="font-bold">{draft.fullName}</p>
@@ -189,7 +189,7 @@ export function AgreementsStep({ draft, onComplete }: StepProps & { onComplete: 
       </Card>
 
       {!ready && (
-        <ul className="space-y-1.5 text-[12.5px]">
+        <ul className="space-y-1.5 text-[0.78125rem]">
           {[
             [allAccepted, 'Read and accept all three agreements'],
             [nameOk, 'Type your full name exactly as on your account'],
@@ -250,9 +250,9 @@ function DocumentReader({
       description={`Version ${doc.version} · in force from ${asDay(doc.effectiveFrom)} · ${doc.readMinutes} min read`}
       footer={
         <div className="flex flex-wrap items-center gap-4">
-          <div className="min-w-[160px] flex-1">
+          <div className="min-w-[10rem] flex-1">
             <ProgressBar value={progress} tone={progress >= 1 ? 'success' : 'gold'} />
-            <p className="mt-1.5 text-[12px] text-ink-3">{progress >= 1 ? 'You have reached the end.' : `${Math.round(progress * 100)}% read — scroll to the end to accept.`}</p>
+            <p className="mt-1.5 text-[0.75rem] text-ink-3">{progress >= 1 ? 'You have reached the end.' : `${Math.round(progress * 100)}% read — scroll to the end to accept.`}</p>
           </div>
           <Button variant="subtle" onClick={onClose}>
             Close
@@ -276,9 +276,9 @@ function DocumentReader({
           }
         }}
       >
-        <p className="mb-8 rounded-2xl border border-stroke bg-canvas/40 p-5 text-[14.5px] leading-relaxed text-ink-2">{doc.summary}</p>
+        <p className="mb-8 rounded-2xl border border-stroke bg-canvas/40 p-5 text-[0.90625rem] leading-relaxed text-ink-2">{doc.summary}</p>
         <LegalBody doc={doc} compact />
-        <p className="mt-10 border-t border-stroke pt-6 text-center text-[12.5px] text-ink-3">— End of the {doc.title} —</p>
+        <p className="mt-10 border-t border-stroke pt-6 text-center text-[0.78125rem] text-ink-3">— End of the {doc.title} —</p>
       </div>
     </Modal>
   );

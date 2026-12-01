@@ -59,13 +59,13 @@ export default function LockScreen() {
     <div className="night-gradient grid min-h-screen place-items-center bg-canvas px-5 py-10">
       <div className="w-full max-w-sm animate-rise text-center">
         <BrandMark size={60} halo className="mx-auto" />
-        <h1 className="mt-7 text-[28px] font-extrabold tracking-[-0.03em]">Hello, {name}</h1>
+        <h1 className="mt-7 text-[1.75rem] font-extrabold tracking-[-0.03em]">Hello, {name}</h1>
         <p className="mt-1 text-ink-2">Enter your {PASSCODE_LENGTH}-digit passcode</p>
 
         <div className="mt-9">
           <PasscodeDots length={PASSCODE_LENGTH} filled={code.length} error={!!error} />
         </div>
-        <p className="mt-4 h-10 text-[12.5px] font-semibold text-danger">
+        <p className="mt-4 h-10 text-[0.78125rem] font-semibold text-danger">
           {error &&
             (left <= 2 && left < settings.security.maxPasscodeAttempts
               ? `Wrong passcode. ${left} ${left === 1 ? 'attempt' : 'attempts'} left before sign-out.`
@@ -73,7 +73,7 @@ export default function LockScreen() {
         </p>
 
         <NumericKeypad onDigit={digit} onBackspace={backspace} disabled={checking} />
-        <p className="mt-4 text-[12px] text-ink-3">You can type the digits on your keyboard.</p>
+        <p className="mt-4 text-[0.75rem] text-ink-3">You can type the digits on your keyboard.</p>
 
         <Button
           variant="subtle"

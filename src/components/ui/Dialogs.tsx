@@ -197,7 +197,7 @@ function PinDialog({ options, onDone }: { options: PinOptions; onDone: (v: strin
     <Modal open size="sm" onClose={() => onDone(null)} title={options.title} description={options.amountLabel}>
       <div className="space-y-5">
         {options.amount !== undefined && (
-          <p className="num text-center text-[34px] font-extrabold tracking-[-0.03em] gold-text">{naira(options.amount)}</p>
+          <p className="num text-center text-[2.125rem] font-extrabold tracking-[-0.03em] gold-text">{naira(options.amount)}</p>
         )}
         {options.details && options.details.length > 0 && (
           <div className="rounded-2xl border border-stroke bg-canvas/40 p-4">
@@ -205,7 +205,7 @@ function PinDialog({ options, onDone }: { options: PinOptions; onDone: (v: strin
           </div>
         )}
         <div className="space-y-4 pt-1">
-          <p className="flex items-center justify-center gap-2 text-[13px] font-semibold text-ink-2">
+          <p className="flex items-center justify-center gap-2 text-[0.8125rem] font-semibold text-ink-2">
             <Lock className="h-3.5 w-3.5 text-gold" /> Enter your {PIN_LENGTH}-digit transaction PIN
           </p>
           <PasscodeDots length={PIN_LENGTH} filled={pin.length} size={17} />

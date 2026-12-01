@@ -84,10 +84,10 @@ export default function CustomerDetail() {
               <Pill tone="gold">{c.kycTierLabel}</Pill>
               {c.isAdmin && <Pill tone="info">Admin · {c.adminRole?.toLowerCase()}</Pill>}
             </div>
-            <p className="mt-1 break-words text-[13px] text-ink-3">
+            <p className="mt-1 break-words text-[0.8125rem] text-ink-3">
               {c.email ?? 'No email yet'} · {c.phone ?? 'No phone'} · last active {c.lastActiveAt ? relative(c.lastActiveAt) : 'never'}
             </p>
-            {c.statusNote && <p className="mt-1 text-[12.5px] text-ink-2">Note: {c.statusNote}</p>}
+            {c.statusNote && <p className="mt-1 text-[0.78125rem] text-ink-2">Note: {c.statusNote}</p>}
           </div>
           {manage && (
             <div className="flex w-full flex-wrap gap-2 sm:w-auto">
@@ -219,7 +219,7 @@ function IdentityNumber({
         type="button"
         onClick={async () => setShown(value ? false : await onReveal())}
         disabled={busy}
-        className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[12px] font-bold text-gold hover:bg-gold/10 disabled:opacity-50"
+        className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[0.75rem] font-bold text-gold hover:bg-gold/10 disabled:opacity-50"
         aria-label={value ? `Hide ${label}` : `Show full ${label}`}
       >
         {value ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
@@ -299,7 +299,7 @@ function CreditScoreCard({ id, hasBvn }: { id: string; hasBvn: boolean }) {
               ['Checked', `${asDayTime(latest.checkedAt)} by ${latest.checkedBy}`],
             ]}
           />
-          {latest.reasons && <p className="mt-3 text-[13px] text-ink-2">{latest.reasons}</p>}
+          {latest.reasons && <p className="mt-3 text-[0.8125rem] text-ink-2">{latest.reasons}</p>}
         </>
       )}
     </Card>
@@ -371,7 +371,7 @@ function LoansTab({ id }: { id: string }) {
     <div className="space-y-6">
       {act && (
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-[13px] text-ink-2">Loans given outside the app — repaid ones and the one running now — are added here one at a time.</p>
+          <p className="text-[0.8125rem] text-ink-2">Loans given outside the app — repaid ones and the one running now — are added here one at a time.</p>
           <Button size="sm" icon={<Plus className="h-4 w-4" />} to={`/admin/lending/offline/new?customer=${id}`}>
             Add a loan given outside the app
           </Button>
@@ -386,7 +386,7 @@ function LoansTab({ id }: { id: string }) {
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="font-bold">{l.purpose}</p>
-                  <p className="text-[12.5px] text-ink-3">
+                  <p className="text-[0.78125rem] text-ink-3">
                     {naira(l.principal)} · {termPhrase(l.tenureMonths, l.repaymentFrequency)} · {l.flatRateLabel} · disbursed {asDay(l.disbursedAt)}
                     {l.status === 'REPAID' && l.settledAt ? ` · closed ${asDay(l.settledAt)}` : ''}
                   </p>
@@ -437,7 +437,7 @@ function LoansTab({ id }: { id: string }) {
                   <p className="font-semibold">
                     {naira(r.amount)} · {r.method.replace('_', ' ').toLowerCase()}
                   </p>
-                  <p className="text-[12px] text-ink-3">
+                  <p className="text-[0.75rem] text-ink-3">
                     Received {asDay(r.paidAt)} · recorded by {r.recordedBy ?? 'the team'}
                     {loanName(r.loanId) ? ` · ${loanName(r.loanId)}` : ''}
                     {r.reference ? ` · ${r.reference}` : ''}
@@ -486,7 +486,7 @@ function LoansTab({ id }: { id: string }) {
                     <p className="font-semibold">
                       {naira(a.amount)} · {termPhrase(a.tenureMonths, a.repaymentFrequency)} · {a.purpose}
                     </p>
-                    <p className="text-[12px] text-ink-3">
+                    <p className="text-[0.75rem] text-ink-3">
                       {a.businessName} · sent {asDay(a.submittedAt)}
                     </p>
                   </div>
@@ -557,7 +557,7 @@ function MoneyTab({ id }: { id: string }) {
         <div className="p-5 pb-3">
           <SectionHeader title="Ledger" className="mb-0" />
         </div>
-        {tx.data?.items.length ? <TransactionGroups items={tx.data.items} linkFor={() => null} /> : <p className="px-5 pb-5 text-[13px] text-ink-3">No transactions.</p>}
+        {tx.data?.items.length ? <TransactionGroups items={tx.data.items} linkFor={() => null} /> : <p className="px-5 pb-5 text-[0.8125rem] text-ink-3">No transactions.</p>}
       </Card>
       <div className="space-y-6">
         <Card padded={false}>
@@ -571,7 +571,7 @@ function MoneyTab({ id }: { id: string }) {
                   <p className="font-semibold">
                     {naira(p.amount)} · {p.purposeLabel}
                   </p>
-                  <p className="text-[12px] text-ink-3">
+                  <p className="text-[0.75rem] text-ink-3">
                     {asDayTime(p.paidAt ?? p.createdAt)} · {p.reference}
                     {p.channel ? ` · ${p.channel}` : ''}
                     {p.fees ? ` · fee ${naira(p.fees)}` : ''}
@@ -580,7 +580,7 @@ function MoneyTab({ id }: { id: string }) {
                 <Pill tone={paystackTone(p.status)}>{p.statusLabel}</Pill>
               </li>
             ))}
-            {!paystack.data?.items.length && <li className="px-5 pb-5 text-[13px] text-ink-3">None.</li>}
+            {!paystack.data?.items.length && <li className="px-5 pb-5 text-[0.8125rem] text-ink-3">None.</li>}
           </ul>
         </Card>
         <Card padded={false}>
@@ -596,7 +596,7 @@ function MoneyTab({ id }: { id: string }) {
                     <p className="font-semibold">
                       {naira(w.amount)} to {w.bank} ••{w.destinationAccount.slice(-4)}
                     </p>
-                    <p className="text-[12px] text-ink-3">
+                    <p className="text-[0.75rem] text-ink-3">
                       {asDayTime(w.requestedAt)} · {w.reference}
                       {w.payoutFailure ? ` · ${w.payoutFailure}` : ''}
                     </p>
@@ -605,7 +605,7 @@ function MoneyTab({ id }: { id: string }) {
                 </li>
               );
             })}
-            {!withdrawals.data?.items.length && <li className="px-5 pb-5 text-[13px] text-ink-3">None.</li>}
+            {!withdrawals.data?.items.length && <li className="px-5 pb-5 text-[0.8125rem] text-ink-3">None.</li>}
           </ul>
         </Card>
         {(claims.data?.items.length ?? 0) > 0 && (
@@ -618,7 +618,7 @@ function MoneyTab({ id }: { id: string }) {
                 <li key={cl.id} className="flex items-center gap-3 px-5 py-3 text-sm">
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold">{naira(cl.amount)}</p>
-                    <p className="text-[12px] text-ink-3">
+                    <p className="text-[0.75rem] text-ink-3">
                       {asDayTime(cl.claimedAt)} · {cl.reference}
                     </p>
                   </div>
@@ -679,7 +679,7 @@ function GroupsCard({ id }: { id: string }) {
               <span className="grid h-9 w-9 place-items-center rounded-lg gold-gradient text-sm font-extrabold text-on-gold">{g.number}</span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-bold">{g.name}</span>
-                <span className="block truncate text-[12px] text-ink-3">
+                <span className="block truncate text-[0.75rem] text-ink-3">
                   {g.area ? `${g.area} · ` : ''}officer {g.officerName}
                 </span>
               </span>
@@ -703,7 +703,7 @@ function SupportTab({ id }: { id: string }) {
                 <MessagesSquare className="h-5 w-5 text-gold" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-bold">{c.subject}</p>
-                  <p className="text-[12px] text-ink-3">
+                  <p className="text-[0.75rem] text-ink-3">
                     {c.kindLabel} · {c.reference} · {relative(c.lastMessageAt)}
                   </p>
                 </div>

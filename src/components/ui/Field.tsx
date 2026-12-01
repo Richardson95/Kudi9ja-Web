@@ -4,7 +4,7 @@ import { cn } from '../../lib/cn';
 import { formatNumber, formatNumberInput, parseAmount } from '../../lib/format';
 
 const control =
-  'w-full rounded-xl border bg-surface px-4 text-[15px] text-ink placeholder:text-ink-3 outline-none transition ' +
+  'w-full rounded-xl border bg-surface px-4 text-[0.9375rem] text-ink placeholder:text-ink-3 outline-none transition ' +
   'focus:border-gold focus:ring-4 focus:ring-gold/15 disabled:cursor-not-allowed disabled:opacity-60';
 
 interface FieldShellProps {
@@ -23,20 +23,20 @@ export function FieldShell({ label, hint, error, id, children, className, counte
       {(label || counter) && (
         <div className="flex items-baseline justify-between gap-3">
           {label && (
-            <label htmlFor={id} className="text-[13px] font-semibold text-ink-2">
+            <label htmlFor={id} className="text-[0.8125rem] font-semibold text-ink-2">
               {label}
             </label>
           )}
-          {counter && <span className="text-[11px] text-ink-3">{counter}</span>}
+          {counter && <span className="text-[0.6875rem] text-ink-3">{counter}</span>}
         </div>
       )}
       {children}
       {error ? (
-        <p role="alert" className="text-[12.5px] font-semibold text-danger">
+        <p role="alert" className="text-[0.78125rem] font-semibold text-danger">
           {error}
         </p>
       ) : hint ? (
-        <p className="text-[12px] leading-relaxed text-ink-3">{hint}</p>
+        <p className="text-[0.75rem] leading-relaxed text-ink-3">{hint}</p>
       ) : null}
     </div>
   );
@@ -102,7 +102,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       counter={showCount && maxLength ? `${String(value ?? '').length}/${maxLength}` : undefined}
     >
       <div className="relative">
-        {icon && <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-3 [&>svg]:h-[18px] [&>svg]:w-[18px]">{icon}</span>}
+        {icon && <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-3 [&>svg]:h-[1.125rem] [&>svg]:w-[1.125rem]">{icon}</span>}
         <input
           ref={ref}
           id={fieldId}
@@ -121,7 +121,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
             className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-ink-3 hover:text-ink"
             aria-label={reveal ? 'Hide password' : 'Show password'}
           >
-            {reveal ? <EyeOff className="h-[18px] w-[18px]" /> : <Eye className="h-[18px] w-[18px]" />}
+            {reveal ? <EyeOff className="h-[1.125rem] w-[1.125rem]" /> : <Eye className="h-[1.125rem] w-[1.125rem]" />}
           </button>
         ) : (
           suffix && <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-sm text-ink-3">{suffix}</span>
@@ -156,7 +156,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
         id={fieldId}
         maxLength={maxLength}
         value={value}
-        className={cn(control, 'min-h-[104px] resize-y py-3 leading-relaxed', error ? 'border-danger/60' : 'border-stroke', className)}
+        className={cn(control, 'min-h-[6.5rem] resize-y py-3 leading-relaxed', error ? 'border-danger/60' : 'border-stroke', className)}
         {...rest}
       />
     </FieldShell>
@@ -178,7 +178,7 @@ export function Select({ label, hint, error, id, placeholder, options, icon, cla
   return (
     <FieldShell label={label} hint={hint} error={error} id={fieldId}>
       <div className="relative">
-        {icon && <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-3 [&>svg]:h-[18px] [&>svg]:w-[18px]">{icon}</span>}
+        {icon && <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-3 [&>svg]:h-[1.125rem] [&>svg]:w-[1.125rem]">{icon}</span>}
         <select
           id={fieldId}
           value={value}
@@ -240,7 +240,7 @@ export function Checkbox({
       <span
         aria-hidden="true"
         className={cn(
-          'mt-0.5 grid h-[22px] w-[22px] shrink-0 place-items-center rounded-md border-[1.6px] transition peer-focus-visible:ring-4 peer-focus-visible:ring-gold/25',
+          'mt-0.5 grid h-[1.375rem] w-[1.375rem] shrink-0 place-items-center rounded-md border-[1.6px] transition peer-focus-visible:ring-4 peer-focus-visible:ring-gold/25',
           checked ? 'border-gold bg-gold text-on-gold' : 'border-surface-high',
         )}
       >
@@ -250,7 +250,7 @@ export function Checkbox({
           </svg>
         )}
       </span>
-      <span className="text-[13px] leading-relaxed text-ink-2">{children}</span>
+      <span className="text-[0.8125rem] leading-relaxed text-ink-2">{children}</span>
     </label>
   );
 }

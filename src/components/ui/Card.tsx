@@ -70,14 +70,14 @@ export function SectionHeader({
 }) {
   return (
     <div className={cn('mb-3 flex items-center justify-between gap-3', className)}>
-      <h2 className="text-[15px] font-extrabold tracking-[-0.01em]">{title}</h2>
+      <h2 className="text-[0.9375rem] font-extrabold tracking-[-0.01em]">{title}</h2>
       {action &&
         (actionTo ? (
-          <Link to={actionTo} className="text-[13px] font-bold text-gold hover:underline">
+          <Link to={actionTo} className="text-[0.8125rem] font-bold text-gold hover:underline">
             {action}
           </Link>
         ) : (
-          <button type="button" onClick={onAction} className="text-[13px] font-bold text-gold hover:underline">
+          <button type="button" onClick={onAction} className="text-[0.8125rem] font-bold text-gold hover:underline">
             {action}
           </button>
         ))}
@@ -104,11 +104,11 @@ export function DetailRows({
         const r = Array.isArray(row) ? { label: row[0], value: row[1] } : (row as { label: ReactNode; value: ReactNode; tone?: string; bold?: boolean });
         return (
           <div key={i} className="flex items-start justify-between gap-6 py-2.5 first:pt-0 last:pb-0">
-            <dt className="shrink-0 text-[13px] text-ink-3">{r.label}</dt>
+            <dt className="shrink-0 text-[0.8125rem] text-ink-3">{r.label}</dt>
             <dd
               className={cn(
-                'num text-right text-[13.5px] font-semibold',
-                'bold' in r && r.bold && 'text-[15px] font-extrabold',
+                'num text-right text-[0.84375rem] font-semibold',
+                'bold' in r && r.bold && 'text-[0.9375rem] font-extrabold',
                 'tone' in r && r.tone === 'success' && 'text-success',
                 'tone' in r && r.tone === 'danger' && 'text-danger',
                 'tone' in r && r.tone === 'gold' && 'text-gold',
@@ -147,7 +147,7 @@ export function NavRow({
       </span>
       <span className="min-w-0 flex-1">
         <span className={cn('block text-sm font-bold', danger && 'text-danger')}>{title}</span>
-        {subtitle && <span className="block truncate text-[12.5px] text-ink-3">{subtitle}</span>}
+        {subtitle && <span className="block truncate text-[0.78125rem] text-ink-3">{subtitle}</span>}
       </span>
       {trailing ?? <ChevronRight className="h-4 w-4 shrink-0 text-ink-3" />}
     </>

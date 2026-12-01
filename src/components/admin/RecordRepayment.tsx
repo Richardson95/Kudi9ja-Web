@@ -75,7 +75,7 @@ export function RecordRepayment({
     >
       <div className="space-y-4">
         <AmountInput value={amount} onChange={setAmount} autoFocus error={tooMuch} />
-        <p className={tooMuch ? 'text-center text-[13px] font-semibold text-danger' : 'text-center text-[12.5px] text-ink-3'}>
+        <p className={tooMuch ? 'text-center text-[0.8125rem] font-semibold text-danger' : 'text-center text-[0.78125rem] text-ink-3'}>
           {tooMuch ? `More than the ${naira(outstanding)} outstanding.` : `${naira(outstanding)} outstanding`}
         </p>
         <div className="grid gap-4 sm:grid-cols-2">

@@ -47,9 +47,9 @@ export default function Team() {
 
       <Card className="overflow-x-auto">
         <SectionHeader title="What each role can do" />
-        <table className="w-full min-w-[560px] text-sm">
+        <table className="w-full min-w-[35rem] text-sm">
           <thead>
-            <tr className="text-[12px] text-ink-3">
+            <tr className="text-[0.75rem] text-ink-3">
               <th className="py-2 text-left font-semibold" />
               {ROLES.map((r) => (
                 <th key={r} className="py-2 font-semibold">{roleLabel(r)}</th>
@@ -95,11 +95,11 @@ function MemberRow({ m, manage, onBook }: { m: TeamMember; manage: boolean; onBo
   return (
     <li className="flex flex-wrap items-center gap-3 px-4 py-3.5">
       <Avatar name={m.name} size={40} />
-      <div className="min-w-[200px] flex-1">
+      <div className="min-w-[12.5rem] flex-1">
         <p className="text-sm font-bold">
           {m.name} {m.isMe && <span className="text-ink-3">(you)</span>} {!m.active && <Pill tone="danger" className="ml-1">Suspended</Pill>}
         </p>
-        <p className="text-[12.5px] text-ink-3">
+        <p className="text-[0.78125rem] text-ink-3">
           {m.email} · added {asDay(m.addedAt)}
           {m.addedBy ? ` by ${m.addedBy}` : ''} · {m.lastActiveAt ? `active ${relative(m.lastActiveAt)}` : 'not active yet'}
         </p>
@@ -185,7 +185,7 @@ function OfficerBook({ member, onClose }: { member: TeamMember; onClose: () => v
                 <Avatar name={b.name} size={32} />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-bold">{b.name}</span>
-                  <span className="text-[12px] text-ink-3">
+                  <span className="text-[0.75rem] text-ink-3">
                     {b.customerRef ?? 'Not signed up'} · since {asDay(b.assignedAt)}
                   </span>
                 </span>
@@ -195,7 +195,7 @@ function OfficerBook({ member, onClose }: { member: TeamMember; onClose: () => v
           ))}
         </ul>
       ) : (
-        <p className="text-[13px] text-ink-3">No borrowers yet.</p>
+        <p className="text-[0.8125rem] text-ink-3">No borrowers yet.</p>
       )}
     </Modal>
   );

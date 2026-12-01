@@ -87,13 +87,13 @@ export default function Withdraw() {
         <div className="flex justify-center">
           <button
             type="button"
-            className="text-[13px] font-bold text-gold hover:underline"
+            className="text-[0.8125rem] font-bold text-gold hover:underline"
             onClick={() => setAmount(formatAmountInput(String(Math.floor(balance))))}
           >
             Available: {naira(balance)} · Use all
           </button>
         </div>
-        {problem && <p className="text-center text-[13px] font-semibold text-danger">{problem}</p>}
+        {problem && <p className="text-center text-[0.8125rem] font-semibold text-danger">{problem}</p>}
 
         <div className="flex items-center gap-3.5 rounded-2xl border border-stroke bg-surface-alt/50 p-4">
           <IconBadge size={40}>
@@ -101,7 +101,7 @@ export default function Withdraw() {
           </IconBadge>
           <div className="min-w-0 flex-1">
             <p className="text-sm font-bold">{profile.payoutBank}</p>
-            <p className="num text-[13px] text-ink-3">
+            <p className="num text-[0.8125rem] text-ink-3">
               {profile.payoutAccountNumber} · {profile.payoutAccountName ?? profile.fullName}
             </p>
           </div>
@@ -123,7 +123,7 @@ export default function Withdraw() {
         <Button block size="lg" icon={<ArrowUpRight className="h-4 w-4" />} disabled={value <= 0 || !!problem} loading={busy} onClick={submit}>
           Withdraw
         </Button>
-        <p className="text-center text-[12.5px] text-ink-3">
+        <p className="text-center text-[0.78125rem] text-ink-3">
           Debited now. An admin approves it, then it is sent to your bank. If the bank returns it, every naira comes back.
         </p>
       </Card>

@@ -60,13 +60,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               )}
             >
               {t.kind === 'error' ? (
-                <AlertCircle className="mt-0.5 h-[18px] w-[18px] shrink-0 text-danger" />
+                <AlertCircle className="mt-0.5 h-[1.125rem] w-[1.125rem] shrink-0 text-danger" />
               ) : t.kind === 'success' ? (
-                <CheckCircle2 className="mt-0.5 h-[18px] w-[18px] shrink-0 text-success" />
+                <CheckCircle2 className="mt-0.5 h-[1.125rem] w-[1.125rem] shrink-0 text-success" />
               ) : (
-                <Info className="mt-0.5 h-[18px] w-[18px] shrink-0 text-gold" />
+                <Info className="mt-0.5 h-[1.125rem] w-[1.125rem] shrink-0 text-gold" />
               )}
-              <p className="flex-1 text-[13.5px] font-semibold leading-snug">{t.message}</p>
+              <p className="flex-1 text-[0.84375rem] font-semibold leading-snug">{t.message}</p>
               <button type="button" onClick={() => dismiss(t.id)} className="text-ink-3 hover:text-ink" aria-label="Dismiss">
                 <X className="h-4 w-4" />
               </button>

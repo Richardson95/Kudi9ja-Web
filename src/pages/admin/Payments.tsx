@@ -115,18 +115,18 @@ function Withdrawals() {
               return (
                 <li key={w.id} className="flex flex-wrap items-center gap-3 px-4 py-3.5">
                   <ArrowUpRight className="h-5 w-5 shrink-0 text-gold" />
-                  <div className="min-w-[200px] flex-1">
+                  <div className="min-w-[12.5rem] flex-1">
                     <p className="text-sm font-bold">
                       <Link to={`/admin/customers/${w.userId}`} className="hover:text-gold">{w.customerName}</Link>
-                      <span className="ml-2 font-mono text-[12px] text-ink-3">{w.customerRef}</span>
+                      <span className="ml-2 font-mono text-[0.75rem] text-ink-3">{w.customerRef}</span>
                     </p>
-                    <p className="text-[12.5px] text-ink-3">
+                    <p className="text-[0.78125rem] text-ink-3">
                       {w.bank} · {w.destinationAccount} · {w.destinationName ?? 'name not resolved'} · {relative(w.requestedAt)}
                       {w.status === 'PENDING' && w.hoursWaiting >= 24 && <span className="font-bold text-danger"> · waiting {Math.floor(w.hoursWaiting)}h</span>}
                     </p>
-                    {(w.payoutFailure || w.note) && <p className="text-[12px] text-ink-2">{w.payoutFailure ?? w.note}</p>}
+                    {(w.payoutFailure || w.note) && <p className="text-[0.75rem] text-ink-2">{w.payoutFailure ?? w.note}</p>}
                     {w.payoutProvider && (
-                      <p className="text-[11.5px] text-ink-3">
+                      <p className="text-[0.71875rem] text-ink-3">
                         {w.payoutProvider === 'PAYSTACK' ? 'Sent by Paystack' : 'Paid by hand'}
                         {w.transferCode ? ` · ${w.transferCode}` : ''}
                         {w.reviewedBy ? ` · approved by ${w.reviewedBy}` : ''}
@@ -181,7 +181,7 @@ function PayIns() {
             { value: 'ABANDONED', label: 'Abandoned' },
           ]}
         />
-        <p className="text-[12.5px] text-ink-3">
+        <p className="text-[0.78125rem] text-ink-3">
           Shown: <span className="num font-bold text-ink">{naira(total)}</span> credited · Paystack fees {naira(fees)}
         </p>
       </div>
@@ -196,17 +196,17 @@ function PayIns() {
             {items.map((p) => (
               <li key={p.id} className="flex flex-wrap items-center gap-3 px-4 py-3.5">
                 <ArrowDownLeft className="h-5 w-5 shrink-0 text-success" />
-                <div className="min-w-[200px] flex-1">
+                <div className="min-w-[12.5rem] flex-1">
                   <p className="text-sm font-bold">
                     <Link to={`/admin/customers/${p.userId}`} className="hover:text-gold">{p.customerName}</Link>
-                    <span className="ml-2 font-mono text-[12px] text-ink-3">{p.customerRef}</span>
+                    <span className="ml-2 font-mono text-[0.75rem] text-ink-3">{p.customerRef}</span>
                   </p>
-                  <p className="text-[12.5px] text-ink-3">
+                  <p className="text-[0.78125rem] text-ink-3">
                     {p.purposeLabel} · {asDayTime(p.paidAt ?? p.createdAt)} · {p.reference}
                     {p.cardLast4 ? ` · ${p.cardType ?? 'card'} ${p.cardLast4}` : p.channel ? ` · ${p.channel}` : ''}
                     {p.fees ? ` · fee ${naira(p.fees)}` : ''}
                   </p>
-                  {p.status === 'FAILED' && p.gatewayResponse && <p className="text-[12px] text-danger">{p.gatewayResponse}</p>}
+                  {p.status === 'FAILED' && p.gatewayResponse && <p className="text-[0.75rem] text-danger">{p.gatewayResponse}</p>}
                 </div>
                 <p className="num text-base font-extrabold">{naira(p.amount)}</p>
                 <Pill tone={paystackTone(p.status)}>{p.status === 'INITIALIZED' ? 'Not completed' : p.statusLabel}</Pill>
@@ -246,9 +246,9 @@ function Claims() {
           {(list.data?.items ?? []).map((c) => (
             <li key={c.id} className="flex flex-wrap items-center gap-3 px-4 py-3.5">
               <ReceiptText className="h-5 w-5 text-gold" />
-              <div className="min-w-[200px] flex-1">
+              <div className="min-w-[12.5rem] flex-1">
                 <p className="text-sm font-bold">{c.customerName}</p>
-                <p className="text-[12.5px] text-ink-3">
+                <p className="text-[0.78125rem] text-ink-3">
                   {c.purposeLabel} · {c.reference} · from {c.senderName ?? '—'} {c.senderBank ? `(${c.senderBank})` : ''} · {relative(c.claimedAt)}
                 </p>
               </div>

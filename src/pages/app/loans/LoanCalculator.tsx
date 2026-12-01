@@ -30,7 +30,7 @@ export default function LoanCalculator() {
         <Card className="space-y-6 p-6">
           <AmountInput value={amount} onChange={setAmount} label="How much?" error={outOfRange} />
           {outOfRange && (
-            <p className="text-center text-[13px] font-semibold text-danger">
+            <p className="text-center text-[0.8125rem] font-semibold text-danger">
               Loans run from {naira(s.lending.minAmount)} to {naira(s.lending.maxAmount)}.
             </p>
           )}
@@ -41,7 +41,7 @@ export default function LoanCalculator() {
             </div>
             <NumberField label="Months" value={term} min={1} max={s.lending.maxTenureMonths} onChange={setTerm} />
             {frequency === 'WEEKLY' && term > 0 && (
-              <p className="mt-1.5 text-[12px] text-ink-3">
+              <p className="mt-1.5 text-[0.75rem] text-ink-3">
                 {monthsLabel(term)} is {loanLength(frequency, term)}.
               </p>
             )}
@@ -64,9 +64,9 @@ export default function LoanCalculator() {
         </Card>
         <Card gradient glow className="space-y-5 p-6">
           <div>
-            <p className="text-[13px] text-ink-3">{eachInstalment(frequency)}</p>
+            <p className="text-[0.8125rem] text-ink-3">{eachInstalment(frequency)}</p>
             <p className="num text-4xl font-extrabold">{naira(p.each)}</p>
-            <p className="mt-1 text-[12.5px] text-ink-3">
+            <p className="mt-1 text-[0.78125rem] text-ink-3">
               {naira(p.base)} + {naira(p.instalmentFee)} transaction fee ({feeRateLabel(p.feeRate)} of each repayment) · {instalmentsPhrase(frequency, term)}
             </p>
           </div>
@@ -82,7 +82,7 @@ export default function LoanCalculator() {
               { label: 'Total to repay', value: naira(p.total), bold: true },
             ]}
           />
-          <p className="text-[12px] text-ink-3">
+          <p className="text-[0.75rem] text-ink-3">
             You can pay off early at any time; you pay what is still owed, interest included. Once a loan reaches your wallet it
             cannot be cancelled.
           </p>

@@ -63,11 +63,11 @@ export default function Groups() {
                 {!g.active && <Pill tone="neutral">Closed</Pill>}
               </div>
               {g.area && (
-                <p className="mt-3 flex items-center gap-1.5 text-[12.5px] text-ink-3">
+                <p className="mt-3 flex items-center gap-1.5 text-[0.78125rem] text-ink-3">
                   <MapPin className="h-3.5 w-3.5" /> {g.area}
                 </p>
               )}
-              <p className="mt-1 flex items-center gap-1.5 text-[12.5px] text-ink-2">
+              <p className="mt-1 flex items-center gap-1.5 text-[0.78125rem] text-ink-2">
                 <ShieldCheck className="h-3.5 w-3.5 text-gold" /> {g.officerName}
                 {!g.officerStillOnTeam && <Pill tone="danger" className="ml-1">Left the team</Pill>}
               </p>
@@ -76,7 +76,7 @@ export default function Groups() {
                 <Figure label="Lent" value={naira(g.totalLent)} />
                 <Figure label="Owed" value={naira(g.outstanding)} />
               </div>
-              <p className="mt-3 text-[11.5px] text-ink-3">
+              <p className="mt-3 text-[0.71875rem] text-ink-3">
                 {formatNumber(g.signedUp)} of {formatNumber(g.members)} signed up{g.overdueMembers ? ` · ${formatNumber(g.overdueMembers)} overdue` : ''}
               </p>
             </Link>
@@ -102,7 +102,7 @@ function Figure({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl bg-surface-alt/50 py-2">
       <p className="num text-sm font-extrabold">{value}</p>
-      <p className="text-[11px] text-ink-3">{label}</p>
+      <p className="text-[0.6875rem] text-ink-3">{label}</p>
     </div>
   );
 }
@@ -152,16 +152,16 @@ function NewGroup({ open, onClose }: { open: boolean; onClose: () => void }) {
       }
     >
       <div className="space-y-4">
-        <div className="grid gap-4 sm:grid-cols-[140px_1fr]">
+        <div className="grid gap-4 sm:grid-cols-[8.75rem_1fr]">
           <Input label="Group number" type="number" min={1} value={number} onChange={(e) => setNumber(e.target.value)} />
           <Input label="Group name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Oja Oba market traders" maxLength={120} />
         </div>
         <Input label="Area or market (optional)" value={area} onChange={(e) => setArea(e.target.value)} placeholder="e.g. Akure, Ondo State" maxLength={200} />
         <Textarea label="Notes (optional)" value={description} onChange={(e) => setDescription(e.target.value)} rows={2} maxLength={1000} />
         <div>
-          <p className="mb-2 text-[13px] font-semibold">Loan officer for this group</p>
+          <p className="mb-2 text-[0.8125rem] font-semibold">Loan officer for this group</p>
           <OfficerPicker value={officerId} onChange={setOfficerId} />
-          <p className="mt-2 text-[12px] text-ink-3">They run the group: adding borrowers and their details. Every borrower in it gets them as lead loan officer.</p>
+          <p className="mt-2 text-[0.75rem] text-ink-3">They run the group: adding borrowers and their details. Every borrower in it gets them as lead loan officer.</p>
         </div>
       </div>
     </Modal>

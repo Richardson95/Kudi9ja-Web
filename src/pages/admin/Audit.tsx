@@ -22,7 +22,7 @@ export default function Audit() {
     <div className="space-y-6">
       <PageHeader title="Audit log" subtitle="Every action on the panel and every automatic one, as it happened. Nothing here can be edited." />
       <div className="flex flex-wrap items-center gap-3">
-        <Input wrapperClassName="min-w-[240px] flex-1" placeholder="Search actions, people or references" value={query} onChange={(e) => setQuery(e.target.value)} icon={<Search className="h-4 w-4" />} />
+        <Input wrapperClassName="min-w-[15rem] flex-1" placeholder="Search actions, people or references" value={query} onChange={(e) => setQuery(e.target.value)} icon={<Search className="h-4 w-4" />} />
       </div>
       <Segmented<AuditCategory | 'ALL'>
         size="sm"
@@ -45,8 +45,8 @@ export default function Audit() {
                   </IconBadge>
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold">{a.action}</p>
-                    <p className="break-words text-[12.5px] text-ink-2">{a.detail}</p>
-                    <p className="mt-0.5 text-[11.5px] text-ink-3">
+                    <p className="break-words text-[0.78125rem] text-ink-2">{a.detail}</p>
+                    <p className="mt-0.5 text-[0.71875rem] text-ink-3">
                       {a.actor} · {asDayTime(a.date)} · {a.categoryLabel}
                     </p>
                   </div>

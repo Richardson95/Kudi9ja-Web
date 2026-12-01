@@ -121,7 +121,7 @@ export {};
 //           </div>
 //           <AmountInput value={goal} onChange={setGoal} label="Your goal" error={!!problem} />
 //           <QuickAmounts amounts={[100000, 250000, 500000, 1000000]} onPick={(n) => setGoal(formatAmountInput(String(n)))} />
-//           {problem && <p className="text-center text-[13px] font-semibold text-danger">{problem}</p>}
+//           {problem && <p className="text-center text-[0.8125rem] font-semibold text-danger">{problem}</p>}
 //           <div>
 //             <FieldLabel>How often?</FieldLabel>
 //             <ChoiceTiles<AutoFrequency>
@@ -141,7 +141,7 @@ export {};
 //               <span className="text-sm font-extrabold text-gold">{monthsLabel(term)}</span>
 //             </div>
 //             <NumberField label="Months" value={term} min={s.savings.minTargetMonths} max={maxMonths} onChange={setTerm} />
-//             <p className="mt-2 text-[12px] text-ink-3">
+//             <p className="mt-2 text-[0.75rem] text-ink-3">
 //               Bonus: {rateOf(s.savings.targetRateShort)} under {s.savings.targetTierMedium} months · {rateOf(s.savings.targetRateMedium)} from{' '}
 //               {s.savings.targetTierMedium} · {rateOf(s.savings.targetRateLong)} from {s.savings.targetTierLong}
 //             </p>
@@ -149,11 +149,11 @@ export {};
 //         </Card>
 //       </div>
 //
-//       <div className="lg:pt-[92px]">
+//       <div className="lg:pt-[5.75rem]">
 //         <Card gradient glow className="sticky top-24 space-y-5 p-6">
 //           <p className="eyebrow text-ink-3">Your plan</p>
 //           <div>
-//             <p className="text-[13px] text-ink-3">We save, {frequencyAdverb(frequency)}</p>
+//             <p className="text-[0.8125rem] text-ink-3">We save, {frequencyAdverb(frequency)}</p>
 //             <p className="num text-3xl font-extrabold">{naira(perDeposit)}</p>
 //           </div>
 //           <DetailRows

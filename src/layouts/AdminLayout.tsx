@@ -44,7 +44,7 @@ export function AdminLayout() {
       <div className="flex items-center gap-3 px-6 pb-5 pt-6">
         <BrandMark size={34} />
         <div>
-          <p className="text-[15px] font-extrabold leading-tight">Kudi9ja Admin</p>
+          <p className="text-[0.9375rem] font-extrabold leading-tight">Kudi9ja Admin</p>
           {adminRole && <Pill tone={adminRole === 'OWNER' ? 'gold' : 'info'} className="mt-1">{roleLabel(adminRole)}</Pill>}
         </div>
       </div>
@@ -57,15 +57,15 @@ export function AdminLayout() {
             onClick={() => setOpen(false)}
             className={({ isActive }) =>
               cn(
-                'relative flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[14px] font-semibold transition',
+                'relative flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[0.875rem] font-semibold transition',
                 isActive ? 'bg-gold/10 text-gold' : 'text-ink-2 hover:bg-surface-alt hover:text-ink',
               )
             }
           >
-            <Icon className="h-[18px] w-[18px]" />
+            <Icon className="h-[1.125rem] w-[1.125rem]" />
             <span className="flex-1">{label}</span>
             {!!badge && (
-              <span className="grid min-w-[22px] place-items-center rounded-full bg-danger px-1.5 text-[11px] font-extrabold leading-[22px] text-white">
+              <span className="grid min-w-[1.375rem] place-items-center rounded-full bg-danger px-1.5 text-[0.6875rem] font-extrabold leading-[1.375rem] text-white">
                 {badge > 99 ? '99+' : badge}
               </span>
             )}
@@ -74,22 +74,22 @@ export function AdminLayout() {
       </nav>
       <div className="space-y-3 p-4">
         {settings.switches.maintenanceMode && (
-          <div className="rounded-xl border border-gold/30 bg-gold/10 px-3 py-2 text-[12px] font-semibold text-gold">Maintenance mode is on</div>
+          <div className="rounded-xl border border-gold/30 bg-gold/10 px-3 py-2 text-[0.75rem] font-semibold text-gold">Maintenance mode is on</div>
         )}
         <Link
           to="/app"
-          className="flex items-center justify-between rounded-xl border border-stroke px-3.5 py-3 text-[13px] font-bold text-ink-2 transition hover:border-gold/40 hover:text-ink"
+          className="flex items-center justify-between rounded-xl border border-stroke px-3.5 py-3 text-[0.8125rem] font-bold text-ink-2 transition hover:border-gold/40 hover:text-ink"
         >
           Back to my account <ArrowUpRight className="h-4 w-4" />
         </Link>
-        <p className="truncate px-1 text-[11.5px] text-ink-3">Signed in as {profile?.email}</p>
+        <p className="truncate px-1 text-[0.71875rem] text-ink-3">Signed in as {profile?.email}</p>
       </div>
     </div>
   );
 
   return (
     <div className="min-h-screen bg-canvas">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[260px] border-r border-stroke bg-surface lg:block">{sidebar}</aside>
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[16.25rem] border-r border-stroke bg-surface lg:block">{sidebar}</aside>
 
       {/* Mobile top bar + drawer */}
       <div className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-stroke bg-surface/95 px-4 backdrop-blur lg:hidden">
@@ -97,9 +97,9 @@ export function AdminLayout() {
           <Menu className="h-5 w-5" />
         </button>
         <BrandMark size={26} />
-        <span className="text-[15px] font-extrabold">Admin</span>
+        <span className="text-[0.9375rem] font-extrabold">Admin</span>
         {payments + pendingApplications + waitingOnTeam > 0 && (
-          <span className="ml-auto rounded-full bg-danger px-2 text-[11px] font-extrabold leading-5 text-white">
+          <span className="ml-auto rounded-full bg-danger px-2 text-[0.6875rem] font-extrabold leading-5 text-white">
             {payments + pendingApplications + waitingOnTeam} waiting
           </span>
         )}
@@ -107,7 +107,7 @@ export function AdminLayout() {
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 animate-fade-in bg-black/60" onClick={() => setOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 w-[280px] animate-sheet-in border-r border-stroke bg-surface">
+          <aside className="absolute inset-y-0 left-0 w-[17.5rem] animate-sheet-in border-r border-stroke bg-surface">
             <button type="button" onClick={() => setOpen(false)} className="absolute right-3 top-5 rounded-lg p-1.5 text-ink-3" aria-label="Close menu">
               <X className="h-5 w-5" />
             </button>
@@ -116,8 +116,8 @@ export function AdminLayout() {
         </div>
       )}
 
-      <div className="lg:pl-[260px]">
-        <main className={chat ? 'h-[calc(100dvh-56px)] lg:h-dvh' : 'mx-auto max-w-7xl px-4 pb-20 pt-6 sm:px-6 lg:px-10 lg:pt-8'}>
+      <div className="lg:pl-[16.25rem]">
+        <main className={chat ? 'h-[calc(100dvh-3.5rem)] lg:h-dvh' : 'mx-auto px-4 pb-20 pt-6 sm:px-6 lg:px-10 lg:pt-8'}>
           <Outlet />
         </main>
       </div>

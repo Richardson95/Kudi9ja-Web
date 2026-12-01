@@ -25,7 +25,7 @@ export default function Profile() {
   const [editing, setEditing] = useState(false);
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
+    <div className="mx-auto space-y-6">
       <PageHeader title="Profile" />
 
       <Card gradient glow className="p-6">
@@ -34,11 +34,11 @@ export default function Profile() {
             <Avatar name={profile.fullName} size={64} />
             <div className="min-w-0 flex-1">
               <p className="break-words text-lg font-extrabold leading-tight sm:text-xl">{profile.fullName}</p>
-              <p className="break-all text-[13px] text-ink-3">{profile.email}</p>
+              <p className="break-all text-[0.8125rem] text-ink-3">{profile.email}</p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 <Pill tone="gold">{profile.kycTierLabel}</Pill>
                 {profile.emailVerified && <Pill tone="success" icon={<BadgeCheck className="h-3 w-3" />}>Email verified</Pill>}
-                <span className="flex items-center gap-1 whitespace-nowrap font-mono text-[12.5px] font-bold text-gold">
+                <span className="flex items-center gap-1 whitespace-nowrap font-mono text-[0.78125rem] font-bold text-gold">
                   {profile.customerRef} <CopyButton value={profile.customerRef} label="Account number copied" />
                 </span>
               </div>
@@ -128,17 +128,17 @@ export default function Profile() {
             ))}
           </ul>
         ) : (
-          <p className="text-[13px] text-ink-3">
+          <p className="text-[0.8125rem] text-ink-3">
             The agreements you accepted when you opened your account are on the legal page. Accounts opened on this website also keep your signature here.
           </p>
         )}
       </Card>
 
       <Card padded={false} className="divide-y divide-stroke">
-        <NavRow icon={<ShieldCheck className="h-[18px] w-[18px]" />} title="Security" subtitle="Password, passcode, PIN and signed-in devices" to="/app/security" />
-        <NavRow icon={<Lock className="h-[18px] w-[18px]" />} title="Privacy and your data" subtitle="Download your data or close your account" to="/app/privacy" />
-        <NavRow icon={<FileText className="h-[18px] w-[18px]" />} title="Terms and policies" subtitle="Terms, privacy notice and lending terms" to="/app/legal" />
-        <NavRow icon={<Headset className="h-[18px] w-[18px]" />} title="Help & complaints" subtitle="Talk to the Kudi9ja team" to="/app/support" />
+        <NavRow icon={<ShieldCheck className="h-[1.125rem] w-[1.125rem]" />} title="Security" subtitle="Password, passcode, PIN and signed-in devices" to="/app/security" />
+        <NavRow icon={<Lock className="h-[1.125rem] w-[1.125rem]" />} title="Privacy and your data" subtitle="Download your data or close your account" to="/app/privacy" />
+        <NavRow icon={<FileText className="h-[1.125rem] w-[1.125rem]" />} title="Terms and policies" subtitle="Terms, privacy notice and lending terms" to="/app/legal" />
+        <NavRow icon={<Headset className="h-[1.125rem] w-[1.125rem]" />} title="Help & complaints" subtitle="Talk to the Kudi9ja team" to="/app/support" />
       </Card>
 
       <EditDetails open={editing} onClose={() => setEditing(false)} />
@@ -151,7 +151,7 @@ function Row({ label, hint, children }: { label: string; hint: string; children:
     <div className="flex items-center justify-between gap-4">
       <div>
         <p className="text-sm font-semibold">{label}</p>
-        <p className="text-[12px] text-ink-3">{hint}</p>
+        <p className="text-[0.75rem] text-ink-3">{hint}</p>
       </div>
       {children}
     </div>
@@ -177,7 +177,7 @@ ${sig.image ? `<img src="${sig.image}" alt="Signature" style="max-width:360px;bo
       </span>
       <div className="min-w-0 flex-1">
         <p className="text-sm font-bold">{sig.documents}</p>
-        <p className="text-[12px] text-ink-3">
+        <p className="text-[0.75rem] text-ink-3">
           Signed {asDayTime(sig.signedAt)} as “{sig.typedName}”
         </p>
       </div>

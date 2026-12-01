@@ -49,15 +49,15 @@ export default function Overview() {
             <div className="flex items-center justify-between">
               <IconBadge size={38} tone={q.count ? 'gold' : 'neutral'}>{q.icon}</IconBadge>
               {!!q.late && (
-                <span className="flex items-center gap-1 text-[12px] font-bold text-danger">
+                <span className="flex items-center gap-1 text-[0.75rem] font-bold text-danger">
                   <AlarmClock className="h-3.5 w-3.5" /> {formatNumber(q.late)} late
                 </span>
               )}
             </div>
             <p className="num mt-3 text-3xl font-extrabold [overflow-wrap:anywhere]">{q.figure ?? formatNumber(q.count)}</p>
-            <p className="text-[13px] text-ink-2">{q.label}</p>
-            {q.value !== undefined && <p className="num text-[12px] text-ink-3">{naira(q.value)}</p>}
-            {q.note && <p className="text-[12px] text-ink-3">{q.note}</p>}
+            <p className="text-[0.8125rem] text-ink-2">{q.label}</p>
+            {q.value !== undefined && <p className="num text-[0.75rem] text-ink-3">{naira(q.value)}</p>}
+            {q.note && <p className="text-[0.75rem] text-ink-3">{q.note}</p>}
           </Link>
         ))}
       </div>
@@ -116,10 +116,10 @@ export default function Overview() {
                 </IconBadge>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold">{a.action}</p>
-                  <p className="break-words text-[12.5px] text-ink-3">{a.detail}</p>
-                  <p className="mt-0.5 truncate text-[11.5px] text-ink-3">{a.actor}</p>
+                  <p className="break-words text-[0.78125rem] text-ink-3">{a.detail}</p>
+                  <p className="mt-0.5 truncate text-[0.71875rem] text-ink-3">{a.actor}</p>
                 </div>
-                <p className="shrink-0 text-right text-[11.5px] text-ink-3">{relative(a.date)}</p>
+                <p className="shrink-0 text-right text-[0.71875rem] text-ink-3">{relative(a.date)}</p>
               </li>
             );
           })}

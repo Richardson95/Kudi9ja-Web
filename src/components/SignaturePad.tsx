@@ -108,7 +108,7 @@ export const SignaturePad = forwardRef<SignaturePadHandle, { onChange?: (empty: 
           <canvas
             ref={canvas}
             aria-label="Signature pad. Draw your signature here."
-            className="block h-[180px] w-full cursor-crosshair touch-none"
+            className="block h-[11.25rem] w-full cursor-crosshair touch-none"
             onPointerDown={(e) => {
               e.currentTarget.setPointerCapture(e.pointerId);
               drawing.current = true;
@@ -128,11 +128,11 @@ export const SignaturePad = forwardRef<SignaturePadHandle, { onChange?: (empty: 
             onPointerCancel={() => (drawing.current = false)}
           />
           <div className="pointer-events-none absolute inset-x-6 bottom-9 border-b border-dashed border-[#c9b89c]" />
-          <span className="pointer-events-none absolute bottom-3 left-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#a8957a]">
+          <span className="pointer-events-none absolute bottom-3 left-6 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-[#a8957a]">
             Sign above the line
           </span>
           {empty && (
-            <span className="pointer-events-none absolute inset-0 grid place-items-center text-[14px] font-semibold text-[#b4a389]">
+            <span className="pointer-events-none absolute inset-0 grid place-items-center text-[0.875rem] font-semibold text-[#b4a389]">
               <span className="flex items-center gap-2">
                 <PenLine className="h-4 w-4" /> Draw your signature here
               </span>
@@ -148,7 +148,7 @@ export const SignaturePad = forwardRef<SignaturePadHandle, { onChange?: (empty: 
               redraw();
               update(strokes.current.length === 0);
             }}
-            className={cn('inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12.5px] font-semibold text-ink-3 hover:text-ink disabled:opacity-40')}
+            className={cn('inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[0.78125rem] font-semibold text-ink-3 hover:text-ink disabled:opacity-40')}
           >
             <Undo2 className="h-3.5 w-3.5" /> Undo
           </button>
@@ -160,7 +160,7 @@ export const SignaturePad = forwardRef<SignaturePadHandle, { onChange?: (empty: 
               redraw();
               update(true);
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12.5px] font-semibold text-ink-3 hover:text-danger disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[0.78125rem] font-semibold text-ink-3 hover:text-danger disabled:opacity-40"
           >
             <Eraser className="h-3.5 w-3.5" /> Clear
           </button>

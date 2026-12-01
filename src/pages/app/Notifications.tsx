@@ -85,10 +85,10 @@ export default function Notifications() {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-3">
                       <p className={cn('text-sm', n.read ? 'font-semibold' : 'font-extrabold')}>{n.title}</p>
-                      <span className="shrink-0 text-[11.5px] text-ink-3">{relative(n.date)}</span>
+                      <span className="shrink-0 text-[0.71875rem] text-ink-3">{relative(n.date)}</span>
                     </div>
-                    <p className="mt-0.5 text-[13px] text-ink-2">{n.body}</p>
-                    {n.amount != null && <p className="num mt-1 text-[13px] font-bold text-gold">{naira(n.amount)}</p>}
+                    <p className="mt-0.5 text-[0.8125rem] text-ink-2">{n.body}</p>
+                    {n.amount != null && <p className="num mt-1 text-[0.8125rem] font-bold text-gold">{naira(n.amount)}</p>}
                   </div>
                 </li>
               );
@@ -106,7 +106,7 @@ export default function Notifications() {
             <li key={p.kind} className="flex items-center justify-between gap-4 py-3">
               <div>
                 <p className="text-sm font-semibold">{p.label}</p>
-                {!p.canBeSwitchedOff && <p className="text-[12px] text-ink-3">{p.whyNot ?? 'Always on — too important to miss.'}</p>}
+                {!p.canBeSwitchedOff && <p className="text-[0.75rem] text-ink-3">{p.whyNot ?? 'Always on — too important to miss.'}</p>}
               </div>
               <Switch
                 label={p.label}

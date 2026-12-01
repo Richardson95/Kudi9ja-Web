@@ -33,9 +33,9 @@ export default function Security() {
       <PageHeader back="/app/profile" backLabel="Profile" title="Security" subtitle="How you get in, and where you are signed in." />
 
       <Card padded={false} className="divide-y divide-stroke">
-        <NavRow icon={<KeyRound className="h-[18px] w-[18px]" />} title="Password" subtitle="Used to sign in on a new device" onClick={() => setChanging('password')} />
-        <NavRow icon={<SquareAsterisk className="h-[18px] w-[18px]" />} title="Passcode" subtitle="Six digits that unlock the app" onClick={() => setChanging('passcode')} />
-        <NavRow icon={<SquareAsterisk className="h-[18px] w-[18px]" />} title="Transaction PIN" subtitle="Four digits that approve money moving" onClick={() => setChanging('pin')} />
+        <NavRow icon={<KeyRound className="h-[1.125rem] w-[1.125rem]" />} title="Password" subtitle="Used to sign in on a new device" onClick={() => setChanging('password')} />
+        <NavRow icon={<SquareAsterisk className="h-[1.125rem] w-[1.125rem]" />} title="Passcode" subtitle="Six digits that unlock the app" onClick={() => setChanging('passcode')} />
+        <NavRow icon={<SquareAsterisk className="h-[1.125rem] w-[1.125rem]" />} title="Transaction PIN" subtitle="Four digits that approve money moving" onClick={() => setChanging('pin')} />
       </Card>
 
       <Card>
@@ -71,7 +71,7 @@ export default function Security() {
                     <p className="text-sm font-bold">
                       {s.device} {s.current && <Pill tone="success">This device</Pill>}
                     </p>
-                    <p className="text-[12px] text-ink-3">
+                    <p className="text-[0.75rem] text-ink-3">
                       {s.ipAddress ? `${s.ipAddress} · ` : ''}active {relative(s.lastSeenAt ?? s.createdAt)}
                     </p>
                   </div>

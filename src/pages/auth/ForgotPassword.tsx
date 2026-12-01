@@ -69,15 +69,15 @@ export default function ForgotPassword() {
   return (
     <AuthShell>
       <div className="animate-rise">
-        <Link to="/signin" className="mb-6 inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink-3 hover:text-gold">
+        <Link to="/signin" className="mb-6 inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-ink-3 hover:text-gold">
           <ArrowLeft className="h-4 w-4" /> Back to sign in
         </Link>
-        <h1 className="text-[30px] font-extrabold tracking-[-0.03em]">Reset your password</h1>
+        <h1 className="text-[1.875rem] font-extrabold tracking-[-0.03em]">Reset your password</h1>
         <div className="mt-5 flex items-center gap-4 rounded-2xl border border-stroke bg-surface p-4">
           <IconBadge>
             <MailCheck />
           </IconBadge>
-          <p className="text-[13.5px] leading-relaxed text-ink-2">
+          <p className="text-[0.84375rem] leading-relaxed text-ink-2">
             {sent
               ? `Enter the code we sent to ${email.trim()} and choose a new password. Every device will be signed out.`
               : 'Enter the email you signed up with and we will send you a 6-digit code.'}
@@ -105,9 +105,9 @@ export default function ForgotPassword() {
         ) : (
           <form onSubmit={reset} className="mt-7 space-y-5" noValidate>
             <div>
-              <p className="mb-3 text-[13px] font-semibold text-ink-2">Code from your email</p>
+              <p className="mb-3 text-[0.8125rem] font-semibold text-ink-2">Code from your email</p>
               <OtpInput value={code} onChange={setCode} error={!!errors.code} />
-              {errors.code && <p className="mt-2 text-center text-[12.5px] font-semibold text-danger">{errors.code}</p>}
+              {errors.code && <p className="mt-2 text-center text-[0.78125rem] font-semibold text-danger">{errors.code}</p>}
             </div>
             <div>
               <Input

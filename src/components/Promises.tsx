@@ -32,7 +32,7 @@ export function PromiseList({ className }: { className?: string }) {
           </span>
           <div>
             <p className="font-extrabold">{title}</p>
-            <p className="mt-0.5 text-[13.5px] leading-relaxed text-ink-2">{text}</p>
+            <p className="mt-0.5 text-[0.84375rem] leading-relaxed text-ink-2">{text}</p>
           </div>
         </div>
       ))}

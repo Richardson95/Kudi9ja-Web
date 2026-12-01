@@ -118,7 +118,7 @@ export default function OfflineLoanDetail() {
       />
 
       {groups.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 text-[13px] text-ink-2">
+        <div className="flex flex-wrap items-center gap-2 text-[0.8125rem] text-ink-2">
           In
           {groups.map((g) => (
             <Link key={g.groupId} to={`/admin/groups/${g.groupId}`}>
@@ -148,9 +148,9 @@ export default function OfflineLoanDetail() {
           <SectionHeader title="Repayment" />
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-[13px] text-ink-3">Outstanding</p>
+              <p className="text-[0.8125rem] text-ink-3">Outstanding</p>
               <p className="num text-3xl font-extrabold">{naira(l.outstanding)}</p>
-              <p className="text-[12.5px] text-ink-3">
+              <p className="text-[0.78125rem] text-ink-3">
                 {naira(l.amountRepaid)} of {naira(l.totalRepayable)} repaid · due by {asDay(l.dueDate)}
               </p>
               <Pill tone={l.outstanding > 0 ? 'info' : 'success'} className="mt-2">
@@ -169,7 +169,7 @@ export default function OfflineLoanDetail() {
           {schedule.length > 0 && (
             <ul className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {schedule.map((s) => (
-                <li key={s.number} className="flex items-center justify-between rounded-xl border border-stroke px-3 py-2 text-[12.5px]">
+                <li key={s.number} className="flex items-center justify-between rounded-xl border border-stroke px-3 py-2 text-[0.78125rem]">
                   <span>
                     <b>#{s.number}</b> {asDay(s.dueDate)}
                   </span>
@@ -180,14 +180,14 @@ export default function OfflineLoanDetail() {
           )}
           {repayments.length > 0 && (
             <>
-              <p className="mb-2 mt-6 text-[13px] font-bold">Recorded repayments</p>
+              <p className="mb-2 mt-6 text-[0.8125rem] font-bold">Recorded repayments</p>
               <ul className="divide-y divide-stroke rounded-xl border border-stroke">
                 {repayments.map((r) => (
-                  <li key={r.id} className="flex items-center justify-between gap-3 px-3 py-2.5 text-[13px]">
+                  <li key={r.id} className="flex items-center justify-between gap-3 px-3 py-2.5 text-[0.8125rem]">
                     <span>
                       {asDay(r.paidAt)} · {r.method.replace('_', ' ').toLowerCase()}
                       {r.reference ? ` · ${r.reference}` : ''}
-                      <span className="block text-[11.5px] text-ink-3">by {r.recordedBy ?? 'the team'}{r.note ? ` · ${r.note}` : ''}</span>
+                      <span className="block text-[0.71875rem] text-ink-3">by {r.recordedBy ?? 'the team'}{r.note ? ` · ${r.note}` : ''}</span>
                     </span>
                     <span className="flex items-center gap-3">
                       <span className="num font-bold text-success">{naira(r.amount)}</span>
@@ -257,7 +257,7 @@ export default function OfflineLoanDetail() {
               ['Entered by', `${l.importedBy ?? '—'}${l.importedAt ? ` · ${asDay(l.importedAt)}` : ''}`],
             ]}
           />
-          {l.notes && <p className="mt-4 rounded-xl bg-surface-alt/60 p-3 text-[13px] text-ink-2">{l.notes}</p>}
+          {l.notes && <p className="mt-4 rounded-xl bg-surface-alt/60 p-3 text-[0.8125rem] text-ink-2">{l.notes}</p>}
         </Card>
       </div>
 
@@ -287,7 +287,7 @@ export default function OfflineLoanDetail() {
 
       <Card>
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-          <h2 className="text-[15px] font-extrabold">Documents ({documents.length})</h2>
+          <h2 className="text-[0.9375rem] font-extrabold">Documents ({documents.length})</h2>
           {act && (
             <div className="flex flex-wrap items-end gap-2">
               <Select value={docLabel} onChange={(e) => setDocLabel(e.target.value)} options={DOC_LABELS} />

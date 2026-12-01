@@ -46,16 +46,16 @@ export default function Wallet() {
           {wallet.isLoading ? (
             <Skeleton className="mt-3 h-9 w-48" />
           ) : (
-            <p className="num mt-2 text-[34px] font-extrabold tracking-[-0.03em]">{money(w?.balance)}</p>
+            <p className="num mt-2 text-[2.125rem] font-extrabold tracking-[-0.03em]">{money(w?.balance)}</p>
           )}
           {!!w?.pendingWithdrawals && (
-            <p className="mt-1 text-[13px] text-ink-3">{money(w.pendingWithdrawals)} waiting to be paid out</p>
+            <p className="mt-1 text-[0.8125rem] text-ink-3">{money(w.pendingWithdrawals)} waiting to be paid out</p>
           )}
         </Card>
         <StatTile label="Paid in, all time" value={money(w?.totalDeposited)} icon={<Banknote />} tone="success" />
         <StatTile label="Net worth" value={money(w?.netWorth)} icon={<Landmark />} footnote="Wallet − loans" />
       </div>
-      {w?.disclosure && <p className="text-[12.5px] text-ink-3">{w.disclosure}</p>}
+      {w?.disclosure && <p className="text-[0.78125rem] text-ink-3">{w.disclosure}</p>}
 
       <Segmented<Tab>
         value={tab}
@@ -86,8 +86,8 @@ function Activity({ filter, setFilter, hidden }: { filter: TxFilter; setFilter: 
             onClick={() => setFilter(f.value)}
             className={
               filter === f.value
-                ? 'shrink-0 rounded-full gold-gradient px-4 py-1.5 text-[13px] font-bold text-on-gold'
-                : 'shrink-0 rounded-full border border-stroke bg-surface px-4 py-1.5 text-[13px] font-semibold text-ink-2 hover:text-ink'
+                ? 'shrink-0 rounded-full gold-gradient px-4 py-1.5 text-[0.8125rem] font-bold text-on-gold'
+                : 'shrink-0 rounded-full border border-stroke bg-surface px-4 py-1.5 text-[0.8125rem] font-semibold text-ink-2 hover:text-ink'
             }
           >
             {f.label}
@@ -135,7 +135,7 @@ function PayIns() {
                     {p.purposeLabel}
                     {p.cardLast4 ? ` · ${p.cardType ?? 'Card'} ${p.cardLast4}` : p.channel ? ` · ${p.channel}` : ''}
                   </p>
-                  <p className="text-[12px] text-ink-3">
+                  <p className="text-[0.75rem] text-ink-3">
                     {asDayTime(p.paidAt ?? p.createdAt)} · {p.reference}
                   </p>
                 </div>
@@ -165,10 +165,10 @@ function PayIns() {
                 <li key={c.id} className="flex items-center gap-3.5 px-4 py-3">
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold">{c.purposeLabel}</p>
-                    <p className="text-[12px] text-ink-3">
+                    <p className="text-[0.75rem] text-ink-3">
                       {asDayTime(c.claimedAt)} · {c.reference}
                     </p>
-                    {c.note && <p className="mt-0.5 text-[12px] text-ink-2">{c.note}</p>}
+                    {c.note && <p className="mt-0.5 text-[0.75rem] text-ink-2">{c.note}</p>}
                   </div>
                   <div className="text-right">
                     <p className="num text-sm font-extrabold">{naira(c.amount)}</p>
@@ -206,11 +206,11 @@ function Withdrawals() {
                   <p className="truncate text-sm font-semibold">
                     To {w.bank} ••{w.destinationAccount.slice(-4)}
                   </p>
-                  <p className="text-[12px] text-ink-3">
+                  <p className="text-[0.75rem] text-ink-3">
                     {asDayTime(w.requestedAt)} · {w.reference}
                   </p>
                   {(w.payoutFailure || w.note) && (
-                    <p className="mt-0.5 text-[12px] text-ink-2">{w.payoutFailure ?? w.note}</p>
+                    <p className="mt-0.5 text-[0.75rem] text-ink-2">{w.payoutFailure ?? w.note}</p>
                   )}
                 </div>
                 <div className="text-right">
