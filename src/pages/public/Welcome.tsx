@@ -1,9 +1,8 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
   ChevronDown,
   FileText,
   Fingerprint,
@@ -12,7 +11,6 @@ import {
   Menu,
   /* PiggyBank, */ ShieldCheck,
   /* Users, */ X,
-  Zap,
 } from 'lucide-react';
 import { BrandLogo, BrandMark } from '../../components/Brand';
 import { PromiseHeading, PromiseList } from '../../components/Promises';
@@ -20,7 +18,7 @@ import { Reveal, useCycle } from '../../components/landing/Motion';
 import { usePageTitle } from '../../components/PageHeader';
 import { Button } from '../../components/ui/Button';
 import { cn } from '../../lib/cn';
-import { nairaFlat, nairaShort /* , ratePct */ } from '../../lib/format';
+import { nairaShort /* , ratePct */ } from '../../lib/format';
 import { useSettings } from '../../state/settings';
 
 /*
@@ -129,44 +127,6 @@ export default function Welcome() {
               <PromiseList />
             </div>
           </div>
-        </Reveal>
-      </section>
-
-      {/* Three products */}
-      <section className="relative mx-auto px-5 pb-20 sm:px-8">
-        {/* Was three products in a grid (sm:grid-cols-2 lg:grid-cols-3); Savings and Ajo circles are switched off for now. */}
-        <Reveal className="mx-auto grid max-w-xl gap-5">
-          <Product
-            icon={<Zap />}
-            eyebrow="Borrow"
-            title="Credit at your speed"
-            stat={nairaShort(s.lending.maxAmount)}
-            statLabel="the most we lend"
-            points={[
-              'Interest rate as low as 5%',
-              `Borrow ${nairaFlat(s.lending.minAmount)} to ${nairaFlat(s.lending.maxAmount)}`,
-              'Repay weekly or monthly',
-            ]}
-          />
-          {/* Savings and Ajo circles are switched off for now.
-          <Product
-            icon={<PiggyBank />}
-            eyebrow="Save"
-            title={`Fixed Savings at ${rate}`}
-            stat={rate}
-            statLabel="per annum, paid instantly"
-            points={['Your whole return lands the day you start', 'Top up whenever you like', 'Principal returns in full at maturity']}
-          />
-          <Product
-            className="sm:col-span-2 lg:col-span-1"
-            icon={<Users />}
-            eyebrow="Ajo circles"
-            title="Ajo, done properly"
-            stat={`${s.thrift.minMembers}–${s.thrift.maxMembers}`}
-            statLabel="members per circle"
-            points={['Everyone pays in each cycle', 'One member collects the pot each round', 'Kudi9ja keeps the record and the reminders']}
-          />
-          */}
         </Reveal>
       </section>
 
@@ -441,46 +401,6 @@ function TrustMarquee() {
         {row()}
         {row(true)}
       </div>
-    </div>
-  );
-}
-
-function Product({
-  className,
-  icon,
-  eyebrow,
-  title,
-  stat,
-  statLabel,
-  points,
-}: {
-  className?: string;
-  icon: ReactNode;
-  eyebrow: string;
-  title: string;
-  stat: string;
-  statLabel: string;
-  points: string[];
-}) {
-  return (
-    <div
-      className={`group relative overflow-hidden rounded-3xl border border-stroke bg-surface p-6 transition duration-500 hover:-translate-y-1 hover:border-gold/35 hover:shadow-pop sm:p-7 ${className ?? ''}`}
-    >
-      <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-gold/10 opacity-0 blur-3xl transition duration-700 group-hover:opacity-100" />
-      <span className="relative grid h-12 w-12 place-items-center rounded-2xl border border-gold/25 bg-gold/10 text-gold [&>svg]:h-6 [&>svg]:w-6">{icon}</span>
-      <p className="eyebrow relative mt-6 text-gold">{eyebrow}</p>
-      <h3 className="relative mt-1.5 text-xl font-extrabold tracking-[-0.02em]">{title}</h3>
-      <div className="relative mt-5 flex items-baseline gap-3 border-y border-stroke py-4">
-        <span className="num text-[1.875rem] font-extrabold tracking-[-0.03em] gold-text">{stat}</span>
-        <span className="text-[0.78125rem] text-ink-3">{statLabel}</span>
-      </div>
-      <ul className="relative mt-5 space-y-2.5">
-        {points.map((p) => (
-          <li key={p} className="flex gap-2.5 text-[0.84375rem] text-ink-2">
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" /> {p}
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }
