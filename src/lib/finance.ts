@@ -255,6 +255,14 @@ export function addMonths(from: Date, monthsToAdd: number): Date {
 
 export type InstalmentState = 'PAID' | 'PARTIAL' | 'UPCOMING' | 'OVERDUE';
 
+/** Overdue only from midnight (Lagos, UTC+1) after the due day; the whole due day is on time. */
+export function isOverdue(due: Date, now = new Date()): boolean {
+  const LAGOS_MS = 60 * 60 * 1000;
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const endOfDueDay = Math.floor((due.getTime() + LAGOS_MS) / DAY_MS + 1) * DAY_MS - LAGOS_MS;
+  return now.getTime() >= endOfDueDay;
+}
+
 export interface Instalment {
   number: number;
   dueDate: Date;
@@ -294,7 +302,7 @@ export function buildSchedule(
     const paid = covered >= amount ? amount : Math.max(covered, 0);
     covered -= paid;
     const settled = paid >= amount - 0.01;
-    const status: InstalmentState = settled ? 'PAID' : now > dueDate ? 'OVERDUE' : paid > 0 ? 'PARTIAL' : 'UPCOMING';
+    const status: InstalmentState = settled ? 'PAID' : isOverdue(dueDate, now) ? 'OVERDUE' : paid > 0 ? 'PARTIAL' : 'UPCOMING';
     return { number: i + 1, dueDate, amount, base: part.base, fee: part.fee, paid, outstanding: Math.max(amount - paid, 0), status };
   });
 }
