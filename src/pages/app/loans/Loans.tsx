@@ -218,9 +218,11 @@ function TermsToAnswer({ a, s, e }: { a: LoanApplication; s: PublicSettings; e?:
   const offer = a.offer!;
   const terms = e?.groupPricing ? { ...s, lending: s.groupLending } : s;
   const before = loanPreview(terms, a.amount, a.tenureMonths, a.repaymentFrequency);
-  const after = loanPreview(terms, a.amount, offer.months, a.repaymentFrequency, undefined, offer);
+  const offered = offer.amount ?? a.amount;
+  const after = loanPreview(terms, offered, offer.months, a.repaymentFrequency, undefined, offer);
   const pct = (f: number) => `${Math.round(f * 10000) / 100}%`;
   const rows: [string, string, string][] = [
+    ['Amount', naira(a.amount), naira(offered)],
     ['Length', instalmentsPhrase(a.repaymentFrequency, a.tenureMonths), instalmentsPhrase(a.repaymentFrequency, offer.months)],
     ['Interest (flat)', pct(before.rate), pct(after.rate)],
     ['Management fee', naira(before.fee), naira(after.fee)],

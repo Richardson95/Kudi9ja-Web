@@ -561,7 +561,7 @@ export const adminApi = {
   /** Rates are percentages, as typed: 30 for 30%. */
   offerApplicationTerms: (
     id: string,
-    terms: { months: number; interestRatePct: number; managementFee: number; transactionFeePct: number; note?: string },
+    terms: { amount: number; months: number; interestRatePct: number; managementFee: number; transactionFeePct: number; note?: string },
   ) => http.post<AdminApplicationDetail>(`/admin/loan-applications/${id}/offer`, terms),
   rejectApplication: (id: string, reason: string) =>
     http.post<AdminApplicationDetail>(`/admin/loan-applications/${id}/reject`, { reason }),

@@ -476,6 +476,8 @@ export interface ApplicationDocument {
 
 /** Terms the reviewing admin changed, as a whole set. */
 export interface TermsOffer {
+  /** The amount lent: the amount applied for unless the admin changed it. */
+  amount: Naira;
   months: number;
   /** Flat interest for the whole loan, as a fraction: 0.3 for 30%. */
   flatRate: number;

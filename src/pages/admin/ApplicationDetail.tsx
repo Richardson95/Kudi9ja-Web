@@ -42,7 +42,8 @@ export default function ApplicationDetail() {
   const offer = a.offer;
   // Changed terms are what it is priced on once sent: agreed, or waiting for the customer.
   const months = offer ? offer.months : a.tenureMonths;
-  const p = loanPreview(terms, a.amount, months, a.repaymentFrequency, undefined, offer);
+  const amount = offer?.amount ?? a.amount;
+  const p = loanPreview(terms, amount, months, a.repaymentFrequency, undefined, offer);
   const agreed = !!offer?.agreedAt && a.status === 'PENDING';
   const act = can.actOnLoans(adminRole);
   const decide = act && a.status === 'PENDING';
@@ -63,7 +64,7 @@ export default function ApplicationDetail() {
 
   const approve = async () => {
     const ok = await dialogs.confirm({
-      title: `Approve ${naira(a.amount)} for ${a.customerName}?`,
+      title: `Approve ${naira(amount)} for ${a.customerName}?`,
       message: `${agreed ? 'On the changed terms they agreed to. ' : ''}${naira(p.net)} goes into their Kudi9ja wallet now, after the ${naira(p.fee)} management fee. They repay ${naira(p.each)} ${perInstalment(p.frequency)} (${naira(p.base)} + ${naira(p.instalmentFee)} transaction fee) — ${instalmentsPhrase(p.frequency, months)}, ${naira(p.total)} in all. The exact count is fixed today. If they have no loan officer yet, you become it.`,
       confirmLabel: 'Approve and pay out',
     });
@@ -143,7 +144,8 @@ export default function ApplicationDetail() {
           <SectionHeader title="The loan" />
           <DetailRows
             rows={[
-              ['Amount', naira(a.amount)],
+              ['Amount', naira(amount)],
+              offer && amount !== a.amount ? ['Amount asked for', naira(a.amount)] : null,
               ['Term', loanLengthDetail(p.frequency, months)],
               offer && offer.months !== a.tenureMonths ? ['Asked for', loanLengthDetail(p.frequency, a.tenureMonths)] : null,
               ['Priced on', offer ? `Changed terms${offer.agreedAt ? ', agreed' : a.status === 'OFFERED' ? ', waiting for the customer' : ''}` : a.groupPricing ? 'Loan group terms' : 'Standard terms'],
@@ -203,18 +205,23 @@ export default function ApplicationDetail() {
 }
 
 /**
- * Change the rate, management fee, transaction fee or months, and send them
- * to the customer to agree to or turn down. Starts from what it is priced on
- * now; the rate follows the rate card for a new length until it is typed.
+ * Change the amount, rate, management fee, transaction fee or months, and send
+ * them to the customer to agree to or turn down. Starts from what it is priced
+ * on now; the rate follows the rate card for a new length, and the management
+ * fee the settings for a new amount, until it is typed.
  */
 function ChangeTerms({ a, terms, onClose, onSent }: { a: AdminApplicationDetail; terms: PublicSettings; onClose: () => void; onSent: () => Promise<void> }) {
   const { busy, run } = useAction();
   const start = a.offer ?? {
+    amount: a.amount,
     months: a.tenureMonths,
     flatRate: loanRateFor(terms, a.tenureMonths),
     managementFee: loanPreview(terms, a.amount, a.tenureMonths, a.repaymentFrequency).fee,
     repaymentFeeRate: terms.lending.repaymentFeeRate ?? 0,
   };
+  const startAmount = start.amount ?? a.amount;
+  const [amount, setAmount] = useState<number | null>(startAmount);
+  const [feeTyped, setFeeTyped] = useState(false);
   const [months, setMonths] = useState<number | null>(start.months);
   const [rate, setRate] = useState<number | null>(pct(start.flatRate));
   const [rateTyped, setRateTyped] = useState(false);
@@ -223,17 +230,19 @@ function ChangeTerms({ a, terms, onClose, onSent }: { a: AdminApplicationDetail;
   const [note, setNote] = useState(a.offer?.note ?? '');
 
   const max = terms.lending.maxTenureMonths;
-  const valid = months != null && months >= 1 && months <= max && rate != null && rate >= 0 && rate <= 100
-    && fee != null && fee >= 0 && fee < a.amount && txFee != null && txFee >= 0 && txFee <= 20;
-  const changed = months !== start.months || rate !== pct(start.flatRate) || fee !== start.managementFee || txFee !== pct(start.repaymentFeeRate);
+  const { minAmount, maxAmount } = terms.lending;
+  const amountOk = amount != null && amount >= minAmount && amount <= maxAmount;
+  const valid = amountOk && months != null && months >= 1 && months <= max && rate != null && rate >= 0 && rate <= 100
+    && fee != null && fee >= 0 && fee < amount! && txFee != null && txFee >= 0 && txFee <= 20;
+  const changed = amount !== startAmount || months !== start.months || rate !== pct(start.flatRate) || fee !== start.managementFee || txFee !== pct(start.repaymentFeeRate);
   const p = valid
-    ? loanPreview(terms, a.amount, months!, a.repaymentFrequency, undefined, { flatRate: rate! / 100, managementFee: fee!, repaymentFeeRate: txFee! / 100 })
+    ? loanPreview(terms, amount!, months!, a.repaymentFrequency, undefined, { flatRate: rate! / 100, managementFee: fee!, repaymentFeeRate: txFee! / 100 })
     : null;
 
   const send = async () => {
     if (!valid) return;
     const ok = await run(
-      () => adminApi.offerApplicationTerms(a.id, { months: months!, interestRatePct: rate!, managementFee: fee!, transactionFeePct: txFee!, note: note.trim() || undefined }),
+      () => adminApi.offerApplicationTerms(a.id, { amount: amount!, months: months!, interestRatePct: rate!, managementFee: fee!, transactionFeePct: txFee!, note: note.trim() || undefined }),
       'Sent to the customer to agree',
     );
     if (ok) await onSent();
@@ -256,6 +265,19 @@ function ChangeTerms({ a, terms, onClose, onSent }: { a: AdminApplicationDetail;
       <div className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <NumberInput
+            label="Amount"
+            hint={`${naira(minAmount)} to ${naira(maxAmount)}`}
+            suffix="₦"
+            decimals={0}
+            value={amount}
+            onChange={(n) => {
+              setAmount(n);
+              if (!feeTyped && n && n >= minAmount && n <= maxAmount) {
+                setFee(loanPreview(terms, n, months && months >= 1 && months <= max ? months : a.tenureMonths, a.repaymentFrequency).fee);
+              }
+            }}
+          />
+          <NumberInput
             label="Months"
             hint={`1 to ${max}`}
             decimals={0}
@@ -266,7 +288,7 @@ function ChangeTerms({ a, terms, onClose, onSent }: { a: AdminApplicationDetail;
             }}
           />
           <NumberInput label="Interest rate" hint="Flat, for the whole loan" suffix="%" value={rate} onChange={(n) => { setRate(n); setRateTyped(true); }} />
-          <NumberInput label="Management fee" hint="Taken from the payout" suffix="₦" value={fee} onChange={setFee} />
+          <NumberInput label="Management fee" hint="Taken from the payout" suffix="₦" value={fee} onChange={(n) => { setFee(n); setFeeTyped(true); }} />
           <NumberInput label="Transaction fee" hint="On each repayment" suffix="%" value={txFee} onChange={setTxFee} />
         </div>
         <Textarea label="Note to the customer (optional)" rows={2} maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} />
@@ -280,7 +302,7 @@ function ChangeTerms({ a, terms, onClose, onSent }: { a: AdminApplicationDetail;
             ]}
           />
         )}
-        {valid && !changed && <p className="text-[0.78125rem] text-ink-3">Change at least one of the four to send an offer.</p>}
+        {valid && !changed && <p className="text-[0.78125rem] text-ink-3">Change at least one of the five to send an offer.</p>}
       </div>
     </Modal>
   );
