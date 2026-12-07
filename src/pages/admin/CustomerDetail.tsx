@@ -17,7 +17,7 @@ import { useAction } from '../../hooks/useAction';
 import { keys } from '../../hooks/queries';
 import { adminApi, groupsApi } from '../../lib/api/endpoints';
 import { asDay, asDayTime, formatNumber, maskLast4, naira, relative } from '../../lib/format';
-import { accountTone, applicationTone, can, depositTone, loanTone, paystackTone, payoutLabel, /* planTone, */ supportTone } from '../../lib/labels';
+import { accountTone, applicationTone, can, depositTone, loanTone, paystackTone, payoutLabel, supportTone } from '../../lib/labels';
 import { useSession } from '../../state/session';
 import type { AccountStatus, Loan, SignatureRecord } from '../../types/api';
 import { absoluteUrl } from '../../config';
@@ -26,10 +26,10 @@ import { blobToDataUrl, downloadSignedCopy } from '../../lib/signedCopy';
 import { useSettings } from '../../state/settings';
 import { termPhrase } from '../../lib/finance';
 
-type Tab = 'overview' | 'loans' | 'savings' | 'money' | 'documents' | 'support';
+type Tab = 'overview' | 'loans' | 'money' | 'documents' | 'support';
 
 /**
- * Everything about one customer — every detail and every document, whether
+ * Everything about one customer, every detail and every document, whether
  * they sent it themselves or an admin added it to a paper loan's file.
  */
 export default function CustomerDetail() {
@@ -121,7 +121,7 @@ export default function CustomerDetail() {
 
       {c.accountStatus === 'PENDING_ACTIVATION' && (
         <Notice tone="info" title="Not activated yet">
-          Kudi9ja opened this account for {c.fullName.split(' ')[0]}. Everything works on it — loans, schedules, repayments you record — but
+          Kudi9ja opened this account for {c.fullName.split(' ')[0]}. Everything works on it, loans, schedules, repayments you record, but
           nobody can sign in yet. They take it over by signing up with the BVN on it ({c.bvnLast4 ? 'ending ' + c.bvnLast4.slice(-4) : 'on file'}),
           keeping this account number and all its history. Until then, correct their details from their loan file.
         </Notice>
@@ -129,9 +129,6 @@ export default function CustomerDetail() {
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatTile label="Wallet" value={naira(f.balance)} footnote={f.pendingWithdrawals ? `${naira(f.pendingWithdrawals)} withdrawing` : undefined} />
-        {/* Savings is switched off for now.
-        <StatTile label="Saved" value={naira(f.totalSaved)} tone="info" footnote={`${f.activePlans} of ${f.totalPlans} plans active`} />
-        */}
         <StatTile label="Owes" value={naira(f.totalOwed)} tone={f.overdueLoans ? 'danger' : 'neutral'} footnote={`${f.activeLoans} open · ${f.overdueLoans} overdue · ${closedLoans} closed`} />
         <StatTile label="Repaid on loans" value={naira(repaidOnLoans)} tone="success" footnote={`${naira(f.totalDeposited)} paid into the wallet · ${formatNumber(f.transactionCount)} transactions`} />
       </div>
@@ -142,7 +139,6 @@ export default function CustomerDetail() {
         options={[
           { value: 'overview', label: 'Details' },
           { value: 'loans', label: 'Loans' },
-          // { value: 'savings', label: 'Savings' }, // switched off for now
           { value: 'money', label: 'Money in & out' },
           { value: 'documents', label: 'Documents' },
           { value: 'support', label: 'Help & complaints' },
@@ -156,14 +152,14 @@ export default function CustomerDetail() {
             <DetailRows
               rows={[
                 ['Full name', c.fullName],
-                ['Date of birth', c.dateOfBirth ? asDay(c.dateOfBirth) : '—'],
-                ['Gender', c.gender ?? '—'],
+                ['Date of birth', c.dateOfBirth ? asDay(c.dateOfBirth) : '-'],
+                ['Gender', c.gender ?? '-'],
                 ['BVN', <IdentityNumber label="BVN" masked={c.bvnLast4} full={ids?.bvn} busy={revealing} onReveal={revealIds} />],
                 ['NIN', <IdentityNumber label="NIN" masked={c.ninLast4} full={ids?.nin} busy={revealing} onReveal={revealIds} />],
                 ['Email', c.email ? `${c.email}${c.emailVerified ? ' ✓' : ''}` : 'None yet'],
                 ['Phone', `${c.phone}${c.phoneVerified ? ' ✓' : ''}`],
-                ['Address', c.address ?? '—'],
-                ['State', c.state ?? '—'],
+                ['Address', c.address ?? '-'],
+                ['State', c.state ?? '-'],
               ]}
             />
           </Card>
@@ -176,9 +172,9 @@ export default function CustomerDetail() {
               <SectionHeader title="Payout account" />
               <DetailRows
                 rows={[
-                  ['Bank', c.payoutBank ?? '—'],
-                  ['Account', c.payoutAccountNumber ?? '—'],
-                  ['Name', c.payoutAccountName ?? '—'],
+                  ['Bank', c.payoutBank ?? '-'],
+                  ['Account', c.payoutAccountNumber ?? '-'],
+                  ['Name', c.payoutAccountName ?? '-'],
                   ['Checked with the bank', c.payoutVerified ? 'Yes' : 'No'],
                 ]}
               />
@@ -187,7 +183,6 @@ export default function CustomerDetail() {
         </div>
       )}
       {tab === 'loans' && <LoansTab id={id} />}
-      {/* {tab === 'savings' && <SavingsTab id={id} />} — savings is switched off for now */}
       {tab === 'money' && <MoneyTab id={id} />}
       {tab === 'documents' && <DocumentsTab id={id} />}
       {tab === 'support' && <SupportTab id={id} />}
@@ -292,14 +287,14 @@ function CreditScoreCard({ id, hasBvn }: { id: string; hasBvn: boolean }) {
       ) : (
         <>
           <div className="mb-3 flex items-baseline gap-3">
-            <span className="text-3xl font-extrabold">{latest.score ?? '—'}</span>
+            <span className="text-3xl font-extrabold">{latest.score ?? '-'}</span>
             {latest.rating && <Pill tone={tone(latest.rating)}>{latest.rating}</Pill>}
           </div>
           <DetailRows
             rows={[
-              ['Has loans', latest.hasLoans ?? '—'],
-              ['Loans in arrears', latest.delinquentFacilities != null ? formatNumber(latest.delinquentFacilities) : '—'],
-              ['Last reported', latest.lastReported ?? '—'],
+              ['Has loans', latest.hasLoans ?? '-'],
+              ['Loans in arrears', latest.delinquentFacilities != null ? formatNumber(latest.delinquentFacilities) : '-'],
+              ['Last reported', latest.lastReported ?? '-'],
               ['Checked', `${asDayTime(latest.checkedAt)} by ${latest.checkedBy}`],
             ]}
           />
@@ -375,7 +370,7 @@ function LoansTab({ id }: { id: string }) {
     <div className="space-y-6">
       {act && (
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-[0.8125rem] text-ink-2">Loans given outside the app — repaid ones and the one running now — are added here one at a time.</p>
+          <p className="text-[0.8125rem] text-ink-2">Loans given outside the app, repaid ones and the one running now, are added here one at a time.</p>
           <Button size="sm" icon={<Plus className="h-4 w-4" />} to={`/admin/lending/offline/new?customer=${id}`}>
             Add a loan given outside the app
           </Button>
@@ -517,38 +512,6 @@ function LoansTab({ id }: { id: string }) {
   );
 }
 
-/* Savings is switched off for now.
-function SavingsTab({ id }: { id: string }) {
-  const plans = useCustomerQuery('plans', id, () => adminApi.customerPlans(id));
-  if (plans.isLoading) return <Skeleton className="h-32 w-full" />;
-  if (!plans.data?.length) return <Card><EmptyState icon={<ReceiptText />} title="No savings plans" /></Card>;
-  return (
-    <div className="grid gap-3 md:grid-cols-2">
-      {plans.data.map((p) => (
-        <Card key={p.id}>
-          <div className="flex items-center justify-between gap-2">
-            <p className="font-bold">
-              {p.emoji} {p.title}
-            </p>
-            <Pill tone={planTone(p.status)}>{p.statusLabel}</Pill>
-          </div>
-          <DetailRows
-            className="mt-3"
-            rows={[
-              ['Type', p.typeLabel],
-              ['Principal', naira(p.principal)],
-              p.targetAmount ? ['Goal', naira(p.targetAmount)] : null,
-              ['Started', asDay(p.startDate)],
-              ['Matures', asDay(p.maturityDate)],
-              ['Interest / bonus', naira(p.interestPaid + p.bonusEarned)],
-            ]}
-          />
-        </Card>
-      ))}
-    </div>
-  );
-}
-*/
 
 function MoneyTab({ id }: { id: string }) {
   const tx = useCustomerQuery('transactions', id, () => adminApi.customerTransactions(id));
@@ -659,7 +622,7 @@ function DocumentsTab({ id }: { id: string }) {
     items.push({ key: d.id, label: d.label, url: d.url, contentType: d.contentType, sizeBytes: d.sizeBytes, note: `Added by ${d.uploadedBy ?? 'the team'}`, date: d.uploadedAt });
   }
   for (const s of signatures.data ?? []) {
-    if (s.url) items.push({ key: s.id, label: `Signature — ${s.documents}`, url: s.url, contentType: 'image/png', note: `Signed as “${s.typedName}”`, date: s.signedAt });
+    if (s.url) items.push({ key: s.id, label: `Signature, ${s.documents}`, url: s.url, contentType: 'image/png', note: `Signed as “${s.typedName}”`, date: s.signedAt });
   }
 
   return (

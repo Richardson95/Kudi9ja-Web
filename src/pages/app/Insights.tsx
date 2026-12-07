@@ -12,9 +12,6 @@ import type { Transaction, TxKind } from '../../types/api';
 const KIND_LABEL: Record<TxKind, string> = {
   DEPOSIT: 'Paid in',
   WITHDRAWAL: 'Withdrawn',
-  SAVINGS_LOCK: 'Saved',
-  INTEREST_PAYOUT: 'Interest',
-  SAVINGS_RELEASE: 'Savings returned',
   LOAN_DISBURSEMENT: 'Loans received',
   LOAN_REPAYMENT: 'Loan repayments',
   FEE: 'Fees',
@@ -45,9 +42,6 @@ export default function Insights() {
 
   const holdings = [
     { name: 'In your wallet', value: d?.balance ?? 0 },
-    // Savings and Ajo circles are switched off for now.
-    // { name: 'Locked in savings', value: d?.totalSaved ?? 0 },
-    // { name: 'In Ajo circles', value: d?.thriftCommitted ?? 0 },
   ].filter((h) => h.value > 0);
 
   return (
@@ -56,9 +50,6 @@ export default function Insights() {
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatTile label="Net worth" value={naira(d?.netWorth ?? 0)} footnote="Wallet − loans" />
-        {/* Interest received came from savings, which is switched off for now.
-        <StatTile label="Interest received" value={naira(data.interest)} tone="success" footnote="All time" />
-        */}
         <StatTile label="Fees paid" value={naira(data.fees)} tone="danger" footnote="All time" />
         <StatTile label="Owed on loans" value={naira(d?.totalOwed ?? 0)} tone={d?.totalOwed ? 'danger' : 'neutral'} />
       </div>
@@ -168,11 +159,9 @@ function summarise(items: Transaction[]) {
   });
   const byKey = new Map(months.map((m) => [m.key, m]));
   const out = new Map<string, number>();
-  let interest = 0;
   let fees = 0;
   for (const t of items) {
     if (t.status === 'REVERSED') continue;
-    if (t.kind === 'INTEREST_PAYOUT') interest += t.amount;
     if (t.kind === 'FEE') fees += t.amount;
     const d = new Date(t.occurredAt);
     const m = byKey.get(`${d.getFullYear()}-${d.getMonth()}`);
@@ -183,5 +172,5 @@ function summarise(items: Transaction[]) {
     if (!t.credit) out.set(KIND_LABEL[t.kind], (out.get(KIND_LABEL[t.kind]) ?? 0) + t.amount);
   }
   const outByKind = [...out.entries()].map(([name, value]) => ({ name, value })).sort((a, b) => b.value - a.value);
-  return { months, interest, fees, outByKind };
+  return { months, fees, outByKind };
 }

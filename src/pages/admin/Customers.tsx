@@ -106,7 +106,7 @@ export default function Customers() {
     <div className="space-y-6">
       <PageHeader
         title="Customers"
-        subtitle={`${notActivated.data?.totalItems ?? 0} not activated yet — opened by the team, waiting for the customer to sign up`}
+        subtitle={`${notActivated.data?.totalItems ?? 0} not activated yet, opened by the team, waiting for the customer to sign up`}
         actions={
           can.actOnLoans(adminRole) && (
             <Button to="/admin/lending/offline/new" icon={<UserPlus className="h-4 w-4" />}>
@@ -137,7 +137,7 @@ export default function Customers() {
           <Select
             value={group}
             onChange={(e) => setGroup(e.target.value)}
-            options={[{ value: '', label: 'All groups' }, ...(groupList.data ?? []).map((g) => ({ value: g.id, label: `Group ${g.number} — ${g.name}` }))]}
+            options={[{ value: '', label: 'All groups' }, ...(groupList.data ?? []).map((g) => ({ value: g.id, label: `Group ${g.number}, ${g.name}` }))]}
             icon={<UsersRound className="h-4 w-4" />}
           />
         )}
@@ -199,11 +199,11 @@ export default function Customers() {
                         ? r.groups.map((g) => (
                             <Link key={g.groupId} to={`/admin/groups/${g.groupId}`} title={g.name}>
                               <Pill tone="gold">
-                                Group {g.number} — {g.name}
+                                Group {g.number}, {g.name}
                               </Pill>
                             </Link>
                           ))
-                        : <span className="text-[0.75rem] text-ink-3">—</span>}
+                        : <span className="text-[0.75rem] text-ink-3">-</span>}
                     </div>
                   </td>
                   <td className="px-4 py-3">{r.status ? <Pill tone={r.status.tone}>{r.status.label}</Pill> : <span className="text-[0.75rem] text-ink-3">Loan on file</span>}</td>

@@ -4,7 +4,7 @@ import { Avatar } from '../ui/Bits';
 import { Skeleton } from '../ui/Spinner';
 import { useOfficerOptions } from './OfficersPanel';
 
-/** Choose exactly one person from the team — everyone with active panel access. */
+/** Choose exactly one person from the team, everyone with active panel access. */
 export function OfficerPicker({ value, onChange }: { value: string; onChange: (id: string) => void }) {
   const options = useOfficerOptions();
   if (options.isLoading) return <Skeleton className="h-28 w-full" />;

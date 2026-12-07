@@ -1,42 +1,11 @@
-import type { AutoFrequency, PublicSettings, RepaymentFrequency } from '../types/api';
+import type { PublicSettings, RepaymentFrequency } from '../types/api';
 
 /**
  * Every money formula the website previews, in one place, reading the live
  * platform settings. These are for showing a customer a figure before they
- * commit — the server prices everything again, and its answer is the one
+ * commit, the server prices everything again, and its answer is the one
  * that is charged. Mirrors `Finance` in the app and on the server.
  */
-
-/** A month counted as the settings say (30 days at the shipped value). */
-export const targetDays = (s: PublicSettings, months: number) => months * s.savings.daysPerSavingsMonth;
-
-/** Fixed Savings: principal × rate × days ÷ daysPerYear, paid upfront. Never rounded to whole months. */
-export function savingsInterest(s: PublicSettings, principal: number, days: number): number {
-  return principal * s.savings.annualRate * (days / s.savings.daysPerYear);
-}
-
-export function effectiveYieldPct(s: PublicSettings, days: number): number {
-  return s.savings.annualRate * (days / s.savings.daysPerYear) * 100;
-}
-
-export function targetRuns(s: PublicSettings, frequency: AutoFrequency, months: number): number {
-  const days = targetDays(s, months);
-  if (frequency === 'DAILY') return days;
-  if (frequency === 'WEEKLY') return Math.floor(days / 7);
-  return months;
-}
-
-export function targetPerDeposit(s: PublicSettings, goal: number, frequency: AutoFrequency, months: number): number {
-  const runs = targetRuns(s, frequency, months);
-  return runs <= 0 ? goal : goal / runs;
-}
-
-/** 2.5% / 5% / 10% by term, at the shipped tiers. */
-export function targetRateFor(s: PublicSettings, months: number): number {
-  if (months >= s.savings.targetTierLong) return s.savings.targetRateLong;
-  if (months >= s.savings.targetTierMedium) return s.savings.targetRateMedium;
-  return s.savings.targetRateShort;
-}
 
 /**
  * The flat rate for a tenure. A tenure with no entry falls back to the
@@ -92,7 +61,7 @@ export interface LoanPreview {
   instalmentFee: number;
   /** The transaction fee rate on each repayment: 0.02 for 2%. */
   feeRate: number;
-  /** The management fee — the only thing taken off the payout. */
+  /** The management fee, the only thing taken off the payout. */
   fee: number;
   net: number;
 }
@@ -109,7 +78,7 @@ const ceilNaira = (v: number) => Math.ceil(Math.round(v * 1e6) / 1e6);
 /**
  * How many instalments a tenure of `months` starting at `start` is split into:
  * one a month, or one for each whole week the calendar holds between `start`
- * and the same date `months` later — 13 for most three-month loans, 12 when
+ * and the same date `months` later, 13 for most three-month loans, 12 when
  * the months are short. Mirrors `RepaymentFrequency` on the server; the loan
  * fixes its count on the day it is paid out.
  */
@@ -153,7 +122,7 @@ export function loanLengthDetail(frequency: RepaymentFrequency | undefined, mont
   return frequency === 'WEEKLY' ? `${length} (${months} month${months === 1 ? '' : 's'})` : length;
 }
 
-/** "6 months, repaid monthly" or "26 weeks, repaid weekly" — for list rows. */
+/** "6 months, repaid monthly" or "26 weeks, repaid weekly", for list rows. */
 export const termPhrase = (months: number, frequency: RepaymentFrequency | undefined, count?: number) =>
   `${loanLength(frequency, months, count)}, repaid ${frequencyWord(frequency)}`;
 
@@ -231,10 +200,10 @@ export function feeBasis(s: PublicSettings, principal: number): string {
     : `${Math.round(s.lending.processingFeeRate * 10000) / 100}% of the whole amount`;
 }
 
-/** "12.5-25%" — the span of the rate card. */
+/** "12.5-25%", the span of the rate card. */
 export function loanRateRange(s: PublicSettings): string {
   const pcts = Array.from({ length: s.lending.maxTenureMonths }, (_, i) => loanRateFor(s, i + 1) * 100).sort((a, b) => a - b);
-  if (pcts.length === 0) return '—';
+  if (pcts.length === 0) return '-';
   const fmt = (p: number) => {
     const r = Math.round(p * 100) / 100;
     return Number.isInteger(r) ? r.toFixed(0) : String(r);

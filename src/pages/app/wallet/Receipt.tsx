@@ -43,7 +43,7 @@ export default function Receipt() {
 
   const download = () => {
     const text = [
-      `${settings.company.productName} — transaction receipt`,
+      `${settings.company.productName}, transaction receipt`,
       settings.company.legalName,
       '',
       `${t.credit ? 'Credit' : 'Debit'}: ${naira(t.amount)}`,

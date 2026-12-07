@@ -21,17 +21,11 @@ export type AdminRole = 'OWNER' | 'ADMIN' | 'SUPPORT' | 'VIEWER';
 export type TxKind =
   | 'DEPOSIT'
   | 'WITHDRAWAL'
-  | 'SAVINGS_LOCK'
-  | 'INTEREST_PAYOUT'
-  | 'SAVINGS_RELEASE'
   | 'LOAN_DISBURSEMENT'
   | 'LOAN_REPAYMENT'
   | 'FEE';
 export type TxStatus = 'PENDING' | 'SUCCESSFUL' | 'REVERSED';
-export type TxFilter = 'ALL' | 'DEPOSITS' | 'WITHDRAWALS' | 'SAVINGS' | 'LOANS' | 'FEES';
-export type SavingsType = 'FIXED' | 'TARGET';
-export type SavingsStatus = 'ACTIVE' | 'MATURED' | 'WITHDRAWN' | 'BROKEN' | 'RELEASED_ON_COMPASSIONATE_GROUNDS';
-export type AutoFrequency = 'DAILY' | 'WEEKLY' | 'MONTHLY';
+export type TxFilter = 'ALL' | 'DEPOSITS' | 'WITHDRAWALS' | 'LOANS' | 'FEES';
 export type LoanStatus = 'PENDING' | 'ACTIVE' | 'REPAID' | 'OVERDUE' | 'REJECTED' | 'CANCELLED' | 'WRITTEN_OFF';
 export type InstallmentStatus = 'PAID' | 'PARTIAL' | 'UPCOMING' | 'OVERDUE';
 export type LoanApplicationStatus = 'PENDING' | 'OFFERED' | 'APPROVED' | 'REJECTED' | 'CANCELLED' | 'TERMS_DECLINED';
@@ -39,12 +33,8 @@ export type DepositPurpose = 'WALLET' | 'LOAN_REPAYMENT';
 export type DepositStatus = 'PENDING' | 'CONFIRMED' | 'REJECTED';
 export type WithdrawalStatus = 'PENDING' | 'APPROVED' | 'DECLINED';
 export type NotifyKind =
-  | 'INTEREST'
-  | 'MATURITY'
   | 'REPAYMENT_DUE'
   | 'REPAYMENT_PAID'
-  | 'AUTO_SAVE'
-  | 'THRIFT'
   | 'SECURITY'
   | 'GENERAL'
   | 'SUPPORT';
@@ -152,14 +142,9 @@ export interface NextRepayment {
 
 export interface DashboardResponse {
   balance: Naira;
-  totalSaved: Naira;
   totalOwed: Naira;
   netWorth: Naira;
-  totalInterestEarned: Naira;
-  thriftCommitted: Naira;
-  activePlans: number;
   activeLoans: number;
-  activeCircles: number;
   unreadNotifications: number;
   hideBalance: boolean;
   nextRepayment?: NextRepayment;
@@ -179,10 +164,8 @@ export interface OutstandingAgreement {
 export interface WalletResponse {
   balance: Naira;
   customerRef: string;
-  totalSaved: Naira;
   totalOwed: Naira;
   netWorth: Naira;
-  totalInterestEarned: Naira;
   totalDeposited: Naira;
   pendingWithdrawals: Naira;
   hideBalance: boolean;
@@ -275,55 +258,6 @@ export interface AdminWithdrawal extends Omit<Withdrawal, 'newBalance' | 'messag
   transferCode?: string;
 }
 
-// ── Savings ─────────────────────────────────────────────────────────────────
-
-export interface Plan {
-  id: string;
-  title: string;
-  type: SavingsType;
-  typeLabel: string;
-  status: SavingsStatus;
-  statusLabel: string;
-  principal: Naira;
-  lockDays: number;
-  interestPaid: Naira;
-  annualRate: number;
-  startDate: ISODate;
-  maturityDate: ISODate;
-  emoji: string;
-  targetAmount?: Naira;
-  targetMonths?: number;
-  autoFrequency?: AutoFrequency;
-  autoAmount?: Naira;
-  nextAutoRun?: ISODate;
-  autoEnabled: boolean;
-  bonusRate: number;
-  bonusPaid: boolean;
-  bonusEarned: Naira;
-  projectedBonus: Naira;
-  contributions: number;
-  missedContributions: number;
-  totalValue: Naira;
-  valueAtMaturity: Naira;
-  amountLeftToTarget: Naira;
-  goalReached: boolean;
-  progress: number;
-  goalProgress: number;
-  daysRemaining: number;
-  mature: boolean;
-  canBreak: boolean;
-  canWithdraw: boolean;
-}
-
-export interface ReleaseResponse {
-  planId: string;
-  principalReturned: Naira;
-  bonusPaid: Naira;
-  totalCredited: Naira;
-  newBalance: Naira;
-  status: SavingsStatus;
-  message: string;
-}
 
 // ── Lending ─────────────────────────────────────────────────────────────────
 
@@ -548,62 +482,6 @@ export interface AdminApplicationDetail extends AdminApplicationRow {
   offer?: TermsOffer;
 }
 
-// ── Thrift ──────────────────────────────────────────────────────────────────
-
-export interface CircleMember {
-  id: string;
-  userId: string;
-  displayName: string;
-  initials: string;
-  customerRef: string;
-  position: number;
-  isMe: boolean;
-  hasCollected: boolean;
-  paidThisRound: boolean;
-  payoutDate: ISODate;
-}
-
-export interface Circle {
-  id: string;
-  name: string;
-  emoji: string;
-  contribution: Naira;
-  frequency: AutoFrequency;
-  frequencyLabel: string;
-  startDate: ISODate;
-  size: number;
-  potSize: Naira;
-  totalCommitment: Naira;
-  currentRound: number;
-  started: boolean;
-  complete: boolean;
-  progress: number;
-  inviteCode: string;
-  createdByMe: boolean;
-  myPosition: number;
-  myPayoutDate?: ISODate;
-  iHaveCollected: boolean;
-  iHavePaidThisRound: boolean;
-  myRoundsPaid: number[];
-  paidThisRound: number;
-  nextCollectionDate?: ISODate;
-  currentCollector?: CircleMember;
-  members: CircleMember[];
-}
-
-export interface RoundResponse {
-  circleId: string;
-  round: number;
-  payout: Naira;
-  collectorRef: string;
-  collectorName: string;
-  youCollected: boolean;
-  nextRound: number;
-  complete: boolean;
-  newBalance: Naira;
-  message: string;
-}
-
 // ── Notifications and reviews ───────────────────────────────────────────────
 
 export interface AppNotification {
@@ -682,28 +560,12 @@ export interface LendingTerms {
 
 export interface PublicSettings {
   version: number;
-  savings: {
-    annualRate: number;
-    minLockDays: number;
-    maxLockDays: number;
-    daysPerYear: number;
-    minAmount: Naira;
-    maxAmount: Naira;
-    targetRateShort: number;
-    targetRateMedium: number;
-    targetRateLong: number;
-    targetTierMedium: number;
-    targetTierLong: number;
-    minTargetMonths: number;
-    daysPerSavingsMonth: number;
-  };
   lending: LendingTerms;
   /** What members of a loan group borrow on. */
   groupLending: LendingTerms;
   wallet: { minDepositAmount: Naira; minWithdrawalAmount: Naira };
-  thrift: { minContribution: Naira; minMembers: number; maxMembers: number };
   collectionAccount: { bank: string; accountNumber: string; accountName: string };
-  switches: { savingsEnabled: boolean; lendingEnabled: boolean; thriftEnabled: boolean; maintenanceMode: boolean };
+  switches: { lendingEnabled: boolean; maintenanceMode: boolean };
   security: {
     maxPasscodeAttempts: number;
     lockTimeoutMinutes: number;
@@ -760,7 +622,6 @@ export interface ClosureEligibility {
   canClose: boolean;
   blockers: string[];
   walletBalance: Naira;
-  lockedInSavings: Naira;
   outstandingOnLoans: Naira;
   retentionNote: string;
 }
@@ -799,8 +660,6 @@ export interface Overview {
     withdrawalsBreachingSla: number;
   };
   book: {
-    totalSaved: Naira;
-    totalInterestPaid: Naira;
     totalLent: Naira;
     totalInterestCharged: Naira;
     totalFeesCharged: Naira;
@@ -808,10 +667,8 @@ export interface Overview {
     totalOverdue: Naira;
     /** Running loans with at least one missed instalment. */
     loansBehind?: number;
-    /** Still owed on the loans running now — loan, interest and fees, less repayments. */
+    /** Still owed on the loans running now, loan, interest and fees, less repayments. */
     totalOutstanding: Naira;
-    activePlans: number;
-    maturedPlans: number;
     activeLoans: number;
     overdueLoans: number;
     repaidLoans: number;
@@ -933,13 +790,9 @@ export interface CustomerDetail {
   adminRole?: AdminRole;
   financials: {
     balance: Naira;
-    totalSaved: Naira;
-    totalInterestEarned: Naira;
     totalDeposited: Naira;
     totalOwed: Naira;
     pendingWithdrawals: Naira;
-    activePlans: number;
-    totalPlans: number;
     activeLoans: number;
     totalLoans: number;
     overdueLoans: number;
@@ -986,13 +839,13 @@ export interface ImportedLoan {
   flatRate: number;
   /** The management fee taken when the loan was given. */
   processingFee: Naira;
-  /** A flat transaction fee taken when the loan was given — older loans only. */
+  /** A flat transaction fee taken when the loan was given, older loans only. */
   transactionFee: Naira;
   /** The transaction fee on each repayment, as a fraction, and what those fees add up to. */
   repaymentFeeRate: number;
   repaymentFees: Naira;
   installmentCount: number;
-  /** Instalments in whole naira, rounded up — every loan since the repayment fee. */
+  /** Instalments in whole naira, rounded up, every loan since the repayment fee. */
   wholeNaira: boolean;
   /** What the borrower actually received: the loan less both fees. */
   netDisbursed: Naira;
@@ -1193,19 +1046,6 @@ export interface PlatformSettings {
   version: number;
   createdAt?: ISODate;
   createdBy?: string;
-  savingsAnnualRate: number;
-  minLockDays: number;
-  maxLockDays: number;
-  daysPerYear: number;
-  minSavingsAmount: Naira;
-  maxSavingsAmount: Naira;
-  targetRateShort: number;
-  targetRateMedium: number;
-  targetRateLong: number;
-  targetTierMedium: number;
-  targetTierLong: number;
-  minTargetMonths: number;
-  daysPerSavingsMonth: number;
   loanRates: Record<string, number>;
   maxLoanTenureMonths: number;
   minLoanAmount: Naira;
@@ -1238,15 +1078,10 @@ export interface PlatformSettings {
   otpResendSeconds: number;
   minDepositAmount: Naira;
   minWithdrawalAmount: Naira;
-  minCircleContribution: Naira;
-  minCircleMembers: number;
-  maxCircleMembers: number;
   companyAccountName: string;
   companyAccountNumber: string;
   companyBank: string;
-  savingsEnabled: boolean;
   lendingEnabled: boolean;
-  thriftEnabled: boolean;
   maintenanceMode: boolean;
 }
 
@@ -1310,9 +1145,9 @@ export interface SignatureRecord {
   documents: string;
   signedAt: ISODate;
   device?: string;
-  /** Data URL — the customer's own copy. */
+  /** Data URL, the customer's own copy. */
   image?: string;
-  /** Signed link — the panel's copy. */
+  /** Signed link, the panel's copy. */
   url?: string;
 }
 

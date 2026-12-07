@@ -106,7 +106,7 @@ export default function Notifications() {
             <li key={p.kind} className="flex items-center justify-between gap-4 py-3">
               <div>
                 <p className="text-sm font-semibold">{p.label}</p>
-                {!p.canBeSwitchedOff && <p className="text-[0.75rem] text-ink-3">{p.whyNot ?? 'Always on — too important to miss.'}</p>}
+                {!p.canBeSwitchedOff && <p className="text-[0.75rem] text-ink-3">{p.whyNot ?? 'Always on, too important to miss.'}</p>}
               </div>
               <Switch
                 label={p.label}

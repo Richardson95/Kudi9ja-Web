@@ -7,16 +7,11 @@ import {
   CheckCircle2,
   Gavel,
   Info,
-  Lock,
-  LockOpen,
   MessagesSquare,
   MinusCircle,
-  RefreshCw,
   Settings2,
   ShieldCheck,
-  TrendingUp,
   UserRound,
-  Users,
   Zap,
   Eye,
   type LucideIcon,
@@ -26,13 +21,11 @@ import type {
   AccountStatus,
   AdminRole,
   AuditCategory,
-  AutoFrequency,
   DepositStatus,
   InstallmentStatus,
   LoanApplicationStatus,
   LoanStatus,
   NotifyKind,
-  SavingsStatus,
   SupportStatus,
   PaystackStatus,
   Withdrawal,
@@ -70,7 +63,7 @@ export const CAPABILITIES: { label: string; held: (r: AdminRole) => boolean }[] 
   { label: 'Read the audit log', held: () => true },
   { label: 'Answer Help & complaints chats', held: () => true },
   { label: 'Confirm pay-ins and approve withdrawals', held: (r) => can.approvePayments(r) },
-  { label: 'Act on loans — remind, record repayments, write off', held: (r) => can.actOnLoans(r) },
+  { label: 'Act on loans, remind, record repayments, write off', held: (r) => can.actOnLoans(r) },
   { label: 'Flag or freeze a customer', held: (r) => can.manageCustomers(r) },
   { label: 'Change rates, limits and switches', held: (r) => can.editSettings(r) },
   { label: 'Download reports (Excel and PDF)', held: (r) => can.exportReports(r) },
@@ -84,16 +77,12 @@ export const ROLES: AdminRole[] = ['OWNER', 'ADMIN', 'SUPPORT', 'VIEWER'];
 export const txIcon: Record<TxKind, LucideIcon> = {
   DEPOSIT: ArrowDownLeft,
   WITHDRAWAL: ArrowUpRight,
-  SAVINGS_LOCK: Lock,
-  INTEREST_PAYOUT: TrendingUp,
-  SAVINGS_RELEASE: LockOpen,
   LOAN_DISBURSEMENT: Zap,
   LOAN_REPAYMENT: CheckCircle2,
   FEE: MinusCircle,
 };
 
 export function txTone(kind: TxKind, credit: boolean): Tone {
-  if (kind === 'INTEREST_PAYOUT') return 'success';
   if (kind === 'FEE') return 'danger';
   return credit ? 'success' : 'neutral';
 }
@@ -104,7 +93,6 @@ export const TX_FILTERS: { value: TxFilter; label: string }[] = [
   { value: 'ALL', label: 'All' },
   { value: 'DEPOSITS', label: 'Deposits' },
   { value: 'WITHDRAWALS', label: 'Withdrawals' },
-  { value: 'SAVINGS', label: 'Savings' },
   { value: 'LOANS', label: 'Loans' },
   { value: 'FEES', label: 'Fees' },
 ];
@@ -133,8 +121,6 @@ export const instalmentTone = (s: InstallmentStatus | string): Tone =>
 export const instalmentLabel = (s: InstallmentStatus | string) =>
   ({ PAID: 'Paid', PARTIAL: 'Part paid', UPCOMING: 'Upcoming', OVERDUE: 'Overdue' })[s as InstallmentStatus] ?? s;
 
-export const planTone = (s: SavingsStatus): Tone => (s === 'ACTIVE' ? 'gold' : s === 'MATURED' ? 'success' : s === 'BROKEN' ? 'danger' : 'neutral');
-
 export const applicationTone = (s: LoanApplicationStatus): Tone =>
   s === 'PENDING' ? 'gold' : s === 'OFFERED' ? 'info' : s === 'APPROVED' ? 'success' : s === 'REJECTED' ? 'danger' : 'neutral';
 
@@ -159,18 +145,12 @@ export function payoutLabel(w: Pick<Withdrawal, 'status' | 'statusLabel' | 'payo
 export const accountTone = (s: AccountStatus): Tone =>
   s === 'ACTIVE' ? 'success' : s === 'FLAGGED' ? 'gold' : s === 'FROZEN' ? 'info' : s === 'CLOSED' ? 'danger' : s === 'PENDING_ACTIVATION' ? 'info' : 'neutral';
 
-export const frequencyLabel = (f: AutoFrequency) => ({ DAILY: 'Daily', WEEKLY: 'Weekly', MONTHLY: 'Monthly' })[f];
-export const frequencyAdverb = (f?: AutoFrequency) => (f ? { DAILY: 'every day', WEEKLY: 'every week', MONTHLY: 'every month' }[f] : '');
 
 // ── Notifications and audit ─────────────────────────────────────────────────
 
 export const notifyStyle: Record<NotifyKind, { icon: LucideIcon; tone: Tone }> = {
-  INTEREST: { icon: TrendingUp, tone: 'success' },
-  MATURITY: { icon: LockOpen, tone: 'gold' },
   REPAYMENT_DUE: { icon: CalendarClock, tone: 'danger' },
   REPAYMENT_PAID: { icon: BadgeCheck, tone: 'success' },
-  AUTO_SAVE: { icon: RefreshCw, tone: 'info' },
-  THRIFT: { icon: Users, tone: 'gold' },
   SECURITY: { icon: ShieldCheck, tone: 'info' },
   GENERAL: { icon: Bell, tone: 'neutral' },
   SUPPORT: { icon: MessagesSquare, tone: 'gold' },

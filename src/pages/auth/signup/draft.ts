@@ -1,4 +1,4 @@
-/** The answers so far. Secrets (password, passcode, PIN) are never kept here — the server already holds them, hashed. */
+/** The answers so far. Secrets (password, passcode, PIN) are never kept here, the server already holds them, hashed. */
 export interface SignupDraft {
   draftId: string | null;
   fullName: string;

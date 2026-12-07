@@ -56,7 +56,7 @@ export async function downloadExcel(r: ExportReport): Promise<void> {
 
   const sums = totals(r);
   const data = [
-    [{ value: `Kudi9ja — ${r.title}`, fontWeight: 'bold' as const, fontSize: 14 }],
+    [{ value: `Kudi9ja, ${r.title}`, fontWeight: 'bold' as const, fontSize: 14 }],
     [generatedLine(r)],
     [r.company],
     [],
@@ -100,7 +100,7 @@ export async function downloadExcel(r: ExportReport): Promise<void> {
 function pdfText(s: string): string {
   return s
     .replace(/₦/g, 'NGN ')
-    .replace(/[—–]/g, '-')
+    .replace(/[-–]/g, '-')
     .replace(/•/g, '*')
     .replace(/[‘’]/g, "'")
     .replace(/[“”]/g, '"')

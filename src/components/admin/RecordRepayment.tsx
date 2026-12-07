@@ -16,7 +16,7 @@ export const METHODS: { value: RepaymentMethod; label: string }[] = [
 ];
 
 /**
- * A repayment taken outside the app — cash at the shop, a transfer straight
+ * A repayment taken outside the app, cash at the shop, a transfer straight
  * to the company account. Payments through Paystack are applied by
  * themselves and never need this.
  */

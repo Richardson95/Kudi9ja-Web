@@ -7,7 +7,7 @@ import { cn } from '../../lib/cn';
 import { Spinner } from './Spinner';
 
 /**
- * A protected file — a receipt, a selfie, a business photograph — fetched with
+ * A protected file, a receipt, a selfie, a business photograph, fetched with
  * the admin's session attached. A plain <img src> cannot send the token, and
  * the server rightly refuses a receipt to anyone without one.
  */

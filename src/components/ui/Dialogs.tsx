@@ -42,7 +42,7 @@ interface PinOptions {
 interface DialogApi {
   confirm: (o: ConfirmOptions) => Promise<boolean>;
   reason: (o: ReasonOptions) => Promise<string | null>;
-  /** The transaction PIN, collected for the action itself — the server checks it on the request that moves the money. */
+  /** The transaction PIN, collected for the action itself, the server checks it on the request that moves the money. */
   pin: (o: PinOptions) => Promise<string | null>;
 }
 

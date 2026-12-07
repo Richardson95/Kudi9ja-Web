@@ -18,7 +18,7 @@ function pdfText(s: string): string {
   return s
     .replace(/\*\*/g, '')
     .replace(/₦/g, 'NGN ')
-    .replace(/[—–]/g, '-')
+    .replace(/[-–]/g, '-')
     .replace(/•/g, '*')
     .replace(/[‘’]/g, "'")
     .replace(/[“”]/g, '"')

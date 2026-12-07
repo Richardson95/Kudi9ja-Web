@@ -35,8 +35,8 @@ export default function Privacy() {
       <Card>
         <SectionHeader title="A copy of your data" />
         <p className="text-[0.84375rem] text-ink-2">
-          Everything we hold about you — your profile, transactions, savings, loans, card payments, agreements and signature, loan groups,
-          notifications, and your Help &amp; complaints conversations — in one file you can keep. Files you sent in a conversation are listed by name;
+          Everything we hold about you, your profile, transactions, loans, card payments, agreements and signature, loan groups,
+          notifications, and your Help &amp; complaints conversations, in one file you can keep. Files you sent in a conversation are listed by name;
           open them from Help &amp; complaints.
         </p>
         <Button className="mt-4" variant="ghost" loading={busy} icon={<Download className="h-4 w-4" />} onClick={() => void exportData()}>
@@ -53,7 +53,6 @@ export default function Privacy() {
             <DetailRows
               rows={[
                 ['In your wallet', naira(c.walletBalance)],
-                // ['Locked in savings', naira(c.lockedInSavings)], // savings is switched off for now
                 ['Owed on loans', naira(c.outstandingOnLoans)],
               ]}
             />

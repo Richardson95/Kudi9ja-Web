@@ -5,7 +5,7 @@ import type { PublicSettings } from '../types/api';
 import { Splash } from '../components/Splash';
 
 /**
- * The live rates and limits. Fetched before anything is drawn — the site
+ * The live rates and limits. Fetched before anything is drawn, the site
  * never quotes a rate from its own build, because an admin can change any of
  * them and a page quoting a rate the server no longer honours is quoting a
  * price it cannot deliver.

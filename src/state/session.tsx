@@ -10,11 +10,11 @@ import { useTheme, type ThemeChoice } from './theme';
 
 /**
  * Where the visitor stands:
- *  - signedOut — no session; email and password needed.
- *  - locked    — a session exists but the passcode is needed: after
+ *  - signedOut, no session; email and password needed.
+ *  - locked   , a session exists but the passcode is needed: after
  *                signing in, and after the idle limit (10 minutes at least).
  *                A refresh or new visit inside that limit stays unlocked.
- *  - unlocked  — the dashboard.
+ *  - unlocked , the dashboard.
  */
 export type Stage = 'signedOut' | 'locked' | 'unlocked';
 

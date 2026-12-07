@@ -15,7 +15,7 @@ import { FaceCheckStep } from './FaceCheckStep';
 
 /**
  * Ten steps, each submitted to the server as it is finished rather than all
- * at the end — so an abandoned sign-up leaves a draft that expires, not a
+ * at the end, so an abandoned sign-up leaves a draft that expires, not a
  * half-made account. The last step is new on the web: read the agreements,
  * agree, and sign.
  */

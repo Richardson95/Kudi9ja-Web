@@ -6,7 +6,7 @@ import type { ApiErrorBody } from '../../types/api';
 export type NetworkFailure = 'timeout' | 'unreachable' | 'dropped' | 'notTheApp';
 
 const OFFLINE_MESSAGES: Record<NetworkFailure, string> = {
-  timeout: 'Kudi9ja took too long to answer. Nothing was sent — try again.',
+  timeout: 'Kudi9ja took too long to answer. Nothing was sent, try again.',
   unreachable: 'We could not reach Kudi9ja. Check your connection and try again.',
   dropped: 'The connection dropped before Kudi9ja finished. Try again.',
   notTheApp: 'Kudi9ja is starting up. Give it a moment and try again.',

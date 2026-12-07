@@ -23,10 +23,6 @@ type BoolKey = { [K in keyof PlatformSettings]-?: PlatformSettings[K] extends bo
 
 /** Rates are stored as fractions; they are edited as percentages. */
 const PERCENT: NumKey[] = [
-  'savingsAnnualRate',
-  'targetRateShort',
-  'targetRateMedium',
-  'targetRateLong',
   'loanProcessingFeeRate',
   'loanRepaymentFeeRate',
   'groupLoanProcessingFeeRate',
@@ -228,33 +224,11 @@ export default function Controls() {
 
       <Group title="Switches">
         <div className="grid gap-3 md:grid-cols-2">
-          {/* Savings and Ajo circles are switched off for now.
-          {flag('savingsEnabled', 'Savings', 'New savings plans can be opened')}
-          */}
           {flag('lendingEnabled', 'Lending', 'New loan applications are taken')}
-          {/* {flag('thriftEnabled', 'Ajo circles', 'New circles can be started')} */}
           {flag('maintenanceMode', 'Maintenance mode', 'Pauses money movement; customers see a notice')}
         </div>
       </Group>
 
-      {/* Savings is switched off for now.
-      <Group title="Savings">
-        <Grid>
-          {num('savingsAnnualRate', 'Fixed savings rate, a year')}
-          {num('minLockDays', 'Shortest lock (days)')}
-          {num('maxLockDays', 'Longest lock (days)')}
-          {num('daysPerYear', 'Days in a year, for interest')}
-          {num('minSavingsAmount', 'Smallest plan (₦)')}
-          {num('maxSavingsAmount', 'Largest plan (₦)')}
-          {num('targetRateShort', 'Target bonus, short')}
-          {num('targetRateMedium', 'Target bonus, medium')}
-          {num('targetRateLong', 'Target bonus, long')}
-          {num('targetTierMedium', 'Medium from (months)')}
-          {num('targetTierLong', 'Long from (months)')}
-          {num('minTargetMonths', 'Shortest target plan (months)')}
-        </Grid>
-      </Group>
-      */}
 
       <Group title="Lending">
         <p className="mb-4 text-[0.8125rem] text-ink-3">For everyone who is not in a loan group.</p>
@@ -279,11 +253,6 @@ export default function Controls() {
         <Grid>
           {num('minDepositAmount', 'Smallest pay-in (₦)')}
           {num('minWithdrawalAmount', 'Smallest withdrawal (₦)')}
-          {/* Ajo circles are switched off for now.
-          {num('minCircleContribution', 'Smallest circle contribution (₦)')}
-          {num('minCircleMembers', 'Fewest circle members')}
-          {num('maxCircleMembers', 'Most circle members')}
-          */}
         </Grid>
       </Group>
 

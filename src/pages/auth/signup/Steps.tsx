@@ -252,7 +252,7 @@ export function IdentityStep({ draft, update, next }: StepProps) {
     return (
       <StepFrame
         headline="Identity details saved"
-        subhead="Your BVN and NIN are on your account. Check them below — they must be your own."
+        subhead="Your BVN and NIN are on your account. Check them below, they must be your own."
         action={
           <Button size="lg" block onClick={next}>
             Continue
@@ -285,7 +285,7 @@ export function IdentityStep({ draft, update, next }: StepProps) {
   return (
     <StepFrame
       headline="Your identity details"
-      subhead="Nigerian law requires your BVN and NIN to open an account. Give your own — using somebody else's is fraud."
+      subhead="Nigerian law requires your BVN and NIN to open an account. Give your own, using somebody else's is fraud."
       onSubmit={submit}
       action={
         <Button type="submit" size="lg" block loading={busy}>
@@ -401,7 +401,7 @@ export function PasswordStep({ draft, update, next }: StepProps) {
   return (
     <StepFrame
       headline="Create your password"
-      subhead="This is your account password — what you sign in with on a new device. Day to day, you will use your passcode instead."
+      subhead="This is your account password, what you sign in with on a new device. Day to day, you will use your passcode instead."
       onSubmit={submit}
       action={
         <Button type="submit" size="lg" block loading={busy}>
@@ -508,7 +508,7 @@ export function CodeStep({ draft, next, mode }: StepProps & { mode: 'passcode' |
 // ── 8. Review ───────────────────────────────────────────────────────────────
 
 export function ReviewStep({ draft, next }: StepProps) {
-  const last4 = (v: string) => (v ? `••••••• ${v.slice(-4)}` : '—');
+  const last4 = (v: string) => (v ? `••••••• ${v.slice(-4)}` : '-');
   return (
     <StepFrame
       headline="Almost there"
@@ -526,13 +526,13 @@ export function ReviewStep({ draft, next }: StepProps) {
             ['Email', draft.email],
             ['Phone', draft.phone],
             ['Date of birth', asDay(draft.dateOfBirth ? `${draft.dateOfBirth}T00:00:00` : '')],
-            ['Gender', draft.gender || '—'],
-            ['Address', draft.address || '—'],
-            ['State', draft.state || '—'],
+            ['Gender', draft.gender || '-'],
+            ['Address', draft.address || '-'],
+            ['State', draft.state || '-'],
             ['BVN', last4(draft.bvn)],
             ['NIN', last4(draft.nin)],
-            ['Payout bank', draft.payoutBank || '—'],
-            ['Payout account', draft.payoutAccountNumber || '—'],
+            ['Payout bank', draft.payoutBank || '-'],
+            ['Payout account', draft.payoutAccountNumber || '-'],
           ]}
         />
       </Card>

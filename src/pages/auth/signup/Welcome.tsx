@@ -60,7 +60,7 @@ export function Welcome({ session, record, onContinue }: { session: SessionRespo
             ]}
           />
           <p className="mt-4 text-[0.78125rem] leading-relaxed text-ink-3">
-            Your reference is how we match a bank transfer to you. It is not an account number — Kudi9ja issues none.
+            Your reference is how we match a bank transfer to you. It is not an account number, Kudi9ja issues none.
           </p>
         </Card>
 

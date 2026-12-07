@@ -43,7 +43,7 @@ const DOCS: { kind: LegalKind; icon: typeof Gavel; why: string }[] = [
  * Each document has to be opened and scrolled to its end before it can be
  * accepted, the name typed has to be the name on the account, and the
  * signature has to be drawn. What is sent: the version of each document,
- * the explicit acceptance, the device — and the signature itself.
+ * the explicit acceptance, the device, and the signature itself.
  */
 export function AgreementsStep({ draft, onComplete }: StepProps & { onComplete: (session: SessionResponse, record: SignedRecord) => void }) {
   const settings = useSettings();
@@ -101,7 +101,7 @@ export function AgreementsStep({ draft, onComplete }: StepProps & { onComplete: 
           <h2 className="text-[1.0625rem] font-extrabold">Kudi9ja lending, in plain words</h2>
         </div>
         <p className="mb-5 text-[0.84375rem] leading-relaxed text-ink-2">
-          You do not have to borrow to have an account. If you ever do, these are the terms — the same ones the Lending Agreement sets out in full.
+          You do not have to borrow to have an account. If you ever do, these are the terms, the same ones the Lending Agreement sets out in full.
         </p>
         <LendingKeyFacts />
       </Card>
@@ -182,7 +182,7 @@ export function AgreementsStep({ draft, onComplete }: StepProps & { onComplete: 
           </div>
           <Checkbox checked={consent} onChange={setConsent}>
             I agree that my electronic signature above is the legal equivalent of my handwritten signature, and that {settings.company.legalName} may
-            keep a record of this agreement — the version of each document, the date, the time and this device — as evidence of it under section 93
+            keep a record of this agreement, the version of each document, the date, the time and this device, as evidence of it under section 93
             of the Evidence Act 2011.
           </Checkbox>
         </div>
@@ -252,13 +252,13 @@ function DocumentReader({
         <div className="flex flex-wrap items-center gap-4">
           <div className="min-w-[10rem] flex-1">
             <ProgressBar value={progress} tone={progress >= 1 ? 'success' : 'gold'} />
-            <p className="mt-1.5 text-[0.75rem] text-ink-3">{progress >= 1 ? 'You have reached the end.' : `${Math.round(progress * 100)}% read — scroll to the end to accept.`}</p>
+            <p className="mt-1.5 text-[0.75rem] text-ink-3">{progress >= 1 ? 'You have reached the end.' : `${Math.round(progress * 100)}% read, scroll to the end to accept.`}</p>
           </div>
           <Button variant="subtle" onClick={onClose}>
             Close
           </Button>
           <Button disabled={progress < 1} onClick={onAccept}>
-            I have read it — accept
+            I have read it, accept
           </Button>
         </div>
       }
@@ -278,7 +278,7 @@ function DocumentReader({
       >
         <p className="mb-8 rounded-2xl border border-stroke bg-canvas/40 p-5 text-[0.90625rem] leading-relaxed text-ink-2">{doc.summary}</p>
         <LegalBody doc={doc} compact />
-        <p className="mt-10 border-t border-stroke pt-6 text-center text-[0.78125rem] text-ink-3">— End of the {doc.title} —</p>
+        <p className="mt-10 border-t border-stroke pt-6 text-center text-[0.78125rem] text-ink-3">End of the {doc.title}</p>
       </div>
     </Modal>
   );
@@ -286,7 +286,7 @@ function DocumentReader({
 
 export function signedRecordHtml(record: SignedRecord, customerRef: string, company: { legalName: string; rcNumber: string }): string {
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Kudi9ja — signed agreement ${esc(customerRef)}</title>
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Kudi9ja, signed agreement ${esc(customerRef)}</title>
 <style>body{font-family:Figtree,Segoe UI,Arial,sans-serif;color:#1a1614;max-width:720px;margin:40px auto;padding:0 24px;line-height:1.55}
 h1{font-size:24px;margin:0}h2{font-size:15px;margin:28px 0 8px;text-transform:uppercase;letter-spacing:.08em;color:#9a6510}
 table{width:100%;border-collapse:collapse;font-size:14px}td{padding:8px 0;border-bottom:1px solid #e6dfd6;vertical-align:top}td:first-child{color:#5a524b;width:42%}

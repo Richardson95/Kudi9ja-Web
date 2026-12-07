@@ -2,17 +2,17 @@ const naira2 = new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NG
 const naira0 = new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN', minimumFractionDigits: 0, maximumFractionDigits: 0 });
 const plain = new Intl.NumberFormat('en-NG', { maximumFractionDigits: 2 });
 
-/** ₦1,234.50 — always with the naira sign, never "NGN". */
+/** ₦1,234.50, always with the naira sign, never "NGN". */
 export function naira(value: number | null | undefined): string {
   return naira2.format(value ?? 0).replace('NGN', '₦');
 }
 
-/** ₦1,235 — whole naira, for headline figures and limits. */
+/** ₦1,235, whole naira, for headline figures and limits. */
 export function nairaFlat(value: number | null | undefined): string {
   return naira0.format(Math.round(value ?? 0)).replace('NGN', '₦');
 }
 
-/** ₦1.5M / ₦250k / ₦900 — for tight spaces. */
+/** ₦1.5M / ₦250k / ₦900, for tight spaces. */
 export function nairaShort(value: number | null | undefined): string {
   const v = value ?? 0;
   const sign = v < 0 ? '-' : '';
@@ -30,7 +30,7 @@ export function plainNumber(value: number): string {
   return plain.format(value);
 }
 
-/** "17%", "12.5%" — never a rate rounded into something the customer is not charged. */
+/** "17%", "12.5%", never a rate rounded into something the customer is not charged. */
 export function ratePct(pct: number): string {
   const rounded = Math.round(pct * 100) / 100;
   return `${Number.isInteger(rounded) ? rounded.toFixed(0) : String(rounded)}%`;
@@ -81,13 +81,13 @@ const monthYearFmt = new Intl.DateTimeFormat('en-NG', { month: 'long', year: 'nu
 
 const toDate = (d: string | Date) => (d instanceof Date ? d : new Date(d));
 
-export const asDay = (d?: string | Date | null) => (d ? dayFmt.format(toDate(d)) : '—');
-export const asTime = (d?: string | Date | null) => (d ? timeFmt.format(toDate(d)) : '—');
-export const asDayTime = (d?: string | Date | null) => (d ? `${asDay(d)}, ${asTime(d)}` : '—');
-export const asMonthYear = (d?: string | Date | null) => (d ? monthYearFmt.format(toDate(d)) : '—');
+export const asDay = (d?: string | Date | null) => (d ? dayFmt.format(toDate(d)) : '-');
+export const asTime = (d?: string | Date | null) => (d ? timeFmt.format(toDate(d)) : '-');
+export const asDayTime = (d?: string | Date | null) => (d ? `${asDay(d)}, ${asTime(d)}` : '-');
+export const asMonthYear = (d?: string | Date | null) => (d ? monthYearFmt.format(toDate(d)) : '-');
 
 export function relative(d?: string | Date | null): string {
-  if (!d) return '—';
+  if (!d) return '-';
   const diff = Date.now() - toDate(d).getTime();
   const s = Math.floor(diff / 1000);
   if (s < 60) return 'Just now';
@@ -98,50 +98,6 @@ export function relative(d?: string | Date | null): string {
   const days = Math.floor(h / 24);
   if (days < 7) return `${days}d ago`;
   return asDay(d);
-}
-
-/** "3 months left", "12 days left", "Matured". */
-export function countdown(d?: string | Date | null): string {
-  if (!d) return '—';
-  const ms = toDate(d).getTime() - Date.now();
-  if (ms < 0) return 'Matured';
-  const days = Math.floor(ms / 86_400_000);
-  if (days >= 365) {
-    const y = Math.floor(days / 365);
-    const mo = Math.floor((days % 365) / 30);
-    return mo === 0 ? `${y} ${y === 1 ? 'year' : 'years'} left` : `${y}y ${mo}m left`;
-  }
-  if (days >= 60) return `${Math.floor(days / 30)} months left`;
-  if (days >= 1) return `${days} ${days === 1 ? 'day' : 'days'} left`;
-  return `${Math.max(1, Math.floor(ms / 3_600_000))} hours left`;
-}
-
-/** "5 months, 3 weeks" — empty under a week. */
-export function humanPeriod(days: number): string {
-  if (days < 7) return '';
-  let left = days;
-  const years = Math.floor(left / 365);
-  left %= 365;
-  const months = Math.floor(left / 30);
-  left %= 30;
-  const weeks = Math.floor(left / 7);
-  const unit = (n: number, name: string) => `${n} ${name}${n === 1 ? '' : 's'}`;
-  return [years > 0 && unit(years, 'year'), months > 0 && unit(months, 'month'), weeks > 0 && unit(weeks, 'week')]
-    .filter(Boolean)
-    .slice(0, 2)
-    .join(', ');
-}
-
-/** "171 days (5 months, 3 weeks)". */
-export function lockPeriodLabel(days: number): string {
-  if (days <= 0) return '0 days';
-  const human = humanPeriod(days);
-  const base = `${plainNumber(days)} ${days === 1 ? 'day' : 'days'}`;
-  return human ? `${base} (${human})` : base;
-}
-
-export function lockPeriodShort(days: number): string {
-  return humanPeriod(days) || `${days} ${days === 1 ? 'day' : 'days'}`;
 }
 
 export const months = (n: number) => `${n} ${n === 1 ? 'month' : 'months'}`;
@@ -165,7 +121,7 @@ export const firstName = (name?: string | null) => (name ?? '').trim().split(/\s
 
 /** "••••••• 1234" from the last four digits the server sends. */
 /** The server sends BVN/NIN already masked ("*******8901"); show only the last four, our way. */
-export const maskLast4 = (last4?: string | null) => (last4 ? `••••••• ${last4.slice(-4)}` : '—');
+export const maskLast4 = (last4?: string | null) => (last4 ? `••••••• ${last4.slice(-4)}` : '-');
 
 export function maskEmail(email: string): string {
   const at = email.indexOf('@');

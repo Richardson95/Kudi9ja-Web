@@ -62,7 +62,7 @@ function Withdrawals() {
     if (ok) await run(async () => {
       await adminApi.approveWithdrawal(w.id);
       await refresh.admin();
-    }, 'Approved — Paystack is sending it');
+    }, 'Approved, Paystack is sending it');
   };
   const paidByHand = async (w: AdminWithdrawal) => {
     const reference = await dialogs.reason({
@@ -249,7 +249,7 @@ function Claims() {
               <div className="min-w-[12.5rem] flex-1">
                 <p className="text-sm font-bold">{c.customerName}</p>
                 <p className="text-[0.78125rem] text-ink-3">
-                  {c.purposeLabel} · {c.reference} · from {c.senderName ?? '—'} {c.senderBank ? `(${c.senderBank})` : ''} · {relative(c.claimedAt)}
+                  {c.purposeLabel} · {c.reference} · from {c.senderName ?? '-'} {c.senderBank ? `(${c.senderBank})` : ''} · {relative(c.claimedAt)}
                 </p>
               </div>
               <p className="num font-extrabold">{naira(c.amount)}</p>
@@ -293,7 +293,7 @@ function Claims() {
                   }
                 }}
               >
-                Confirm — it is on the statement
+                Confirm, it is on the statement
               </Button>
             </>
           )

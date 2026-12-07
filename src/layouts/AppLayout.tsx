@@ -13,14 +13,12 @@ import {
   X,
   MessagesSquare,
   Moon,
-  // PiggyBank, // savings is switched off for now
   ReceiptText,
   Shield,
   ShieldCheck,
   Star,
   Sun,
   User,
-  // Users, // Ajo circles are switched off for now
   Wrench,
 } from 'lucide-react';
 import { BrandLogo } from '../components/Brand';
@@ -38,18 +36,14 @@ import { useTheme } from '../state/theme';
 
 const NAV = [
   { to: '/app', label: 'Home', icon: Home, end: true },
-  // Savings and Ajo circles are switched off for now.
-  // { to: '/app/savings', label: 'Save', icon: PiggyBank },
   { to: '/app/loans', label: 'Borrow', icon: CreditCard },
   { to: '/app/wallet', label: 'Wallet', icon: ReceiptText },
-  // { to: '/app/circles', label: 'Ajo circles', icon: Users },
   { to: '/app/insights', label: 'Insights', icon: LineChart },
   { to: '/app/reviews', label: 'Reviews', icon: Star },
 ];
 
 const MOBILE_NAV = [
   { to: '/app', label: 'Home', icon: Home, end: true },
-  // { to: '/app/savings', label: 'Save', icon: PiggyBank },
   { to: '/app/loans', label: 'Borrow', icon: CreditCard },
   { to: '/app/wallet', label: 'Wallet', icon: ReceiptText },
   { to: '/app/profile', label: 'Profile', icon: User },

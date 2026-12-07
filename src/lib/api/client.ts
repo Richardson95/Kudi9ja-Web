@@ -8,7 +8,7 @@ import { tokens } from './tokens';
  * every request rather than for the ones somebody remembered:
  *
  *  - the bearer token, attached when there is one;
- *  - one refresh on expiry — serialised, because the server rotates refresh
+ *  - one refresh on expiry, serialised, because the server rotates refresh
  *    tokens and a second use of a spent one destroys the whole session;
  *  - the error envelope, decoded into ApiError;
  *  - idempotency keys on anything that moves money.
@@ -111,7 +111,7 @@ async function withRetry(run: () => Promise<Response>, retryAfterTimeout = true)
     if (!retryAfterTimeout && error instanceof DOMException && error.name === 'AbortError') {
       throw ApiError.offline('timeout');
     }
-    // otherwise — fall through to one more try
+    // otherwise, fall through to one more try
   }
   await pause(RETRY_PAUSE_MS);
   try {

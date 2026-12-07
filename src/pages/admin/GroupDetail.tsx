@@ -128,7 +128,7 @@ export default function GroupDetail() {
                   <td className="num px-4 py-3 text-right">{naira(m.lent)}</td>
                   <td className="num px-4 py-3 text-right font-bold">{naira(m.outstanding)}</td>
                   <td className="px-4 py-3">
-                    {m.overdue ? <Pill tone="danger">Overdue</Pill> : <span className="text-[0.78125rem] text-ink-3">{m.nextDue ? asDay(m.nextDue) : '—'}</span>}
+                    {m.overdue ? <Pill tone="danger">Overdue</Pill> : <span className="text-[0.78125rem] text-ink-3">{m.nextDue ? asDay(m.nextDue) : '-'}</span>}
                   </td>
                   <td className="px-4 py-3 text-[0.75rem] text-ink-3">
                     {asDay(m.addedAt)}
@@ -163,7 +163,7 @@ export default function GroupDetail() {
           <EmptyState
             icon={<UsersRound />}
             title="No borrowers yet"
-            message="Add each borrower with their BVN, phone, address, guarantors and loan — or add someone who already has an account."
+            message="Add each borrower with their BVN, phone, address, guarantors and loan, or add someone who already has an account."
             action={g.canManage ? <Button to={`/admin/lending/offline/new?group=${g.id}`}>Add the first borrower</Button> : undefined}
           />
         )}
@@ -213,7 +213,7 @@ function EditGroup({ group: g, onClose, onSaved }: { group: LoanGroup; onClose: 
   const save = async () => {
     const d = await run(
       () => groupsApi.update(g.id, { name: name.trim(), area, description, active, ...(officerId !== g.officerId ? { officerId } : {}) }),
-      officerId !== g.officerId ? 'Saved — the new officer now leads every borrower in the group' : 'Saved',
+      officerId !== g.officerId ? 'Saved, the new officer now leads every borrower in the group' : 'Saved',
     );
     if (d) {
       onSaved(d);

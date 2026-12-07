@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { AlarmClock, ArrowDownLeft, ArrowUpRight, ClipboardList, CreditCard, HandCoins, Landmark, /* PiggyBank, */ TrendingUp, Users, Wallet } from 'lucide-react';
+import { AlarmClock, ArrowDownLeft, ArrowUpRight, ClipboardList, CreditCard, HandCoins, Landmark, TrendingUp, Users, Wallet } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../../components/PageHeader';
 import { IconBadge, StatTile } from '../../components/ui/Bits';
@@ -66,9 +66,6 @@ export default function Overview() {
         <TileLink to="/admin/book/held">
           <StatTile className={tileClass} label="Customer money held" value={naira(o.customerFundsHeld)} icon={<Wallet />} footnote="Wallet balances" />
         </TileLink>
-        {/* Savings is switched off for now.
-        <StatTile label="Saved" value={naira(o.book.totalSaved)} icon={<PiggyBank />} tone="info" footnote={`${formatNumber(o.book.activePlans)} active plans`} />
-        */}
         <TileLink to="/admin/book/lent">
           <StatTile className={tileClass} label="Lent" value={naira(o.book.totalLent)} icon={<CreditCard />} footnote={`${formatNumber(o.book.activeLoans)} active · ${formatNumber(o.book.repaidLoans)} repaid`} />
         </TileLink>
@@ -91,9 +88,6 @@ export default function Overview() {
         <TileLink to="/admin/book/fees">
           <StatTile className={tileClass} label="Fees charged" value={naira(o.book.totalFeesCharged)} icon={<TrendingUp />} tone="success" />
         </TileLink>
-        {/* Interest paid out is what savings plans earned; savings is switched off for now.
-        <StatTile label="Interest paid out" value={naira(o.book.totalInterestPaid)} icon={<PiggyBank />} />
-        */}
         {!customersOnTop && (
           <TileLink to="/admin/customers">
             <StatTile className={tileClass} label="Customers" value={formatNumber(o.people.customers)} icon={<Users />} footnote={customersNote} />

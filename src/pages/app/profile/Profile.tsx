@@ -57,10 +57,10 @@ export default function Profile() {
           <DetailRows
             rows={[
               ['Phone', profile.phone],
-              ['Date of birth', profile.dateOfBirth ? asDay(profile.dateOfBirth) : '—'],
-              ['Gender', profile.gender ?? '—'],
-              ['Address', profile.address ?? '—'],
-              ['State', profile.state ?? '—'],
+              ['Date of birth', profile.dateOfBirth ? asDay(profile.dateOfBirth) : '-'],
+              ['Gender', profile.gender ?? '-'],
+              ['Address', profile.address ?? '-'],
+              ['State', profile.state ?? '-'],
               ['BVN', maskLast4(profile.bvnLast4)],
               ['NIN', maskLast4(profile.ninLast4)],
               ['Member since', asDay(profile.createdAt)],
@@ -74,8 +74,8 @@ export default function Profile() {
             {profile.hasPayoutAccount ? (
               <DetailRows
                 rows={[
-                  ['Bank', profile.payoutBank ?? '—'],
-                  ['Account', profile.payoutAccountNumber ?? '—'],
+                  ['Bank', profile.payoutBank ?? '-'],
+                  ['Account', profile.payoutAccountNumber ?? '-'],
                   ['Name', profile.payoutAccountName ?? profile.fullName],
                 ]}
               />

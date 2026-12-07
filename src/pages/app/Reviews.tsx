@@ -38,12 +38,12 @@ export default function Reviews() {
 
   return (
     <div className="mx-auto space-y-6">
-      <PageHeader title="Reviews" subtitle="What customers say about Kudi9ja — and your chance to say it too." />
+      <PageHeader title="Reviews" subtitle="What customers say about Kudi9ja, and your chance to say it too." />
 
       <div className="grid gap-6 lg:grid-cols-[20rem_1fr]">
         <Card className="space-y-4">
           <div className="text-center">
-            <p className="num text-5xl font-extrabold">{s?.average != null ? s.average.toFixed(1) : '—'}</p>
+            <p className="num text-5xl font-extrabold">{s?.average != null ? s.average.toFixed(1) : '-'}</p>
             <Stars value={Math.round(s?.average ?? 0)} className="mt-2 justify-center" />
             <p className="mt-1 text-[0.78125rem] text-ink-3">{s?.count ?? 0} reviews</p>
           </div>

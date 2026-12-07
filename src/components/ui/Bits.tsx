@@ -191,7 +191,7 @@ export function Switch({
   );
 }
 
-/** A row of options, one selected — the app's chip strips and segment controls. */
+/** A row of options, one selected, the app's chip strips and segment controls. */
 export function Segmented<T extends string>({
   value,
   onChange,

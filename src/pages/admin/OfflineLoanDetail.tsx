@@ -122,14 +122,14 @@ export default function OfflineLoanDetail() {
           In
           {groups.map((g) => (
             <Link key={g.groupId} to={`/admin/groups/${g.groupId}`}>
-              <Pill tone="gold">Group {g.number} — {g.name}</Pill>
+              <Pill tone="gold">Group {g.number}, {g.name}</Pill>
             </Link>
           ))}
         </div>
       )}
 
       {l.customerId && !activated && (
-        <Notice tone="info" title={`Account ${owner.data?.customerRef ?? ''} — not activated yet`}>
+        <Notice tone="info" title={`Account ${owner.data?.customerRef ?? ''}, not activated yet`}>
           {l.fullName} is a customer now, with this loan on their account. They take the account over by signing up with their BVN; until
           then you can correct their details here, BVN included.{' '}
           <Link to={`/admin/customers/${l.customerId}`} className="font-bold underline">Open their profile</Link>
@@ -230,13 +230,13 @@ export default function OfflineLoanDetail() {
             rows={[
               ['BVN', maskLast4(l.bvnLast4)],
               ['NIN', maskLast4(l.ninLast4)],
-              ['Email', l.email ?? '—'],
-              ['Phone', l.phone ?? '—'],
-              ['Date of birth', l.dateOfBirth ? asDay(l.dateOfBirth) : '—'],
-              ['Gender', l.gender ?? '—'],
-              ['Address', [l.address, l.state].filter(Boolean).join(', ') || '—'],
-              ['Occupation', l.occupation ?? '—'],
-              ['Payout account', l.payoutBank ? `${l.payoutBank} · ${l.payoutAccountNumber ?? ''}` : '—'],
+              ['Email', l.email ?? '-'],
+              ['Phone', l.phone ?? '-'],
+              ['Date of birth', l.dateOfBirth ? asDay(l.dateOfBirth) : '-'],
+              ['Gender', l.gender ?? '-'],
+              ['Address', [l.address, l.state].filter(Boolean).join(', ') || '-'],
+              ['Occupation', l.occupation ?? '-'],
+              ['Payout account', l.payoutBank ? `${l.payoutBank} · ${l.payoutAccountNumber ?? ''}` : '-'],
             ]}
           />
         </Card>
@@ -244,9 +244,9 @@ export default function OfflineLoanDetail() {
           <SectionHeader title="Business and loan" />
           <DetailRows
             rows={[
-              ['Business', l.businessName ?? '—'],
-              ['Business address', l.businessAddress ?? '—'],
-              ['Monthly income', l.monthlyIncome ? naira(l.monthlyIncome) : '—'],
+              ['Business', l.businessName ?? '-'],
+              ['Business address', l.businessAddress ?? '-'],
+              ['Monthly income', l.monthlyIncome ? naira(l.monthlyIncome) : '-'],
               ['Lent', naira(l.principal)],
               ['Flat rate', `${Math.round(l.flatRate * 10000) / 100}%`],
               ['Management fee', naira(l.processingFee)],
@@ -254,7 +254,7 @@ export default function OfflineLoanDetail() {
               l.repaymentFees ? [`Transaction fees (${Math.round(l.repaymentFeeRate * 10000) / 100}% of each repayment)`, naira(l.repaymentFees)] : null,
               { label: 'Paid out to the borrower', value: naira(l.netDisbursed ?? l.principal - l.processingFee), tone: 'gold' },
               ['Paid out on', asDay(l.disbursedAt)],
-              ['Entered by', `${l.importedBy ?? '—'}${l.importedAt ? ` · ${asDay(l.importedAt)}` : ''}`],
+              ['Entered by', `${l.importedBy ?? '-'}${l.importedAt ? ` · ${asDay(l.importedAt)}` : ''}`],
             ]}
           />
           {l.notes && <p className="mt-4 rounded-xl bg-surface-alt/60 p-3 text-[0.8125rem] text-ink-2">{l.notes}</p>}
@@ -415,7 +415,7 @@ function EditFile({
               label="Correct the BVN"
               inputMode="numeric"
               maxLength={11}
-              placeholder={`Now ending ${l.bvnLast4?.slice(-4) ?? '—'}`}
+              placeholder={`Now ending ${l.bvnLast4?.slice(-4) ?? '-'}`}
               value={f.bvn}
               onChange={(e) => set('bvn')(e.target.value.replace(/\D/g, ''))}
               hint="Leave blank to keep it. This is how they are recognised when they sign up."
@@ -424,11 +424,11 @@ function EditFile({
             <Input label="Email" value={f.email} onChange={(e) => set('email')(e.target.value)} />
             <Input label="Phone" value={f.phone} onChange={(e) => set('phone')(e.target.value)} />
             <Input label="Date of birth" type="date" value={f.dateOfBirth} onChange={(e) => set('dateOfBirth')(e.target.value)} />
-            <Select label="Gender" placeholder="—" value={f.gender} onChange={(e) => set('gender')(e.target.value)} options={GENDERS} />
+            <Select label="Gender" placeholder="-" value={f.gender} onChange={(e) => set('gender')(e.target.value)} options={GENDERS} />
           </>
         )}
         <Input label="Address" value={f.address} onChange={(e) => set('address')(e.target.value)} />
-        <Select label="State" placeholder="—" value={f.state} onChange={(e) => set('state')(e.target.value)} options={NIGERIAN_STATES} />
+        <Select label="State" placeholder="-" value={f.state} onChange={(e) => set('state')(e.target.value)} options={NIGERIAN_STATES} />
         <Input label="Occupation" value={f.occupation} onChange={(e) => set('occupation')(e.target.value)} />
         <Input label="Business name" value={f.businessName} onChange={(e) => set('businessName')(e.target.value)} />
         <Input label="Business address" value={f.businessAddress} onChange={(e) => set('businessAddress')(e.target.value)} />

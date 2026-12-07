@@ -65,10 +65,10 @@ export default function ApplicationDetail() {
   const approve = async () => {
     const ok = await dialogs.confirm({
       title: `Approve ${naira(amount)} for ${a.customerName}?`,
-      message: `${agreed ? 'On the changed terms they agreed to. ' : ''}${naira(p.net)} goes into their Kudi9ja wallet now, after the ${naira(p.fee)} management fee. They repay ${naira(p.each)} ${perInstalment(p.frequency)} (${naira(p.base)} + ${naira(p.instalmentFee)} transaction fee) — ${instalmentsPhrase(p.frequency, months)}, ${naira(p.total)} in all. The exact count is fixed today. If they have no loan officer yet, you become it.`,
+      message: `${agreed ? 'On the changed terms they agreed to. ' : ''}${naira(p.net)} goes into their Kudi9ja wallet now, after the ${naira(p.fee)} management fee. They repay ${naira(p.each)} ${perInstalment(p.frequency)} (${naira(p.base)} + ${naira(p.instalmentFee)} transaction fee), ${instalmentsPhrase(p.frequency, months)}, ${naira(p.total)} in all. The exact count is fixed today. If they have no loan officer yet, you become it.`,
       confirmLabel: 'Approve and pay out',
     });
-    if (ok && (await run(() => adminApi.approveApplication(id), 'Approved — the money is in their wallet'))) {
+    if (ok && (await run(() => adminApi.approveApplication(id), 'Approved, the money is in their wallet'))) {
       await app.refetch();
       await refresh.admin();
     }
@@ -168,7 +168,7 @@ export default function ApplicationDetail() {
               ['Address', a.businessAddress],
               ['Monthly income', naira(a.monthlyIncome)],
               ['Customer', `${a.customerName} · ${a.customerRef}`],
-              a.reviewedAt ? ['Decided', `${asDay(a.reviewedAt)} by ${a.reviewedBy ?? '—'}`] : null,
+              a.reviewedAt ? ['Decided', `${asDay(a.reviewedAt)} by ${a.reviewedBy ?? '-'}`] : null,
             ]}
           />
         </Card>

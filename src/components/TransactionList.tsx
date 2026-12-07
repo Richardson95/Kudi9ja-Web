@@ -43,7 +43,7 @@ export function TransactionRow({ tx, hidden, linkTo }: { tx: Transaction; hidden
   );
 }
 
-/** Grouped by day — Today, Yesterday, then dates — the way the app's wallet reads. */
+/** Grouped by day, Today, Yesterday, then dates, the way the app's wallet reads. */
 export function TransactionGroups({ items, hidden, linkFor }: { items: Transaction[]; hidden?: boolean; linkFor?: (tx: Transaction) => string | null }) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);

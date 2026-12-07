@@ -105,7 +105,7 @@ export function useTyping(conversationId: string | undefined): string | null {
 /**
  * Holds the server's event stream open while the session is unlocked and
  * folds each event into the query cache, so every open view of a
- * conversation — the list, the thread, the badge — updates by itself.
+ * conversation, the list, the thread, the badge, updates by itself.
  * Mount once per area (customer layout, admin layout).
  */
 export function useSupportLive(scope: SupportScope) {

@@ -321,7 +321,7 @@ export default function LoanApply() {
             />
             <Notice tone="neutral">
               Approved loans are paid into your Kudi9ja wallet. Repay through Paystack by card, transfer or USSD, or from your wallet
-              — each payment comes off what you owe immediately. By sending, you confirm everything here is true.
+             , each payment comes off what you owe immediately. By sending, you confirm everything here is true.
             </Notice>
           </>
         )}

@@ -3,7 +3,6 @@ import type { PublicSettings } from '../types/api';
 import {
   addMonths,
   buildSchedule,
-  effectiveYieldPct,
   instalmentCount,
   instalmentPlan,
   loanPreview,
@@ -14,32 +13,13 @@ import {
   processingFee,
   termPhrase,
   rateFromTable,
-  savingsInterest,
-  targetPerDeposit,
-  targetRateFor,
-  targetRuns,
 } from './finance';
-import { formatAmountInput, formatNumber, formatNumberInput, humanPeriod, lockPeriodLabel, naira, nairaShort, parseAmount, ratePct } from './format';
+import { formatAmountInput, formatNumber, formatNumberInput, naira, nairaShort, parseAmount, ratePct } from './format';
 import { passwordScore, sameName, validators } from './validators';
 
 /** The shipped defaults from the README. */
 const S: PublicSettings = {
   version: 1,
-  savings: {
-    annualRate: 0.17,
-    minLockDays: 30,
-    maxLockDays: 1825,
-    daysPerYear: 365,
-    minAmount: 5000,
-    maxAmount: 50_000_000,
-    targetRateShort: 0.025,
-    targetRateMedium: 0.05,
-    targetRateLong: 0.1,
-    targetTierMedium: 6,
-    targetTierLong: 12,
-    minTargetMonths: 3,
-    daysPerSavingsMonth: 30,
-  },
   lending: {
     rates: Object.fromEntries(
       [12.5, 17, 25, 32, 38, 45, 51, 57, 63, 68, 73, 78, 83, 88, 93, 98, 102, 107, 111, 116, 121, 125, 130, 134].map(
@@ -60,9 +40,8 @@ const S: PublicSettings = {
     return this.lending;
   },
   wallet: { minDepositAmount: 100, minWithdrawalAmount: 500 },
-  thrift: { minContribution: 1000, minMembers: 2, maxMembers: 12 },
   collectionAccount: { bank: 'Zenith Bank', accountNumber: '1018548852', accountName: 'Quadrilateral Technologies Ltd' },
-  switches: { savingsEnabled: true, lendingEnabled: true, thriftEnabled: true, maintenanceMode: false },
+  switches: { lendingEnabled: true, maintenanceMode: false },
   security: { maxPasscodeAttempts: 5, lockTimeoutMinutes: 2, otpResendSeconds: 45, passcodeLength: 6, pinLength: 4 },
   company: {
     legalName: 'Kudi9ja Limited',
@@ -74,46 +53,6 @@ const S: PublicSettings = {
     whatsapp: [],
   },
 };
-
-const round2 = (n: number) => Math.round(n * 100) / 100;
-
-describe('Fixed Savings — the published table', () => {
-  it.each([
-    [30, 1397.26],
-    [90, 4191.78],
-    [171, 7964.38],
-    [365, 17000],
-    [730, 34000],
-    [1825, 85000],
-  ])('₦100,000 for %i days earns ₦%f', (days, expected) => {
-    expect(round2(savingsInterest(S, 100_000, days))).toBe(expected);
-  });
-
-  it('reports the yield over the term', () => {
-    expect(effectiveYieldPct(S, 365)).toBeCloseTo(17);
-    expect(effectiveYieldPct(S, 171)).toBeCloseTo(7.964, 3);
-  });
-});
-
-describe('Target Savings', () => {
-  it('saves ₦100,000 over 6 months daily as 180 deposits of ₦555.56', () => {
-    expect(targetRuns(S, 'DAILY', 6)).toBe(180);
-    expect(round2(targetPerDeposit(S, 100_000, 'DAILY', 6))).toBe(555.56);
-  });
-
-  it('counts weekly deposits in whole weeks', () => {
-    expect(targetRuns(S, 'WEEKLY', 6)).toBe(25);
-  });
-
-  it('pays the bonus tier for the term', () => {
-    expect(targetRateFor(S, 3)).toBe(0.025);
-    expect(targetRateFor(S, 5)).toBe(0.025);
-    expect(targetRateFor(S, 6)).toBe(0.05);
-    expect(targetRateFor(S, 11)).toBe(0.05);
-    expect(targetRateFor(S, 12)).toBe(0.1);
-    expect(targetRateFor(S, 36)).toBe(0.1);
-  });
-});
 
 describe('Lending', () => {
   it.each([
@@ -201,12 +140,6 @@ describe('Formatting', () => {
     expect(ratePct(12.5)).toBe('12.5%');
     expect(ratePct(17)).toBe('17%');
     expect(ratePct(5.58)).toBe('5.58%');
-  });
-
-  it('labels lock periods in days with the human equivalent', () => {
-    expect(lockPeriodLabel(171)).toBe('171 days (5 months, 3 weeks)');
-    expect(lockPeriodLabel(30)).toBe('30 days (1 month)');
-    expect(humanPeriod(5)).toBe('');
   });
 
   it('formats and parses typed amounts', () => {

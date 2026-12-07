@@ -24,7 +24,7 @@ function readChoice(): ThemeChoice {
 const prefersDark = () => window.matchMedia('(prefers-color-scheme: dark)').matches;
 
 /**
- * Dark by default — gold on black is the brand's home ground, and light is a
+ * Dark by default, gold on black is the brand's home ground, and light is a
  * deliberate choice rather than something a device setting turns on for a
  * customer who never asked. The choice also lives on the account (themeMode),
  * so it follows the customer between devices.

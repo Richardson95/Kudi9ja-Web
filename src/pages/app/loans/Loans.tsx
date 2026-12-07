@@ -59,7 +59,7 @@ export default function Loans() {
         <StatTile label="You owe" value={naira(owed)} icon={<CreditCard />} tone={owed ? 'danger' : 'neutral'} footnote={`${open.length} open`} />
         <StatTile
           label="You can borrow"
-          value={e?.eligible ? `Up to ${naira(e.maxAmount)}` : '—'}
+          value={e?.eligible ? `Up to ${naira(e.maxAmount)}` : '-'}
           icon={<ShieldCheck />}
           tone="success"
           footnote={e?.eligible ? `${e.minMonths}–${e.maxMonths} months` : 'Not right now'}
@@ -248,7 +248,7 @@ export function TermsToAnswer({ a, s, e }: { a: LoanApplication; s: PublicSettin
     if (pin) await run(async () => {
       await loansApi.agreeToTerms(a.id, pin);
       await refresh.loans();
-    }, 'Agreed — it is back with our team for approval');
+    }, 'Agreed, it is back with our team for approval');
   };
   const turnDown = async () => {
     const ok = await dialogs.confirm({

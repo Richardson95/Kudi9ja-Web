@@ -9,8 +9,8 @@ import {
   Landmark,
   Lock,
   Menu,
-  /* PiggyBank, */ ShieldCheck,
-  /* Users, */ X,
+  ShieldCheck,
+  X,
 } from 'lucide-react';
 import { BrandLogo, BrandMark } from '../../components/Brand';
 import { PromiseHeading, PromiseList } from '../../components/Promises';
@@ -18,17 +18,17 @@ import { Reveal, useCycle } from '../../components/landing/Motion';
 import { usePageTitle } from '../../components/PageHeader';
 import { Button } from '../../components/ui/Button';
 import { cn } from '../../lib/cn';
-import { nairaShort /* , ratePct */ } from '../../lib/format';
+import { nairaShort } from '../../lib/format';
 import { useSettings } from '../../state/settings';
 
 /*
  * Photos are from Unsplash, free under the Unsplash License:
- *   hero-office, who-employee, wallet  — Vitaly Gariev
- *   hero-trader                       — Ali Mkumbwa (Dar es Salaam)
- *   hero-lagos                        — Nupo Deyon Daniel (Civic Towers, Lekki, Lagos)
- *   who-business                      — Tunde Buremo (Ibadan)
- *   who-personal                      — Ben Iwara (Lagos)
- *   market                            — Fahd Aminu (Lagos)
+ *   hero-office, who-employee, wallet , Vitaly Gariev
+ *   hero-trader                      , Ali Mkumbwa (Dar es Salaam)
+ *   hero-lagos                       , Nupo Deyon Daniel (Civic Towers, Lekki, Lagos)
+ *   who-business                     , Tunde Buremo (Ibadan)
+ *   who-personal                     , Ben Iwara (Lagos)
+ *   market                           , Fahd Aminu (Lagos)
  */
 // `flip` mirrors a photo so its subject faces into the page, towards the words.
 const HERO_SLIDES = [
@@ -37,7 +37,7 @@ const HERO_SLIDES = [
   { src: '/landing/hero-lagos.jpg', position: '50% 50%', flip: false },
 ];
 
-const PRODUCT_LINES = ['Employee loans', 'Personal loans', 'Business loans' /* , 'Savings' */];
+const PRODUCT_LINES = ['Employee loans', 'Personal loans', 'Business loans'];
 
 const TRUST: [typeof Lock, string][] = [
   [ShieldCheck, 'Accounts held with your BVN & NIN'],
@@ -49,7 +49,6 @@ const TRUST: [typeof Lock, string][] = [
 export default function Welcome() {
   usePageTitle('');
   const s = useSettings();
-  // const rate = ratePct(s.savings.annualRate * 100); // savings is switched off for now
 
   return (
     <div className="min-h-screen overflow-x-clip bg-canvas">
@@ -139,7 +138,7 @@ export default function Welcome() {
               <p className="eyebrow text-gold">Built on trust</p>
               <h2 className="mt-3 text-[1.625rem] font-extrabold leading-tight tracking-[-0.03em] sm:text-[1.875rem]">Paid in by Paystack. Paid out to you alone.</h2>
               <p className="mt-4 leading-relaxed text-ink-2">
-                Add money or repay a loan by card, bank transfer or USSD through Paystack. It reaches your wallet — or comes off what you owe — the
+                Add money or repay a loan by card, bank transfer or USSD through Paystack. It reaches your wallet, or comes off what you owe, the
                 moment Paystack confirms it, with no receipt to upload and nothing to wait for. Withdrawals go only to a bank account in your own name.
               </p>
               <div className="mt-6 flex items-center gap-3 rounded-2xl border border-stroke bg-canvas/40 p-4">
@@ -153,9 +152,9 @@ export default function Welcome() {
               {/* The thread joining the four steps */}
               <span className="absolute bottom-4 left-4 top-4 w-px bg-gradient-to-b from-gold/60 via-gold/25 to-transparent" aria-hidden />
               {[
-                'Open your account in a few minutes — BVN, NIN and a payout account in your own name.',
-                'Add money by card, bank transfer or USSD through Paystack — credited the moment it is confirmed.',
-                'Apply for a loan and repay it from your wallet — every move confirmed with your PIN.',
+                'Open your account in a few minutes, BVN, NIN and a payout account in your own name.',
+                'Add money by card, bank transfer or USSD through Paystack, credited the moment it is confirmed.',
+                'Apply for a loan and repay it from your wallet, every move confirmed with your PIN.',
                 'Withdraw to your own bank account. Once approved, Paystack sends it straight to your bank.',
               ].map((t, i) => (
                 <Reveal as="li" key={t} delay={150 + i * 110} className="relative flex gap-4">

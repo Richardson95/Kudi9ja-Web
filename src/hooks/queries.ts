@@ -2,13 +2,11 @@ import { useQuery, useQueryClient, type QueryKey } from '@tanstack/react-query';
 import {
   adminApi,
   authApi,
-  // circlesApi, // switched off for now
   loansApi,
   meApi,
   notificationsApi,
   publicApi,
   reviewsApi,
-  // savingsApi, // switched off for now
   walletApi,
 } from '../lib/api/endpoints';
 import type { PaystackStatus, DepositStatus, LegalKind, LoanApplicationStatus, LoanStatus, TxFilter, WithdrawalStatus, AccountStatus, AuditCategory, PublicSettings, RepaymentSource } from '../types/api';
@@ -23,14 +21,10 @@ export const keys = {
   transaction: (id: string) => ['transactions', 'one', id] as const,
   claims: ['claims'] as const,
   withdrawals: ['withdrawals'] as const,
-  plans: ['plans'] as const,
-  plan: (id: string) => ['plans', id] as const,
   loans: ['loans'] as const,
   loan: (id: string) => ['loans', id] as const,
   eligibility: ['loans', 'eligibility'] as const,
   applications: ['loan-applications'] as const,
-  circles: ['circles'] as const,
-  circle: (id: string) => ['circles', id] as const,
   notifications: ['notifications'] as const,
   preferences: ['notifications', 'preferences'] as const,
   agreements: ['agreements'] as const,
@@ -92,11 +86,6 @@ export const useClaims = () => useQuery({ queryKey: keys.claims, queryFn: () => 
 export const useMyWithdrawals = () =>
   useQuery({ queryKey: keys.withdrawals, queryFn: () => walletApi.withdrawals(0, 50), enabled: useUnlocked() });
 
-// Savings is switched off for now.
-// export const usePlans = () => useQuery({ queryKey: keys.plans, queryFn: savingsApi.plans, enabled: useUnlocked() });
-//
-// export const usePlan = (id: string) =>
-//   useQuery({ queryKey: keys.plan(id), queryFn: () => savingsApi.plan(id), enabled: useUnlocked() && !!id });
 
 export const useLoans = () => useQuery({ queryKey: keys.loans, queryFn: loansApi.loans, enabled: useUnlocked() });
 
@@ -124,11 +113,6 @@ export const useApplications = () =>
 export const useApplication = (id: string) =>
   useQuery({ queryKey: [...keys.applications, id], queryFn: () => loansApi.application(id), enabled: useUnlocked() && !!id });
 
-// Ajo circles are switched off for now.
-// export const useCircles = () => useQuery({ queryKey: keys.circles, queryFn: circlesApi.circles, enabled: useUnlocked() });
-//
-// export const useCircle = (id: string) =>
-//   useQuery({ queryKey: keys.circle(id), queryFn: () => circlesApi.circle(id), enabled: useUnlocked() && !!id });
 
 export const useNotifications = () =>
   useQuery({ queryKey: keys.notifications, queryFn: () => notificationsApi.list(0, 100), enabled: useUnlocked() });
@@ -276,9 +260,7 @@ export function useRefresh() {
   const run = (...ks: QueryKey[]) => Promise.all(ks.map((k) => qc.invalidateQueries({ queryKey: k })));
   return {
     money: () => run(keys.dashboard, keys.wallet, ['transactions'], keys.notifications, keys.paystack, keys.withdrawals, keys.loans),
-    // savings: () => run(keys.plans, keys.dashboard, keys.wallet, ['transactions'], keys.notifications),
     loans: () => run(keys.loans, keys.applications, keys.dashboard, keys.wallet, ['transactions'], keys.notifications),
-    // circles: () => run(keys.circles, keys.dashboard, keys.wallet, ['transactions'], keys.notifications),
     claims: () => run(keys.claims, keys.dashboard),
     admin: () => run(keys.admin.root),
     all: () => qc.invalidateQueries(),

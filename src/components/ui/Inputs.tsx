@@ -142,7 +142,7 @@ function usePreview(file: File | null): string | null {
 
 const MAX_BYTES = 12 * 1024 * 1024;
 
-/** A drop zone for one file — a receipt, a statement, a photograph. */
+/** A drop zone for one file, a receipt, a statement, a photograph. */
 export function FileDrop({
   file,
   onFile,

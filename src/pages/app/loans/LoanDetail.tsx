@@ -56,7 +56,7 @@ export default function LoanDetail() {
   const settle = async () => {
     const ok = await dialogs.confirm({
       title: 'Pay off the whole loan?',
-      message: `${naira(l.earlySettlementAmount)} from your wallet clears it — everything still owed, interest included.`,
+      message: `${naira(l.earlySettlementAmount)} from your wallet clears it, everything still owed, interest included.`,
       confirmLabel: 'Continue',
     });
     if (!ok) return;
@@ -72,8 +72,8 @@ export default function LoanDetail() {
       {(l.status === 'OVERDUE' || l.lateChargePerDay > 0) && (
         <Notice tone="danger" title={l.status === 'OVERDUE' ? 'This loan is overdue' : 'A repayment is overdue'}>
           Pay what is due as soon as you can. A late charge of 0.18% of each missed repayment is added 48 hours after it was
-          due, then every 24 hours until it is paid{l.lateChargePerDay > 0 ? <> — {naira(l.lateChargePerDay)} a day right now</> : null}. If something has changed, tell your loan
-          officer or write to us from Help & complaints — we would rather agree a plan.
+          due, then every 24 hours until it is paid{l.lateChargePerDay > 0 ? <>, {naira(l.lateChargePerDay)} a day right now</> : null}. If something has changed, tell your loan
+          officer or write to us from Help & complaints, we would rather agree a plan.
         </Notice>
       )}
 

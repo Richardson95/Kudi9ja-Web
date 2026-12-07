@@ -2,7 +2,7 @@
   "name": "kudi9ja-web-application",
   "private": true,
   "version": "1.0.0",
-  "description": "Kudi9ja on the web — savings, lending, Ajo circles and the admin panel, on the Kudi9ja backend.",
+  "description": "Kudi9ja on the web, savings, lending, Ajo circles and the admin panel, on the Kudi9ja backend.",
   "type": "module",
   "scripts": {
     "dev": "vite",

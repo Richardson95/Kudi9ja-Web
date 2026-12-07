@@ -73,7 +73,7 @@ export default function NewOfflineLoan() {
   });
   const [payments, setPayments] = useState<PastPayment[]>([]);
 
-  // Another loan for somebody already on the system — opened from their
+  // Another loan for somebody already on the system, opened from their
   // profile, or found by the BVN typed here. It goes on their account, and who
   // they are stays as their account has it.
   const customerId = params.get('customer') ?? undefined;
@@ -108,8 +108,8 @@ export default function NewOfflineLoan() {
   const offered = (['WEEKLY', 'MONTHLY'] as RepaymentFrequency[]).filter((f) =>
     f === 'WEEKLY' ? settings.lending.weeklyAllowed !== false : settings.lending.monthlyAllowed !== false,
   );
-  // The fees start at today's rules — management fee by amount, the flat
-  // transaction fee — and the admin corrects them to what was actually taken.
+  // The fees start at today's rules, management fee by amount, the flat
+  // transaction fee, and the admin corrects them to what was actually taken.
   const [feesTouched, setFeesTouched] = useState({ management: false, transaction: false });
   const setPrincipal = (v: string) => {
     const amount = parseAmount(v);
@@ -160,7 +160,7 @@ export default function NewOfflineLoan() {
     guarantors.every((g) => g.fullName.trim());
 
   const setPayment = (i: number, patch: Partial<PastPayment>) => setPayments((all) => all.map((p, j) => (j === i ? { ...p, ...patch } : p)));
-  // Every instalment already due, as paid on its day — then correct the ones that were not.
+  // Every instalment already due, as paid on its day, then correct the ones that were not.
   const fillFromSchedule = () => {
     const plan = payoutKnown && principal > 0 && months > 0 ? buildSchedule(principal, rate, months, payoutDay, 0, undefined, frequency, { feeRate }) : [];
     setPayments(
@@ -247,7 +247,7 @@ export default function NewOfflineLoan() {
         title={g ? 'Add a borrower to the group' : customerId ? `Add a loan for ${known.data?.fullName ?? 'this customer'}` : 'Add a loan customer'}
         subtitle={
           customerId
-            ? 'A loan given outside the app — one already repaid, or the one running now. Enter each loan on its own.'
+            ? 'A loan given outside the app, one already repaid, or the one running now. Enter each loan on its own.'
             : 'For a loan given outside the app, running or already repaid. They can sign up later and find it waiting.'
         }
       />
@@ -257,7 +257,7 @@ export default function NewOfflineLoan() {
           {customerId ? 'This loan goes on their account.' : 'That BVN is already a customer, so this loan goes on their account instead of opening a new one.'} Their
           details stay as their account has them.{' '}
           {existing.running
-            ? 'They have a running loan already, and a customer has one running loan at a time — so this one must be entered with its repayments up to the full amount, as closed.'
+            ? 'They have a running loan already, and a customer has one running loan at a time, so this one must be entered with its repayments up to the full amount, as closed.'
             : ''}{' '}
           <Link to={`/admin/customers/${existing.id}`} className="font-bold underline">Open their profile</Link>
         </Notice>
@@ -282,10 +282,10 @@ export default function NewOfflineLoan() {
                   <Input label="Phone" inputMode="tel" value={f.phone} onChange={(e) => set('phone')(e.target.value)} />
                   <Input label="NIN" inputMode="numeric" maxLength={11} value={f.nin} onChange={(e) => set('nin')(e.target.value.replace(/\D/g, ''))} error={errors.nin} />
                   <Input label="Date of birth" type="date" value={f.dateOfBirth} onChange={(e) => set('dateOfBirth')(e.target.value)} />
-                  <Select label="Gender" placeholder="—" value={f.gender} onChange={(e) => set('gender')(e.target.value)} options={GENDERS} />
+                  <Select label="Gender" placeholder="-" value={f.gender} onChange={(e) => set('gender')(e.target.value)} options={GENDERS} />
                   <Input label="Occupation" value={f.occupation} onChange={(e) => set('occupation')(e.target.value)} />
                   <Input label="Home address" value={f.address} onChange={(e) => set('address')(e.target.value)} />
-                  <Select label="State" placeholder="—" value={f.state} onChange={(e) => set('state')(e.target.value)} options={NIGERIAN_STATES} />
+                  <Select label="State" placeholder="-" value={f.state} onChange={(e) => set('state')(e.target.value)} options={NIGERIAN_STATES} />
                 </Grid>
               )}
             </Section>
@@ -405,7 +405,7 @@ export default function NewOfflineLoan() {
           {!existing && (
             <Section title="Payout account">
               <Grid>
-                <Select label="Bank" placeholder="—" value={f.payoutBank} onChange={(e) => set('payoutBank')(e.target.value)} options={banks.data ?? []} />
+                <Select label="Bank" placeholder="-" value={f.payoutBank} onChange={(e) => set('payoutBank')(e.target.value)} options={banks.data ?? []} />
                 <Input label="Account number" inputMode="numeric" maxLength={10} value={f.payoutAccountNumber} onChange={(e) => set('payoutAccountNumber')(e.target.value.replace(/\D/g, ''))} error={errors.account} />
               </Grid>
             </Section>
@@ -432,7 +432,7 @@ export default function NewOfflineLoan() {
                     <Input label="Relationship" value={g.relationship ?? ''} onChange={(e) => sg('relationship')(e.target.value)} />
                     <Input label="BVN" inputMode="numeric" maxLength={11} value={g.bvn ?? ''} onChange={(e) => sg('bvn')(e.target.value.replace(/\D/g, ''))} />
                     <Input label="Address" value={g.address ?? ''} onChange={(e) => sg('address')(e.target.value)} />
-                    <Select label="State" placeholder="—" value={g.state ?? ''} onChange={(e) => sg('state')(e.target.value)} options={NIGERIAN_STATES} />
+                    <Select label="State" placeholder="-" value={g.state ?? ''} onChange={(e) => sg('state')(e.target.value)} options={NIGERIAN_STATES} />
                     <Input label="Local government" value={g.localGovernment ?? ''} onChange={(e) => sg('localGovernment')(e.target.value)} />
                     <Input label="Landmark" value={g.landmark ?? ''} onChange={(e) => sg('landmark')(e.target.value)} />
                     <Input label="Occupation" value={g.occupation ?? ''} onChange={(e) => sg('occupation')(e.target.value)} />

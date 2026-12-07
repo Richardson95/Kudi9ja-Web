@@ -331,7 +331,7 @@ function NextDue({ r }: { r: BookLoanRow }) {
           <span className="num block text-[0.75rem] text-ink-3">{naira(r.nextDueAmount)}</span>
         </>
       ) : (
-        '—'
+        '-'
       )}
     </td>
   );
@@ -366,10 +366,10 @@ function HeldTable({ rows }: { rows: WalletHolderRow[] }) {
                 </Link>
                 <span className="block font-mono text-[0.75rem] text-ink-3">{w.customerRef}</span>
               </td>
-              <td className={`${td} font-mono text-[0.78125rem]`}>{w.phone || '—'}</td>
+              <td className={`${td} font-mono text-[0.78125rem]`}>{w.phone || '-'}</td>
               <td className={td}>
                 <Pill tone={w.accountStatus === 'ACTIVE' ? 'success' : w.accountStatus === 'FROZEN' ? 'danger' : 'neutral'}>
-                  {w.accountStatus ? w.accountStatus.charAt(0) + w.accountStatus.slice(1).toLowerCase().replace(/_/g, ' ') : '—'}
+                  {w.accountStatus ? w.accountStatus.charAt(0) + w.accountStatus.slice(1).toLowerCase().replace(/_/g, ' ') : '-'}
                 </Pill>
               </td>
               <td className={`${td} whitespace-nowrap text-[0.78125rem]`}>{asDay(w.updatedAt)}</td>

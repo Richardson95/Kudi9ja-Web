@@ -97,7 +97,7 @@ export default function PayIn() {
               placeholder="Choose a loan"
               value={loanId}
               onChange={(e) => setLoanId(e.target.value)}
-              options={openLoans.map((l) => ({ value: l.id, label: `${l.purpose} — ${naira(l.outstanding)} owed` }))}
+              options={openLoans.map((l) => ({ value: l.id, label: `${l.purpose}, ${naira(l.outstanding)} owed` }))}
             />
           )}
 

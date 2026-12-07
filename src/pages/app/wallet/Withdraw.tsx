@@ -71,7 +71,7 @@ export default function Withdraw() {
       setTimeout(() => {
         void dialogs.confirm({
           title: 'Withdrawal requested',
-          message: done.message ?? `${naira(value)} has left your balance and will be sent once approved — usually within a working day.`,
+          message: done.message ?? `${naira(value)} has left your balance and will be sent once approved, usually within a working day.`,
           confirmLabel: 'Done',
           cancelLabel: 'Close',
         });

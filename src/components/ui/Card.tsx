@@ -89,7 +89,7 @@ export function Eyebrow({ children, className }: { children: ReactNode; classNam
   return <p className={cn('eyebrow', className)}>{children}</p>;
 }
 
-/** A label/value list, separated by hairlines — the app's receipt and terms style. */
+/** A label/value list, separated by hairlines, the app's receipt and terms style. */
 export function DetailRows({
   rows,
   className,

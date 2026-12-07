@@ -12,8 +12,8 @@ export interface SignaturePadHandle {
 type Point = { x: number; y: number };
 
 /**
- * A pad to sign on with a mouse, a finger or a stylus. It is drawn as paper —
- * dark ink on warm white in both themes — because a signature is something
+ * A pad to sign on with a mouse, a finger or a stylus. It is drawn as paper,
+ * dark ink on warm white in both themes, because a signature is something
  * that gets printed, and white ink on a dark page prints as nothing.
  */
 export const SignaturePad = forwardRef<SignaturePadHandle, { onChange?: (empty: boolean) => void; className?: string }>(

@@ -59,16 +59,16 @@ export default function Repayments() {
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <StatTile
           label={filtered ? 'Repaid, matching' : 'Repaid in all'}
-          value={s ? naira(s.total) : '—'}
+          value={s ? naira(s.total) : '-'}
           icon={<HandCoins />}
           tone="success"
           footnote={s ? `${formatNumber(s.count)} repayment${s.count === 1 ? '' : 's'}` : ''}
         />
-        <StatTile label="Today" value={s ? naira(s.today) : '—'} icon={<CalendarDays />} footnote={s ? `${formatNumber(s.todayCount)} repayments` : ''} />
-        <StatTile label="This month" value={s ? naira(s.thisMonth) : '—'} icon={<CalendarDays />} tone="info" footnote={s ? `${formatNumber(s.thisMonthCount)} repayments` : ''} />
+        <StatTile label="Today" value={s ? naira(s.today) : '-'} icon={<CalendarDays />} footnote={s ? `${formatNumber(s.todayCount)} repayments` : ''} />
+        <StatTile label="This month" value={s ? naira(s.thisMonth) : '-'} icon={<CalendarDays />} tone="info" footnote={s ? `${formatNumber(s.thisMonthCount)} repayments` : ''} />
         <StatTile
           label="Through Paystack"
-          value={s ? naira(s.viaPaystack) : '—'}
+          value={s ? naira(s.viaPaystack) : '-'}
           icon={<CreditCard />}
           footnote={s ? `Wallet ${naira(s.fromWallet)} · by hand ${naira(s.recordedByHand)}${s.bankTransfer ? ` · transfer ${naira(s.bankTransfer)}` : ''}` : ''}
         />

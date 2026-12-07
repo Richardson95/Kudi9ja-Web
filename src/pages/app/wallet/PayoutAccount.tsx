@@ -64,8 +64,8 @@ export default function PayoutAccount() {
           <p className="eyebrow mb-3 text-ink-3">Current account</p>
           <DetailRows
             rows={[
-              ['Bank', profile.payoutBank ?? '—'],
-              ['Account number', profile.payoutAccountNumber ?? '—'],
+              ['Bank', profile.payoutBank ?? '-'],
+              ['Account number', profile.payoutAccountNumber ?? '-'],
               ['Account name', profile.payoutAccountName ?? profile.fullName],
             ]}
           />
