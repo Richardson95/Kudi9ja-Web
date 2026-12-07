@@ -502,6 +502,9 @@ export interface LoanApplication {
   monthlyIncome?: Naira;
   guarantors?: Guarantor[];
   documentsAttached?: number;
+  /** The files sent with it, opened with the customer's own session. */
+  documents?: ApplicationDocument[];
+  statementPassword?: string;
   status: LoanApplicationStatus;
   statusLabel: string;
   submittedAt: ISODate;

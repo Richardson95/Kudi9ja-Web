@@ -19,7 +19,11 @@ import { adminApi, groupsApi } from '../../lib/api/endpoints';
 import { asDay, asDayTime, formatNumber, maskLast4, naira, relative } from '../../lib/format';
 import { accountTone, applicationTone, can, depositTone, loanTone, paystackTone, payoutLabel, /* planTone, */ supportTone } from '../../lib/labels';
 import { useSession } from '../../state/session';
-import type { AccountStatus, Loan } from '../../types/api';
+import type { AccountStatus, Loan, SignatureRecord } from '../../types/api';
+import { absoluteUrl } from '../../config';
+import { http } from '../../lib/api/client';
+import { blobToDataUrl, downloadSignedCopy } from '../../lib/signedCopy';
+import { useSettings } from '../../state/settings';
 import { termPhrase } from '../../lib/finance';
 
 type Tab = 'overview' | 'loans' | 'savings' | 'money' | 'documents' | 'support';
@@ -340,7 +344,7 @@ function useCustomerQuery<T>(name: string, id: string, fn: () => Promise<T>) {
 function LoansTab({ id }: { id: string }) {
   const loans = useCustomerQuery('loans', id, () => adminApi.customerLoans(id));
   const records = useCustomerQuery('loan-records', id, () => adminApi.customerLoanRecords(id));
-  const apps = useCustomerQuery('applications', id, () => adminApi.loanApplications(undefined, 0, 200));
+  const apps = useCustomerQuery('applications', id, () => adminApi.loanApplications(undefined, 0, 100, id));
   const { adminRole } = useSession();
   const qc = useQueryClient();
   const [recording, setRecording] = useState<Loan | null>(null);
@@ -636,7 +640,7 @@ function MoneyTab({ id }: { id: string }) {
 function DocumentsTab({ id }: { id: string }) {
   const records = useCustomerQuery('loan-records', id, () => adminApi.customerLoanRecords(id));
   const signatures = useCustomerQuery('signatures', id, () => adminApi.customerSignatures(id));
-  const apps = useCustomerQuery('applications', id, () => adminApi.loanApplications(undefined, 0, 200));
+  const apps = useCustomerQuery('applications', id, () => adminApi.loanApplications(undefined, 0, 100, id));
   const appIds = useMemo(() => (apps.data?.items ?? []).filter((a) => a.userId === id).map((a) => a.id), [apps.data, id]);
   const details = useQuery({
     queryKey: ['admin', 'customer', id, 'application-docs', appIds],
@@ -659,9 +663,53 @@ function DocumentsTab({ id }: { id: string }) {
   }
 
   return (
+    <div className="space-y-6">
+      <SignedAgreements id={id} signatures={signatures.data ?? []} />
+      <Card>
+        <SectionHeader title="Every document on file" />
+        {records.isLoading || details.isLoading ? <Skeleton className="h-40 w-full" /> : <DocumentGrid items={items} />}
+      </Card>
+    </div>
+  );
+}
+
+/** What the customer read and signed: each signing as one PDF, the documents' full text at the versions signed plus the signature. */
+function SignedAgreements({ id, signatures }: { id: string; signatures: SignatureRecord[] }) {
+  const qc = useQueryClient();
+  const { company } = useSettings();
+  const { run } = useAction();
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const customer = qc.getQueryData<{ fullName?: string; customerRef?: string }>(keys.admin.customer(id));
+  const download = async (sig: SignatureRecord) => {
+    setBusyId(sig.id);
+    await run(async () => {
+      const image = sig.url ? await blobToDataUrl(await http.blob(absoluteUrl(sig.url))) : undefined;
+      await downloadSignedCopy({ sig, signatureImage: image, customerName: customer?.fullName ?? sig.typedName, customerRef: customer?.customerRef, company });
+    });
+    setBusyId(null);
+  };
+  return (
     <Card>
-      <SectionHeader title="Every document on file" />
-      {records.isLoading || details.isLoading ? <Skeleton className="h-40 w-full" /> : <DocumentGrid items={items} />}
+      <SectionHeader title="Signed agreements" />
+      {signatures.length ? (
+        <ul className="divide-y divide-stroke">
+          {signatures.map((sig) => (
+            <li key={sig.id} className="flex flex-wrap items-center gap-3 py-3">
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-bold">{sig.documents}</p>
+                <p className="text-[0.75rem] text-ink-3">
+                  Signed {asDayTime(sig.signedAt)} as “{sig.typedName}”{sig.device ? ` · ${sig.device}` : ''}
+                </p>
+              </div>
+              <Button size="sm" variant="subtle" loading={busyId === sig.id} onClick={() => void download(sig)}>
+                Download PDF
+              </Button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="text-[0.8125rem] text-ink-3">No signed agreements on file for this customer.</p>
+      )}
     </Card>
   );
 }

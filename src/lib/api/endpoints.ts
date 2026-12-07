@@ -117,7 +117,7 @@ export const publicApi = {
   banks: () => http.get<Bank[]>('/banks'),
   states: () => http.get<string[]>('/states'),
   legalAll: () => http.get<Record<string, LegalDocument>>('/legal'),
-  legal: (kind: LegalKind) => http.get<LegalDocument>(`/legal/${kind}`),
+  legal: (kind: LegalKind, version?: string) => http.get<LegalDocument>(`/legal/${kind}`, version ? { version } : undefined),
 };
 
 // ── Sign-up: nine server steps, each validated as it is submitted ───────────
@@ -352,6 +352,7 @@ export const loansApi = {
     return http.upload<LoanApplication>('/loans/applications', form, newIdempotencyKey());
   },
   applications: () => http.get<LoanApplication[]>('/loans/applications'),
+  application: (id: string) => http.get<LoanApplication>(`/loans/applications/${id}`),
   withdrawApplication: (id: string) => http.post<LoanApplication>(`/loans/applications/${id}/withdraw`),
   agreeToTerms: (id: string, pin: string) => http.post<LoanApplication>(`/loans/applications/${id}/agree`, { pin }),
   turnDownTerms: (id: string) => http.post<LoanApplication>(`/loans/applications/${id}/turn-down`),
@@ -553,8 +554,8 @@ export const adminApi = {
   declineWithdrawal: (id: string, reason: string) =>
     http.post<AdminWithdrawal>(`/admin/withdrawals/${id}/decline`, { reason }, { idempotencyKey: newIdempotencyKey() }),
 
-  loanApplications: (status?: LoanApplicationStatus, page = 0, size = 50) =>
-    http.get<PageResponse<AdminApplicationRow>>('/admin/loan-applications', { status, page, size }),
+  loanApplications: (status?: LoanApplicationStatus, page = 0, size = 50, customerId?: string) =>
+    http.get<PageResponse<AdminApplicationRow>>('/admin/loan-applications', { status, page, size, customerId }),
   loanApplication: (id: string) => http.get<AdminApplicationDetail>(`/admin/loan-applications/${id}`),
   approveApplication: (id: string, note?: string) =>
     http.post<AdminApplicationDetail>(`/admin/loan-applications/${id}/approve`, note ? { note } : {}),

@@ -31,6 +31,7 @@ const Loans = lazy(() => import('./pages/app/loans/Loans'));
 const LoanCalculator = lazy(() => import('./pages/app/loans/LoanCalculator'));
 const LoanApply = lazy(() => import('./pages/app/loans/LoanApply'));
 const LoanDetail = lazy(() => import('./pages/app/loans/LoanDetail'));
+const ApplicationDetail = lazy(() => import('./pages/app/loans/ApplicationDetail'));
 const Wallet = lazy(() => import('./pages/app/wallet/Wallet'));
 const PayIn = lazy(() => import('./pages/app/wallet/PayIn'));
 const PaystackReturn = lazy(() => import('./pages/app/wallet/PaystackReturn'));
@@ -135,6 +136,7 @@ export default function App() {
           <Route path="loans" element={<Loans />} />
           <Route path="loans/calculator" element={<LoanCalculator />} />
           <Route path="loans/apply" element={<LoanApply />} />
+          <Route path="loans/applications/:id" element={<ApplicationDetail />} />
           <Route path="loans/:id" element={<LoanDetail />} />
           <Route path="wallet" element={<Wallet />} />
           <Route path="wallet/add" element={<PayIn />} />

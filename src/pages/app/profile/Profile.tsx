@@ -9,12 +9,13 @@ import { Modal } from '../../../components/ui/Modal';
 import { useAction } from '../../../hooks/useAction';
 import { useMySignatures } from '../../../hooks/queries';
 import { meApi } from '../../../lib/api/endpoints';
-import { downloadFile } from '../../../lib/cn';
 import { asDay, asDayTime, maskLast4 } from '../../../lib/format';
 import { NIGERIAN_STATES, normalisePhone, validators } from '../../../lib/validators';
 import { useProfile, useSession } from '../../../state/session';
 import { useTheme, type ThemeChoice } from '../../../state/theme';
 import type { SignatureRecord } from '../../../types/api';
+import { downloadSignedCopy } from '../../../lib/signedCopy';
+import { useSettings } from '../../../state/settings';
 
 export default function Profile() {
   const profile = useProfile();
@@ -124,7 +125,7 @@ export default function Profile() {
         {signatures.data?.length ? (
           <ul className="divide-y divide-stroke">
             {signatures.data.map((sig) => (
-              <SignedRow key={sig.id} sig={sig} name={profile.fullName} />
+              <SignedRow key={sig.id} sig={sig} name={profile.fullName} customerRef={profile.customerRef} />
             ))}
           </ul>
         ) : (
@@ -158,18 +159,13 @@ function Row({ label, hint, children }: { label: string; hint: string; children:
   );
 }
 
-function SignedRow({ sig, name }: { sig: SignatureRecord; name: string }) {
+function SignedRow({ sig, name, customerRef }: { sig: SignatureRecord; name: string; customerRef: string }) {
   const [open, setOpen] = useState(false);
-  const download = () => {
-    const html = `<!doctype html><meta charset="utf-8"><title>Signed agreements</title>
-<body style="font-family:system-ui;max-width:640px;margin:40px auto;color:#111">
-<h1 style="font-size:20px">Kudi9ja — signed agreements</h1>
-<p><b>${escape(name)}</b> signed ${escape(sig.documents)} on ${escape(asDayTime(sig.signedAt))}${sig.device ? ` from ${escape(sig.device)}` : ''}.</p>
-<p>Typed name: <b>${escape(sig.typedName)}</b></p>
-${sig.image ? `<img src="${sig.image}" alt="Signature" style="max-width:360px;border:1px solid #ddd;border-radius:8px;padding:8px;background:#fff">` : ''}
-<p style="color:#666;font-size:12px">An electronic signature under section 93 of the Evidence Act 2011.</p></body>`;
-    downloadFile(`kudi9ja-signed-${sig.signedAt.slice(0, 10)}.html`, html, 'text/html');
-  };
+  const { company } = useSettings();
+  const { busy, run } = useAction();
+  // The full text of each document at the version signed, with the signature, as one PDF.
+  const download = () =>
+    run(() => downloadSignedCopy({ sig, signatureImage: sig.image, customerName: name, customerRef, company }));
   return (
     <li className="flex flex-wrap items-center gap-3 py-3">
       <span className="grid h-10 w-10 place-items-center rounded-xl bg-gold/10 text-gold">
@@ -184,8 +180,8 @@ ${sig.image ? `<img src="${sig.image}" alt="Signature" style="max-width:360px;bo
       <Button size="sm" variant="ghost" onClick={() => setOpen(true)}>
         View
       </Button>
-      <Button size="sm" variant="subtle" onClick={download}>
-        Download
+      <Button size="sm" variant="subtle" loading={busy} onClick={() => void download()}>
+        Download PDF
       </Button>
       <Modal open={open} onClose={() => setOpen(false)} title="Your signature" description={`${sig.documents} · ${asDayTime(sig.signedAt)}`}>
         {sig.image && <img src={sig.image} alt="Your signature" className="mx-auto max-h-48 rounded-xl border border-stroke bg-white p-3" />}
@@ -195,10 +191,6 @@ ${sig.image ? `<img src="${sig.image}" alt="Signature" style="max-width:360px;bo
       </Modal>
     </li>
   );
-}
-
-function escape(s: string) {
-  return s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 }
 
 function EditDetails({ open, onClose }: { open: boolean; onClose: () => void }) {

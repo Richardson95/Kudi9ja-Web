@@ -53,13 +53,18 @@ export default function Lending() {
 
 function Applications() {
   const [status, setStatus] = useState<LoanApplicationStatus | 'ALL'>('PENDING');
-  const list = useAdminApplications(status === 'ALL' ? undefined : status);
+  const [page, setPage] = useState(0);
+  const list = useAdminApplications(status === 'ALL' ? undefined : status, page);
+  const pg = list.data;
   return (
     <div className="space-y-4">
       <Segmented<LoanApplicationStatus | 'ALL'>
         size="sm"
         value={status}
-        onChange={setStatus}
+        onChange={(v) => {
+          setStatus(v);
+          setPage(0);
+        }}
         options={[
           { value: 'PENDING', label: 'To decide' },
           { value: 'OFFERED', label: 'With customer' },
@@ -99,6 +104,21 @@ function Applications() {
           <EmptyState icon={<ClipboardList />} title="Nothing here" />
         )}
       </Card>
+      {pg && pg.totalPages > 1 && (
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-[0.78125rem] text-ink-3">
+            Page {pg.page + 1} of {pg.totalPages} · {pg.totalItems} applications
+          </p>
+          <div className="flex gap-2">
+            <Button size="sm" variant="ghost" disabled={pg.page === 0} onClick={() => setPage(pg.page - 1)}>
+              Newer
+            </Button>
+            <Button size="sm" variant="ghost" disabled={!pg.hasNext} onClick={() => setPage(pg.page + 1)}>
+              Older
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

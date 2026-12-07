@@ -1,5 +1,6 @@
 import { Calculator, ClipboardList, CreditCard, FileClock, Plus, ShieldCheck } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
+import { Link } from 'react-router-dom';
 import { PageHeader } from '../../../components/PageHeader';
 import { EmptyState, IconBadge, Notice, Pill, ProgressBar, StatTile } from '../../../components/ui/Bits';
 import { Button } from '../../../components/ui/Button';
@@ -91,13 +92,14 @@ export default function Loans() {
         </Card>
       )}
 
-      {pending.length + offered.length > 0 && (
+      {(applications.data?.length ?? 0) > 0 && (
         <section>
           <SectionHeader title="Applications" />
           <Card padded={false}>
             <ul className="divide-y divide-stroke">
-              {(applications.data ?? []).slice(0, 6).map((a) => (
+              {applications.data!.map((a) => (
                 <li key={a.id} className="flex flex-wrap items-center gap-3 px-4 py-3.5">
+                  <Link to={`/app/loans/applications/${a.id}`} className="flex min-w-0 flex-1 items-center gap-3 hover:opacity-80">
                   <IconBadge size={40} tone={applicationTone(a.status)}>
                     <ClipboardList />
                   </IconBadge>
@@ -111,6 +113,7 @@ export default function Loans() {
                     </p>
                   </div>
                   <Pill tone={applicationTone(a.status)}>{a.statusLabel}</Pill>
+                  </Link>
                   {a.status === 'PENDING' && (
                     <Button
                       size="sm"
@@ -211,7 +214,7 @@ function LoanCard({ loan: l }: { loan: Loan }) {
  * Terms the team changed on an application, side by side with what was asked
  * for. Agreeing sends it back to them to approve; turning them down ends it.
  */
-function TermsToAnswer({ a, s, e }: { a: LoanApplication; s: PublicSettings; e?: Eligibility }) {
+export function TermsToAnswer({ a, s, e }: { a: LoanApplication; s: PublicSettings; e?: Eligibility }) {
   const dialogs = useDialogs();
   const refresh = useRefresh();
   const { busy, run } = useAction();

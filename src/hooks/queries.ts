@@ -121,6 +121,9 @@ export function useBorrowerSettings(): { settings: PublicSettings; groupPricing:
 export const useApplications = () =>
   useQuery({ queryKey: keys.applications, queryFn: loansApi.applications, enabled: useUnlocked() });
 
+export const useApplication = (id: string) =>
+  useQuery({ queryKey: [...keys.applications, id], queryFn: () => loansApi.application(id), enabled: useUnlocked() && !!id });
+
 // Ajo circles are switched off for now.
 // export const useCircles = () => useQuery({ queryKey: keys.circles, queryFn: circlesApi.circles, enabled: useUnlocked() });
 //
@@ -206,10 +209,10 @@ export const useAdminWithdrawals = (status: WithdrawalStatus | 'ALL') =>
     enabled: useAdminEnabled(),
   });
 
-export const useAdminApplications = (status?: LoanApplicationStatus) =>
+export const useAdminApplications = (status?: LoanApplicationStatus, page = 0) =>
   useQuery({
-    queryKey: keys.admin.applications(status ?? 'ALL'),
-    queryFn: () => adminApi.loanApplications(status),
+    queryKey: [...keys.admin.applications(status ?? 'ALL'), page],
+    queryFn: () => adminApi.loanApplications(status, page),
     enabled: useAdminEnabled(),
   });
 
