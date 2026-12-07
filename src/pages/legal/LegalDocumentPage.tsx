@@ -1,5 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
-import { Printer } from 'lucide-react';
+import { Download, Printer } from 'lucide-react';
+import { useAction } from '../../hooks/useAction';
+import { downloadLegalPdf } from '../../lib/signedCopy';
+import { useSettings } from '../../state/settings';
 import { BrandLogo } from '../../components/Brand';
 import { LegalBody, LegalContents } from '../../components/legal/LegalRenderer';
 import { PageHeader } from '../../components/PageHeader';
@@ -14,6 +17,8 @@ export default function LegalDocumentPage({ embedded }: { embedded?: boolean }) 
   const { kind } = useParams();
   const valid = kind === 'terms' || kind === 'privacy' || kind === 'lending';
   const { data: doc, isLoading } = useLegalDocument((valid ? kind : 'terms') as LegalKind);
+  const { company } = useSettings();
+  const pdf = useAction();
   if (!valid) return <NotFound embedded={embedded} />;
 
   const content = isLoading || !doc ? (
@@ -26,9 +31,14 @@ export default function LegalDocumentPage({ embedded }: { embedded?: boolean }) 
         back={embedded ? '/app/legal' : '/legal'}
         backLabel="All documents"
         actions={
-          <Button variant="ghost" size="sm" icon={<Printer className="h-4 w-4" />} onClick={() => window.print()}>
-            Print or save
-          </Button>
+          <>
+            <Button variant="subtle" size="sm" icon={<Download className="h-4 w-4" />} loading={pdf.busy} onClick={() => void pdf.run(() => downloadLegalPdf(doc, company))}>
+              Download PDF
+            </Button>
+            <Button variant="ghost" size="sm" icon={<Printer className="h-4 w-4" />} onClick={() => window.print()}>
+              Print or save
+            </Button>
+          </>
         }
       />
       <div className="grid gap-10 lg:grid-cols-[13.75rem_minmax(0,1fr)]">

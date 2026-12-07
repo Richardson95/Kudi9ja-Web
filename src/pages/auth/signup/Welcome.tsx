@@ -3,16 +3,35 @@ import { BrandMark } from '../../../components/Brand';
 import { Button } from '../../../components/ui/Button';
 import { Card, DetailRows } from '../../../components/ui/Card';
 import { CopyButton } from '../../../components/ui/Bits';
-import { downloadFile } from '../../../lib/cn';
+import { useAction } from '../../../hooks/useAction';
+import { downloadSignedCopy } from '../../../lib/signedCopy';
 import { asDayTime, firstName } from '../../../lib/format';
 import { useSettings } from '../../../state/settings';
 import type { SessionResponse } from '../../../types/api';
-import { signedRecordHtml, type SignedRecord } from './AgreementsStep';
+import type { SignedRecord } from './AgreementsStep';
 
 /** The account is open. Keep a copy of what was signed, then go in. */
 export function Welcome({ session, record, onContinue }: { session: SessionResponse; record: SignedRecord; onContinue: () => void }) {
   const settings = useSettings();
   const ref = session.profile.customerRef;
+  const { busy, run } = useAction();
+  const download = () =>
+    run(() =>
+      downloadSignedCopy({
+        sig: {
+          id: 'signup',
+          typedName: record.typedName,
+          documents: record.documents.map((d) => `${d.kind} ${d.version}`).join(', '),
+          signedAt: record.signedAt,
+          device: record.device,
+        },
+        signatureImage: record.signature,
+        customerName: record.fullName,
+        customerRef: ref,
+        email: record.email,
+        company: settings.company,
+      }),
+    );
 
   return (
     <div className="night-gradient grid min-h-screen place-items-center bg-canvas px-5 py-12">
@@ -50,9 +69,10 @@ export function Welcome({ session, record, onContinue }: { session: SessionRespo
             variant="ghost"
             block
             icon={<Download className="h-4 w-4" />}
-            onClick={() => downloadFile(`Kudi9ja-agreement-${ref}.html`, signedRecordHtml(record, ref, settings.company), 'text/html')}
+            loading={busy}
+            onClick={() => void download()}
           >
-            Download a copy of what I signed
+            Download a copy of what I signed (PDF)
           </Button>
           <Button size="lg" block onClick={onContinue} iconRight={<ArrowRight className="h-5 w-5" />}>
             Go to my dashboard
