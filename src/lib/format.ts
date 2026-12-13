@@ -68,6 +68,18 @@ export function formatNumber(value: number | null | undefined, maxDecimals = 2):
   return value.toLocaleString('en-NG', { maximumFractionDigits: maxDecimals });
 }
 
+/**
+ * Adds thousands separators to naira amounts inside server-written text, so
+ * entries saved before the server grouped its figures read the same as new
+ * ones: "₦200000.00" → "₦200,000.00", "₦-1500.00" → "-₦1,500.00".
+ */
+export function groupNairaInText(text: string): string {
+  if (!text.includes('₦')) return text;
+  return text.replace(/₦(-?)(\d+)(?![\d,])/g, (_, minus: string, whole: string) =>
+    `${minus}₦${whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`,
+  );
+}
+
 export function parseAmount(raw: string): number {
   const n = Number(raw.replace(/[^\d.]/g, ''));
   return Number.isFinite(n) ? n : 0;

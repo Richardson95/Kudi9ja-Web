@@ -10,7 +10,7 @@ import { Skeleton } from '../../components/ui/Spinner';
 import { useAction } from '../../hooks/useAction';
 import { useAdminApplications, useAdminLoans, useImportedLoans, useRefresh } from '../../hooks/queries';
 import { adminApi } from '../../lib/api/endpoints';
-import { asDay, naira, relative } from '../../lib/format';
+import { asDay, formatNumber, naira, relative } from '../../lib/format';
 import { applicationTone, can, loanTone } from '../../lib/labels';
 import { useSession } from '../../state/session';
 import type { LoanApplicationStatus, LoanStatus } from '../../types/api';
@@ -107,7 +107,7 @@ function Applications() {
       {pg && pg.totalPages > 1 && (
         <div className="flex items-center justify-between gap-3">
           <p className="text-[0.78125rem] text-ink-3">
-            Page {pg.page + 1} of {pg.totalPages} · {pg.totalItems} applications
+            Page {pg.page + 1} of {pg.totalPages} · {formatNumber(pg.totalItems, 0)} applications
           </p>
           <div className="flex gap-2">
             <Button size="sm" variant="ghost" disabled={pg.page === 0} onClick={() => setPage(pg.page - 1)}>

@@ -2,6 +2,10 @@ import { API_BASE_URL, DEVICE_LABEL } from '../../config';
 import type { ApiErrorBody, SessionResponse } from '../../types/api';
 import { ApiError } from './errors';
 import { tokens } from './tokens';
+import { groupNairaInText } from '../format';
+
+/** Older server text wrote amounts without separators; every string is tidied on the way in. */
+const tidy = (_key: string, value: unknown) => (typeof value === 'string' ? groupNairaInText(value) : value);
 
 /**
  * Every call to the Kudi9ja server goes through here, so four things hold for
@@ -130,7 +134,7 @@ async function decode<T>(response: Response): Promise<T> {
   }
   let body: unknown;
   try {
-    body = JSON.parse(text);
+    body = JSON.parse(text, tidy);
   } catch {
     if (response.ok) return undefined as T;
     throw ApiError.offline('notTheApp', `server returned ${response.status}`);
@@ -243,7 +247,7 @@ export const http = {
         const raw = data.join('\n');
         let parsed: unknown = raw;
         try {
-          parsed = JSON.parse(raw);
+          parsed = JSON.parse(raw, tidy);
         } catch {
           // plain text event
         }
