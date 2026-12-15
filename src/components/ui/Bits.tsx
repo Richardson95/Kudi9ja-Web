@@ -341,7 +341,7 @@ export function Avatar({ name, size = 44, className, cap }: { name: string; size
     .filter(Boolean);
   const text = initials.length === 0 ? 'K9' : initials.length === 1 ? initials[0]!.toUpperCase() : (initials[0]! + initials[initials.length - 1]!).toUpperCase();
   return (
-    <WithSantaHat size={size} className={className} show={cap}>
+    <WithSantaHat size={size} className={className} show={!!cap}>
       <span
         className="grid h-full w-full place-items-center rounded-full gold-gradient font-extrabold text-on-gold"
         style={{ fontSize: size * 0.36 }}
