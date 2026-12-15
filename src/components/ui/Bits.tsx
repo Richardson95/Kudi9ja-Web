@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useId, useState, type CSSProperties, type ReactNode } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { cn, copyText } from '../../lib/cn';
 import { formatNumber } from '../../lib/format';
@@ -341,11 +341,64 @@ export function Avatar({ name, size = 44, className }: { name: string; size?: nu
     .filter(Boolean);
   const text = initials.length === 0 ? 'K9' : initials.length === 1 ? initials[0]!.toUpperCase() : (initials[0]! + initials[initials.length - 1]!).toUpperCase();
   return (
-    <span
-      className={cn('grid shrink-0 place-items-center rounded-full gold-gradient font-extrabold text-on-gold', className)}
-      style={{ width: size, height: size, fontSize: size * 0.36 }}
-    >
-      {text}
+    <WithSantaHat size={size} className={className}>
+      <span
+        className="grid h-full w-full place-items-center rounded-full gold-gradient font-extrabold text-on-gold"
+        style={{ fontSize: size * 0.36 }}
+      >
+        {text}
+      </span>
+    </WithSantaHat>
+  );
+}
+
+/** Festive season: 1 December to 6 January. */
+function isChristmasSeason(d = new Date()): boolean {
+  const m = d.getMonth();
+  return m === 11 || (m === 0 && d.getDate() <= 6);
+}
+
+/** Wraps a round profile icon and, in the festive season, sets a Christmas cap on it. */
+export function WithSantaHat({ size, className, children }: { size: number; className?: string; children: ReactNode }) {
+  const festive = isChristmasSeason();
+  return (
+    <span className={cn('relative inline-block shrink-0', className)} style={{ width: size, height: size }}>
+      {children}
+      {festive && (
+        <SantaHat
+          className="pointer-events-none absolute"
+          style={{ width: size * 1.05, left: -size * 0.34, top: -size * 0.46 }}
+        />
+      )}
     </span>
+  );
+}
+
+function SantaHat({ className, style }: { className?: string; style?: CSSProperties }) {
+  const id = useId().replace(/:/g, '');
+  return (
+    <svg viewBox="0 0 100 90" className={className} style={style} aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}r`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#f0353b" />
+          <stop offset="1" stopColor="#a50d14" />
+        </linearGradient>
+        <radialGradient id={`${id}w`} cx="0.4" cy="0.35" r="0.75">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="1" stopColor="#d9dde3" />
+        </radialGradient>
+      </defs>
+      <g transform="rotate(-14 50 45)">
+        {/* drooping tip */}
+        <path d="M52 16 C34 16 18 28 12 50 L24 53 C28 38 38 29 58 26 Z" fill={`url(#${id}r)`} />
+        {/* body */}
+        <path d="M22 70 C24 40 40 14 62 12 C84 10 93 38 91 70 Z" fill={`url(#${id}r)`} />
+        <path d="M62 12 C80 12 90 34 90 60" stroke="#ff6b6f" strokeOpacity="0.35" strokeWidth="3" fill="none" />
+        {/* fur band */}
+        <rect x="14" y="62" width="84" height="19" rx="9.5" fill={`url(#${id}w)`} />
+        {/* pompom */}
+        <circle cx="14" cy="53" r="10.5" fill={`url(#${id}w)`} />
+      </g>
+    </svg>
   );
 }

@@ -4,7 +4,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { AlarmClock, ArrowLeft, CheckCircle2, Hand, MessagesSquare, RotateCcw, Search, ShieldAlert, UserRound } from 'lucide-react';
 import { usePageTitle } from '../../components/PageHeader';
 import { ChatThread } from '../../components/support/ChatThread';
-import { EmptyState, IconBadge, Pill, Segmented } from '../../components/ui/Bits';
+import { EmptyState, IconBadge, Pill, Segmented, WithSantaHat } from '../../components/ui/Bits';
 import { Button } from '../../components/ui/Button';
 import { DetailRows } from '../../components/ui/Card';
 import { useDialogs } from '../../components/ui/Dialogs';
@@ -217,7 +217,7 @@ function Conversation({ id }: { id: string }) {
         <div>
           <p className="eyebrow mb-3 text-ink-3">Customer</p>
           <Link to={`/admin/customers/${c.customerId}`} className="flex items-center gap-3 rounded-xl border border-stroke p-3 hover:border-gold/40">
-            <IconBadge size={38}><UserRound /></IconBadge>
+            <WithSantaHat size={38}><IconBadge size={38}><UserRound /></IconBadge></WithSantaHat>
             <div className="min-w-0">
               <p className="truncate text-sm font-bold">{c.customerName}</p>
               <p className="text-[0.75rem] text-ink-3">{c.customerRef} · open profile</p>
