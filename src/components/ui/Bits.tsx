@@ -332,7 +332,7 @@ export function Notice({
   );
 }
 
-export function Avatar({ name, size = 44, className }: { name: string; size?: number; className?: string }) {
+export function Avatar({ name, size = 44, className, cap }: { name: string; size?: number; className?: string; cap?: boolean }) {
   const initials = name
     .trim()
     .split(/\s+/)
@@ -341,7 +341,7 @@ export function Avatar({ name, size = 44, className }: { name: string; size?: nu
     .filter(Boolean);
   const text = initials.length === 0 ? 'K9' : initials.length === 1 ? initials[0]!.toUpperCase() : (initials[0]! + initials[initials.length - 1]!).toUpperCase();
   return (
-    <WithSantaHat size={size} className={className}>
+    <WithSantaHat size={size} className={className} show={cap}>
       <span
         className="grid h-full w-full place-items-center rounded-full gold-gradient font-extrabold text-on-gold"
         style={{ fontSize: size * 0.36 }}
@@ -359,15 +359,28 @@ function isChristmasSeason(d = new Date()): boolean {
 }
 
 /** Wraps a round profile icon and, in the festive season, sets a Christmas cap on it. */
-export function WithSantaHat({ size, className, children }: { size: number; className?: string; children: ReactNode }) {
-  const festive = isChristmasSeason();
+export function WithSantaHat({
+  size,
+  className,
+  children,
+  show = true,
+  onIcon,
+}: {
+  size: number;
+  className?: string;
+  children: ReactNode;
+  show?: boolean;
+  /** Sits the cap centred on a line icon's head instead of tilted on a round avatar. */
+  onIcon?: boolean;
+}) {
+  const festive = show && isChristmasSeason();
   return (
     <span className={cn('relative inline-block shrink-0', className)} style={{ width: size, height: size }}>
       {children}
       {festive && (
         <SantaHat
           className="pointer-events-none absolute"
-          style={{ width: size * 1.05, left: -size * 0.34, top: -size * 0.46 }}
+          style={onIcon ? { width: size * 0.9, left: size * 0.02, top: -size * 0.52 } : { width: size * 1.05, left: -size * 0.34, top: -size * 0.46 }}
         />
       )}
     </span>

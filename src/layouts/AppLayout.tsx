@@ -23,7 +23,7 @@ import {
 } from 'lucide-react';
 import { BrandLogo } from '../components/Brand';
 import { AgreementUpdates } from '../components/AgreementUpdates';
-import { Avatar } from '../components/ui/Bits';
+import { Avatar, WithSantaHat } from '../components/ui/Bits';
 import { IconButton } from '../components/ui/Button';
 import { useDialogs } from '../components/ui/Dialogs';
 import { useDashboard } from '../hooks/queries';
@@ -152,7 +152,13 @@ function SideLink({
       {({ isActive }) => (
         <>
           {isActive && <span className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full gold-gradient" />}
-          <Icon className="h-[1.125rem] w-[1.125rem]" />
+          {to === '/app/profile' ? (
+            <WithSantaHat size={18} onIcon>
+              <Icon className="h-[1.125rem] w-[1.125rem]" />
+            </WithSantaHat>
+          ) : (
+            <Icon className="h-[1.125rem] w-[1.125rem]" />
+          )}
           <span className="flex-1">{label}</span>
           {!!badge && (
             <span className="grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1.5 text-[0.65625rem] font-extrabold text-on-gold">
@@ -291,7 +297,7 @@ function AccountMenu() {
         aria-expanded={open}
         aria-haspopup="menu"
       >
-        <Avatar name={profile.fullName} size={32} />
+        <Avatar name={profile.fullName} size={32} cap />
         <span className="hidden text-[0.8125rem] font-bold sm:block">{firstName(profile.fullName)}</span>
         <ChevronDown className="h-4 w-4 text-ink-3" />
       </button>
