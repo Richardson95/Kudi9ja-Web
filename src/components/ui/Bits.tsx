@@ -380,7 +380,7 @@ export function WithSantaHat({
       {festive && (
         <SantaHat
           className="pointer-events-none absolute"
-          style={onIcon ? { width: size * 0.9, left: size * 0.02, top: -size * 0.52 } : { width: size * 1.05, left: -size * 0.34, top: -size * 0.46 }}
+          style={onIcon ? { width: size * 0.9, left: size * 0.02, top: -size * 0.52 } : { width: size * 1.05, left: -size * 0.34, top: -size * 0.31 }}
         />
       )}
     </span>
@@ -390,7 +390,7 @@ export function WithSantaHat({
 function SantaHat({ className, style }: { className?: string; style?: CSSProperties }) {
   const id = useId().replace(/:/g, '');
   return (
-    <svg viewBox="0 0 100 90" className={className} style={style} aria-hidden="true">
+    <svg viewBox="0 20 100 70" className={className} style={style} aria-hidden="true">
       <defs>
         <linearGradient id={`${id}r`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#f0353b" />
@@ -403,14 +403,14 @@ function SantaHat({ className, style }: { className?: string; style?: CSSPropert
       </defs>
       <g transform="rotate(-14 50 45)">
         {/* drooping tip */}
-        <path d="M52 16 C34 16 18 28 12 50 L24 53 C28 38 38 29 58 26 Z" fill={`url(#${id}r)`} />
+        <path d="M52 32 C34 32 20 40 14 54 L24 57 C28 46 38 41 58 40 Z" fill={`url(#${id}r)`} />
         {/* body */}
-        <path d="M22 70 C24 40 40 14 62 12 C84 10 93 38 91 70 Z" fill={`url(#${id}r)`} />
-        <path d="M62 12 C80 12 90 34 90 60" stroke="#ff6b6f" strokeOpacity="0.35" strokeWidth="3" fill="none" />
+        <path d="M22 70 C24 52 40 30 62 28 C84 26 93 48 91 70 Z" fill={`url(#${id}r)`} />
+        <path d="M62 28 C80 28 90 44 90 62" stroke="#ff6b6f" strokeOpacity="0.35" strokeWidth="3" fill="none" />
         {/* fur band */}
         <rect x="14" y="62" width="84" height="19" rx="9.5" fill={`url(#${id}w)`} />
         {/* pompom */}
-        <circle cx="14" cy="53" r="10.5" fill={`url(#${id}w)`} />
+        <circle cx="14" cy="56" r="10.5" fill={`url(#${id}w)`} />
       </g>
     </svg>
   );
