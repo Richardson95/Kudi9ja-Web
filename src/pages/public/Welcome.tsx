@@ -33,7 +33,8 @@ import { useSettings } from '../../state/settings';
  *   who-business                     , Tunde Buremo (Ibadan)
  *   who-personal                     , Ben Iwara (Lagos)
  *   market                           , Fahd Aminu (Lagos)
- *   who-agric                        , Fatima Yusuf
+ *   agric-poultry                    , Brooke Cagle
+ *   agric-fish                       , Reena Yadav
  */
 // `flip` mirrors a photo so its subject faces into the page, towards the words.
 const HERO_SLIDES = [
@@ -105,13 +106,21 @@ export default function Welcome() {
               to="/signup"
               className="group relative block aspect-[4/3] overflow-hidden rounded-3xl border border-stroke bg-surface shadow-pop lg:aspect-auto lg:h-full lg:min-h-[26rem]"
             >
-              <img
-                src="/landing/who-agric.jpg"
-                alt=""
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover transition duration-[1200ms] ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.07]"
-                style={{ objectPosition: '62% 35%' }}
-              />
+              {/* Fish pond underneath, the poultry pen over it, fading into each other across the card */}
+              <div className="absolute inset-0 transition duration-[1200ms] ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.07]">
+                <img src="/landing/agric-fish.jpg" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: '50% 50%' }} />
+                <img
+                  src="/landing/agric-poultry.jpg"
+                  alt=""
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover"
+                  style={{
+                    objectPosition: '30% 60%',
+                    maskImage: 'linear-gradient(105deg, #000 35%, transparent 65%)',
+                    WebkitMaskImage: 'linear-gradient(105deg, #000 35%, transparent 65%)',
+                  }}
+                />
+              </div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
               <div className="absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/10 transition group-hover:ring-gold/50" />
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 sm:p-6">
