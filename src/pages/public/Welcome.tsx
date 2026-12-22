@@ -3,11 +3,15 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUpRight,
+  BadgeCheck,
+  Beef,
   ChevronDown,
   FileText,
   Fingerprint,
+  Fish,
   Landmark,
   Lock,
+  MapPin,
   Menu,
   ShieldCheck,
   X,
@@ -29,6 +33,7 @@ import { useSettings } from '../../state/settings';
  *   who-business                     , Tunde Buremo (Ibadan)
  *   who-personal                     , Ben Iwara (Lagos)
  *   market                           , Fahd Aminu (Lagos)
+ *   who-agric                        , Fatima Yusuf
  */
 // `flip` mirrors a photo so its subject faces into the page, towards the words.
 const HERO_SLIDES = [
@@ -37,7 +42,7 @@ const HERO_SLIDES = [
   { src: '/landing/hero-lagos.jpg', position: '50% 50%', flip: false },
 ];
 
-const PRODUCT_LINES = ['Employee loans', 'Personal loans', 'Business loans'];
+const PRODUCT_LINES = ['Employee loans', 'Personal loans', 'Business loans', 'Agric loans'];
 
 const TRUST: [typeof Lock, string][] = [
   [ShieldCheck, 'Accounts held with your BVN & NIN'],
@@ -58,7 +63,7 @@ export default function Welcome() {
 
       <TrustMarquee />
 
-      {/* The three loan lines, as photographs */}
+      {/* The loan lines, as photographs */}
       <section className="relative mx-auto px-5 pb-24 pt-20 sm:px-8 lg:pt-28">
         <div className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:px-0">
           {[
@@ -91,6 +96,88 @@ export default function Welcome() {
               </Link>
             </Reveal>
           ))}
+        </div>
+
+        {/* Agric loans, beside the farm we recommend for livestock and fishery */}
+        <div className="mt-10 grid gap-5 sm:mt-20 lg:grid-cols-2 lg:gap-6">
+          <Reveal>
+            <Link
+              to="/signup"
+              className="group relative block aspect-[4/3] overflow-hidden rounded-3xl border border-stroke bg-surface shadow-pop lg:aspect-auto lg:h-full lg:min-h-[26rem]"
+            >
+              <img
+                src="/landing/who-agric.jpg"
+                alt=""
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover transition duration-[1200ms] ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.07]"
+                style={{ objectPosition: '62% 35%' }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+              <div className="absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/10 transition group-hover:ring-gold/50" />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 sm:p-6">
+                <p className="flex items-center gap-2 text-[0.75rem] font-bold uppercase tracking-[0.14em] text-white">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[rgb(241_168_59)]" /> {PRODUCT_LINES[3]}
+                </p>
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-[rgb(241_168_59)] group-hover:text-[rgb(18_12_2)]">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
+              </div>
+            </Link>
+          </Reveal>
+
+          <Reveal delay={120} className="relative">
+            <div className="absolute -inset-6 rounded-[2.5rem] bg-gold/10 blur-3xl" />
+            <div className="card-gradient relative flex h-full flex-col overflow-hidden rounded-3xl border border-gold/25 p-6 shadow-pop sm:p-8">
+              <div className="absolute -right-16 -top-20 h-56 w-56 rounded-full bg-gold/20 blur-3xl" />
+              <div className="relative flex flex-1 flex-col">
+                <div className="flex items-center justify-between gap-4">
+                  <p className="eyebrow text-gold">Recognised partner</p>
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-gold/25 bg-gold/10 text-gold">
+                    <BadgeCheck className="h-5 w-5" />
+                  </span>
+                </div>
+                <h2 className="mt-4 text-[1.625rem] font-extrabold leading-tight tracking-[-0.03em] sm:text-[1.875rem]">Duklat Integrated Farm</h2>
+                <p className="mt-3 leading-relaxed text-ink-2">
+                  Our recognised farm for livestock and fishery, and the one we recommend to every agric loan customer for all livestock and fishery
+                  products.
+                </p>
+
+                <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                  {[
+                    { icon: Beef, title: 'Livestock', text: 'All livestock products' },
+                    { icon: Fish, title: 'Fishery', text: 'All fishery products' },
+                  ].map(({ icon: Icon, title, text }) => (
+                    <div key={title} className="flex items-center gap-3 rounded-2xl border border-stroke bg-canvas/40 p-4">
+                      <Icon className="h-5 w-5 shrink-0 text-gold" />
+                      <div>
+                        <p className="font-extrabold">{title}</p>
+                        <p className="text-[0.8125rem] text-ink-2">{text}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-auto pt-6">
+                  <div className="flex items-start gap-3 rounded-2xl border border-stroke bg-canvas/40 p-4">
+                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
+                    <p className="text-[0.90625rem] leading-relaxed text-ink-2">
+                      Along Egbejila Road, Off Asa-Dam,
+                      <br />
+                      Ilorin, Kwara State
+                    </p>
+                  </div>
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=Duklat+Integrated+Farm+Egbejila+Road+Asa+Dam+Ilorin+Kwara"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex items-center gap-2 text-[0.875rem] font-bold text-gold transition hover:gap-3"
+                  >
+                    Get directions <ArrowRight className="h-4 w-4" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 

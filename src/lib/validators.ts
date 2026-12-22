@@ -110,4 +110,4 @@ export const GENDERS = ['Female', 'Male', 'Prefer not to say'];
 
 export const PLAN_EMOJIS = ['🎯', '🏠', '🚗', '🎓', '💍', '✈️', '💼', '🏥', '📱', '👶', '🎉', '🛠️', '🌍', '💡', '🏦', '🤝'];
 
-export const LOAN_PURPOSES = ['Business', 'Education', 'Medical', 'Rent', 'Vehicle', 'Personal'];
+export const LOAN_PURPOSES = ['Business', 'Agric', 'Education', 'Medical', 'Rent', 'Vehicle', 'Personal'];
